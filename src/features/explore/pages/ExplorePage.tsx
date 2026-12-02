@@ -486,13 +486,13 @@ function ExploreMobile({
   onSignIn,
 }: ExploreViewProps) {
   return (
-    <div className="theme-page-shell mx-auto w-full space-y-4 pt-3">
+    <div className="theme-page-shell mx-auto w-full space-y-3 pt-2">
       <h1 className="sr-only">Explore local requirements near you</h1>
 
       {!isAuthenticated && <GuestNotice compact onSignIn={onSignIn} />}
 
       {/* Stacked, and sticky so filtering stays reachable while scrolling */}
-      <div className="theme-page-shell sticky top-0 z-10 space-y-3 pb-2">
+      <div className="theme-page-shell sticky top-0 z-10 space-y-2 pb-2">
         <ExploreSearch
           searchTerm={searchTerm}
           setSearchTerm={onSearchTermChange}
@@ -566,7 +566,7 @@ function GuestNotice({
   onSignIn: () => void;
 }) {
   return (
-    <div className="flex items-center gap-3 border-b border-zinc-800/70 pb-4">
+    <div className={`flex items-center gap-3 border-b border-zinc-800/70 ${compact ? "pb-2" : "pb-4"}`}>
       <div className="flex h-8 w-8 shrink-0 items-center justify-center rounded-full bg-[#FF3F3F]/10">
         <BowArrow className="h-4 w-4 text-[#FF3F3F]" />
       </div>
@@ -603,7 +603,7 @@ function EmptyFeed({
   onClearFilters: () => void;
 }) {
   return (
-    <div className="flex min-h-90 flex-col items-center justify-center text-center">
+    <div className="flex min-h-60 flex-col items-center justify-center text-center lg:min-h-90">
       <div className="mb-4 flex h-12 w-12 items-center justify-center rounded-full bg-zinc-900">
         <SlidersHorizontal className="h-5 w-5 text-zinc-600" />
       </div>

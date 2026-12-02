@@ -19,7 +19,7 @@ export default function MessageBubble({
       <div
         className={`max-w-[72%] sm:max-w-[65%] overflow-hidden rounded-2xl border shadow-sm ${
           isMe
-            ? "rounded-br-md border-[#ff5555]/25 bg-[#8f2929] text-white"
+            ? "theme-badge-accent rounded-br-md border-[color-mix(in_srgb,var(--app-accent)_60%,transparent)] text-white"
             : "rounded-bl-md border-[#29292f] bg-[#1c1c21] text-zinc-100"
         }`}
       >
@@ -51,13 +51,13 @@ export default function MessageBubble({
                 : "border-white/[0.06] bg-black/20"
             }`}
           >
-            <p className="max-w-52 truncate text-[11px] font-semibold text-white">
+            <p className={`max-w-52 truncate text-[11px] font-semibold text-white ${isMe ? "theme-text-image" : ""}`}>
               {msg.attachment?.fileName || "Attachment"}
             </p>
 
             <p
               className={`mt-0.5 truncate text-[9px] ${
-                isMe ? "text-red-100/60" : "text-zinc-500"
+                isMe ? "theme-text-image text-white/70" : "text-zinc-500"
               }`}
             >
               {msg.attachment?.mimeType || "File"}
@@ -74,7 +74,7 @@ export default function MessageBubble({
 
             <div
               className={`mt-1 flex items-center justify-end gap-1 ${
-                isMe ? "text-red-100/60" : "text-zinc-500"
+                isMe ? "theme-text-image text-white/70" : "text-zinc-500"
               }`}
             >
               <span className="text-[8px] leading-none tabular-nums">

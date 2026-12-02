@@ -229,7 +229,7 @@ function ShowcaseDesktop({
               onSelect ? "cursor-pointer" : ""
             }`}
           >
-            <div className="absolute inset-x-0 top-0 h-px bg-gradient-to-r from-transparent via-[#FF3F3F]/50 to-transparent" />
+            <div className="absolute inset-x-0 top-0 h-px bg-gradient-to-r from-transparent via-[#1A63D8]/50 to-transparent" />
 
             {hasImage ? (
               <div className="relative h-40 overflow-hidden bg-zinc-900">

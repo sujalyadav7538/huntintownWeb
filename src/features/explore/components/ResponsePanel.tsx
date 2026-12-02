@@ -4,6 +4,7 @@ import { Filter, MessageSquare, RefreshCw, Users } from "lucide-react";
 import ResponseItem from "@/src/features/explore/components/ResponseItem";
 import { useEffect, useState } from "react";
 import { apiFetchJSON } from "@/src/shared/lib/api";
+import ContextInfo, { TRUST_SCORE_INFO } from "@/src/shared/components/ContextInfo";
 
 type ResponseFilter = "trust" | "earliest" | "latest";
 
@@ -134,6 +135,11 @@ export default function ResponsesPanel({
             >
               Top Trust
             </FilterButton>
+            <ContextInfo
+              title="Top Trust"
+              message={`Top Trust sorts responses by the helper's trust score, highest first. ${TRUST_SCORE_INFO}`}
+              className="lg:hidden"
+            />
 
             <FilterButton
               active={filter === "latest"}

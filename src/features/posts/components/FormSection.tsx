@@ -74,7 +74,7 @@ export function OptionChip({
 export function CharCount({ value, max }: { value: number; max: number }) {
   return (
     <span
-      className={`text-[11px] tabular-nums ${value >= max ? "text-[#FF3F3F]" : "theme-text-muted"}`}
+      className={`text-[11px] tabular-nums ${value >= max ? "text-red-500" : "theme-text-muted"}`}
     >
       {value}/{max}
     </span>

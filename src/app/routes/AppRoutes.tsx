@@ -49,6 +49,7 @@ interface AppRoutesProps {
   onUpdateStatus: (
     postId: string,
     status: Post["status"],
+    responseIds?: string[],
   ) => void | Promise<void>;
 
   onDeleteListing: (postId: string) => void | Promise<void>;

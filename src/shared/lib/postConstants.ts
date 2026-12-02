@@ -71,7 +71,7 @@ export function getCategoryPresentation(category: string) {
     label: category
       .replace(/[_-]+/g, " ")
       .replace(/\b\w/g, (letter) => letter.toUpperCase()),
-    color: CATEGORY_COLORS[normalizedCategory] ?? "#FF3F3F",
+    color: CATEGORY_COLORS[normalizedCategory] ?? "var(--app-accent)",
   };
 }
 

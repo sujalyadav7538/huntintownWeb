@@ -85,7 +85,7 @@ export default function PostGridCard({
 
   const timeLabel = post?.expiresAt ? getPostExpiryLabel(post.expiresAt) : null;
 
-  const accent = CATEGORY_COLORS[post?.category?.toLowerCase()] ?? "#FF3F3F";
+  const accent = CATEGORY_COLORS[post?.category?.toLowerCase()] ?? "var(--app-accent)";
 
   return (
     <article
@@ -93,9 +93,9 @@ export default function PostGridCard({
         group relative flex ${
           compact
             ? compactDetails
-              ? "h-64 max-[380px]:h-68"
-              : "h-68 max-[380px]:h-73"
-            : "h-73"
+              ? "lg:h-64"
+              : "lg:h-68"
+            : "lg:h-73"
         } min-w-0 cursor-pointer flex-col
         overflow-hidden rounded-2xl
         theme-post-card
@@ -120,7 +120,7 @@ export default function PostGridCard({
       />
 
       {/* Header */}
-      <header className="flex items-center justify-between gap-3">
+      <header className="flex items-center justify-between gap-3 lg:order-0">
         {/* Author */}
         {post.author ? (
           <UserProfileLink
@@ -133,6 +133,7 @@ export default function PostGridCard({
               src={post.author.avatar}
               className="h-7 w-7 shrink-0 rounded-full"
               imageClassName="object-cover"
+              fallbackClassName="text-xs font-semibold leading-none lg:text-base lg:leading-normal"
             />
             <span className="truncate text-[10px] font-medium text-zinc-400 hover:text-zinc-100">
               {post.author.name}
@@ -140,7 +141,7 @@ export default function PostGridCard({
 
             {post?.author?.trustscore != null && (
               <span className="shrink-0 text-[9px] text-zinc-500 flex flex-row gap-1">
-                <Shield className="h-3 w-3 shrink-0 text-red-500" />
+                <Shield className="h-3 w-3 shrink-0 text-(--app-accent)" />
                 {post?.author?.trustscore.toFixed(0)}
               </span>
             )}
@@ -167,7 +168,7 @@ export default function PostGridCard({
       </header>
 
       {/* Title */}
-      <div className="mt-4">
+      <div className="mt-3 lg:order-1 lg:mt-4">
         <h3
           className={`
             ${compactDetails ? "line-clamp-1" : "line-clamp-2"}
@@ -183,37 +184,14 @@ export default function PostGridCard({
         </h3>
       </div>
 
-      {/* Description */}
-      {post?.description && (
-        <p className="mt-2 line-clamp-2 text-[10px] leading-relaxed text-zinc-600">
-          {post.description}
-        </p>
-      )}
-
       {/* Details */}
       <div
-        className={`mt-4 flex gap-1.5 ${
+        className={`mt-2 flex gap-1.5 lg:order-3 lg:mt-4 ${
           compactDetails
             ? "min-w-0 flex-nowrap overflow-hidden"
             : "flex-wrap"
         }`}
       >
-        {post?.address && (
-          <span
-            className={`
-              inline-flex min-w-0 items-center gap-1.5
-              rounded-lg border border-white/5.5
-              bg-white/2.5
-              ${compactDetails ? "flex-[0_1_auto] overflow-hidden px-1.5" : "max-w-full px-2"} py-1.5
-              text-[9px] text-zinc-500
-            `}
-          >
-            <MapPin className="h-3 w-3 shrink-0 text-zinc-600" />
-
-            <span className="truncate">{post.address}</span>
-          </span>
-        )}
-
         {post?.budget && (
           <span
             className={`
@@ -221,7 +199,7 @@ export default function PostGridCard({
               rounded-lg border border-white/5.5
               bg-white/2.5
               ${compactDetails ? "flex-[0_1_auto] overflow-hidden px-1.5" : "px-2"} py-1.5
-              text-[9px] text-zinc-500
+              text-[9px] text-zinc-500 lg:order-1
             `}
           >
             <IndianRupee className="h-3 w-3 shrink-0 text-emerald-700" />
@@ -232,6 +210,22 @@ export default function PostGridCard({
           </span>
         )}
 
+        {post?.address && (
+          <span
+            className={`
+              inline-flex min-w-0 items-center gap-1.5
+              rounded-lg border border-white/5.5
+              bg-white/2.5
+              ${compactDetails ? "flex-[0_1_auto] overflow-hidden px-1.5" : "max-w-full px-2"} py-1.5
+              text-[9px] text-zinc-500 lg:order-0
+            `}
+          >
+            <MapPin className="h-3 w-3 shrink-0 text-zinc-600" />
+
+            <span className="truncate">{post.address}</span>
+          </span>
+        )}
+
         {(post?.timeline || (timeLabel && !expired)) && (
           <span
             className={`
@@ -239,7 +233,7 @@ export default function PostGridCard({
               rounded-lg border border-white/5.5
               bg-white/2.5
               ${compactDetails ? "flex-[0_1_auto] overflow-hidden px-1.5" : "px-2"} py-1.5
-              text-[9px] text-zinc-500
+              text-[9px] text-zinc-500 lg:order-2
             `}
           >
             <Clock className="h-3 w-3 shrink-0 text-amber-600" />
@@ -249,9 +243,16 @@ export default function PostGridCard({
         )}
       </div>
 
+      {/* Description */}
+      {post?.description && (
+        <p className="mt-2 line-clamp-2 text-[10px] leading-relaxed text-zinc-600 lg:order-2">
+          {post.description}
+        </p>
+      )}
+
       {/* Optional badge / meta */}
       {meta && (
-        <div className="mt-3 flex items-center justify-between gap-2">
+        <div className="mt-3 flex items-center justify-between gap-2 lg:order-4">
           <div className="ml-auto">{meta}</div>
         </div>
       )}
@@ -260,7 +261,7 @@ export default function PostGridCard({
       {showFooter && (
         <div
           className={`
-            mt-auto flex items-center justify-between gap-3
+            mt-3 flex items-center justify-between gap-3 lg:order-5 lg:mt-auto
             border-t border-white/5.5
             pt-3
           `}
@@ -311,7 +312,7 @@ export default function PostGridCard({
           h-px
           bg-linear-to-r
           from-transparent
-          via-[#FF3F3F]/60
+          via-[#1A63D8]/60
           to-transparent
           opacity-0
           transition-opacity

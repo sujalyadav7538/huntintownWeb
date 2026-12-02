@@ -12,6 +12,11 @@ const FEATURES = [
     accent: "home-icon-emerald",
     description:
       "Profiles include reviews, trust scores, badges and response metrics so you can make informed decisions.",
+    mobilePoints: [
+      "See reviews and trust scores",
+      "Explore earned badges",
+      "Check response insights",
+    ],
   },
   {
     icon: MessageCircleMore,
@@ -19,6 +24,11 @@ const FEATURES = [
     accent: "home-icon-cyan",
     description:
       "Start a secure in-app conversation with an applicant directly from their offer.",
+    mobilePoints: [
+      "Review an applicant's offer",
+      "Start a conversation from the offer",
+      "Chat privately in the app",
+    ],
   },
   {
     icon: Wallet,
@@ -26,6 +36,11 @@ const FEATURES = [
     accent: "home-icon-amber",
     description:
       "HuntInTown never takes a percentage from your agreed payment. You decide the price together.",
+    mobilePoints: [
+      "No platform commission",
+      "Agree on pricing directly",
+      "Payments remain between users",
+    ],
   },
   {
     icon: Users,
@@ -33,19 +48,24 @@ const FEATURES = [
     accent: "home-icon-sky",
     description:
       "Find reliable people nearby for everyday tasks, services and local collaborations.",
+    mobilePoints: [
+      "Find people nearby",
+      "Get help with everyday tasks",
+      "Connect for local services and collaborations",
+    ],
   },
 ];
 
 export default function WhyHuntInTown() {
   return (
-    <section className="py-8 sm:py-12">
+    <section className="py-4 lg:py-12">
       <div className="">
-        <div className="text-center max-w-3xl mx-auto mb-6 sm:mb-12">
-          <p className="landing-eyebrow font-semibold uppercase tracking-[0.2em] text-sm">
+        <div className="text-center max-w-3xl mx-auto mb-4 lg:mb-12">
+          <p className="landing-eyebrow hidden font-semibold uppercase tracking-[0.2em] text-sm lg:block">
             WHY HUNTINTOWN
           </p>
 
-          <h2 className="mt-3 text-3xl sm:text-4xl font-black theme-text-primary">
+          <h2 className="text-3xl sm:text-4xl font-black theme-text-primary lg:mt-3">
             Built Around Trust,
             <span className="landing-eyebrow"> Not Transactions</span>
           </h2>
@@ -72,7 +92,7 @@ export default function WhyHuntInTown() {
               const Icon = feature.icon;
 
               return (
-                <SwiperSlide key={feature.title}>
+                <SwiperSlide key={feature.title} className="h-auto">
                   <FeatureCard feature={feature} Icon={Icon} />
                 </SwiperSlide>
               );
@@ -118,7 +138,7 @@ function FeatureCard({
 }: {
   feature: {
     title: string;
-    description: string;
+    mobilePoints: string[];
     accent: string;
   };
   Icon: React.ElementType;
@@ -133,18 +153,16 @@ function FeatureCard({
         p-5 sm:p-7
       "
     >
-      <div
-        className="
-          mb-4 sm:mb-6 flex h-11 w-11 sm:h-14 sm:w-14 items-center justify-center
-          rounded-xl landing-icon-box
-        "
-      >
-        <Icon className={`h-5 w-5 sm:h-7 sm:w-7 ${feature.accent}`} />
+      <div className="mb-3 flex items-center gap-3">
+        <div className="landing-icon-box flex h-11 w-11 shrink-0 items-center justify-center rounded-xl">
+          <Icon className={`h-5 w-5 ${feature.accent}`} aria-hidden="true" />
+        </div>
+        <h3 className="text-base font-bold theme-text-primary">{feature.title}</h3>
       </div>
 
-      <h3 className="mb-2 sm:mb-3 text-base sm:text-lg font-bold theme-text-primary">{feature.title}</h3>
-
-      <p className="text-sm leading-6 sm:leading-7 theme-text-muted">{feature.description}</p>
+      <ul className="list-disc space-y-1 pl-5 text-sm leading-6 theme-text-muted">
+        {feature.mobilePoints.map((point) => <li key={point}>{point}</li>)}
+      </ul>
     </div>
   );
 }

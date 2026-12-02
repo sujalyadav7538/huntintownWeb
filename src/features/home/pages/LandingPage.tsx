@@ -73,13 +73,13 @@ export default function HomePage({
         activePosts={activePosts}
         onPostRequirement={onPostRequirement}
         onExplore={onExplore}
-      />
-
-      <HomePostCarousel
-        posts={activePosts.slice(0, 5)}
-        onExplore={onExplore}
-        onSelectPost={onExplorePost}
-      />
+      >
+        <HomePostCarousel
+          posts={activePosts.slice(0, 5)}
+          onExplore={onExplore}
+          onSelectPost={onExplorePost}
+        />
+      </HeroSection>
 
       <div className="px-2 sm:px-6 lg:px-10">
         <AnimatedContent revealOnScroll duration={0.5}>
@@ -127,12 +127,12 @@ function HomePostCarousel({
 
   return (
     <section
-      className="px-2 py-4 sm:px-6 lg:px-10"
+      className="px-2 py-2 sm:px-6 lg:px-10 lg:py-4"
       aria-labelledby="home-posts-title"
     >
-      <div className="mb-4 flex items-end justify-between pl-1 gap-4">
+      <div className="mb-3 flex items-end justify-between pl-1 gap-4 lg:mb-4">
         <div>
-          <p className="mb-1 text-[11px] font-bold uppercase theme-text-muted">
+          <p className="mb-1 hidden text-[11px] font-bold uppercase theme-text-muted lg:block">
             Happening nearby
           </p>
           <h2
@@ -187,19 +187,34 @@ function HomePostCarousel({
       </div>
 
       {posts.length === 0 ? (
-        <div className="flex flex-wrap items-center justify-between gap-4 py-6">
-          <p className="text-sm theme-text-muted">
-            No live requests right now. Explore to see what is happening nearby.
-          </p>
-          <button
-            type="button"
-            onClick={onExplore}
-            className="theme-btn-accent inline-flex h-10 items-center gap-2 rounded-lg px-4 text-sm font-semibold transition"
-          >
-            View all requests
-            <ArrowUpRight className="h-4 w-4" aria-hidden="true" />
-          </button>
-        </div>
+        <>
+          <div className="theme-panel-soft flex items-center gap-3 rounded-xl border p-4 lg:hidden">
+            <span className="theme-btn-accent-soft flex h-10 w-10 shrink-0 items-center justify-center rounded-xl border">
+              <Compass className="h-5 w-5" aria-hidden="true" />
+            </span>
+            <div>
+              <p className="text-sm font-semibold theme-text-primary">
+                No requests to show yet
+              </p>
+              <p className="mt-1 text-xs leading-5 theme-text-muted">
+                Check back soon or explore your community.
+              </p>
+            </div>
+          </div>
+          <div className="hidden flex-wrap items-center justify-between gap-4 py-6 lg:flex">
+            <p className="text-sm theme-text-muted">
+              No live requests right now. Explore to see what is happening nearby.
+            </p>
+            <button
+              type="button"
+              onClick={onExplore}
+              className="theme-btn-accent inline-flex h-10 items-center gap-2 rounded-lg px-4 text-sm font-semibold transition"
+            >
+              View all requests
+              <ArrowUpRight className="h-4 w-4" aria-hidden="true" />
+            </button>
+          </div>
+        </>
       ) : (
         <>
           <div className="hidden lg:flex lg:gap-3">
@@ -285,7 +300,7 @@ function HomePostCarousel({
                     aria-current={activeSlide === index ? "true" : undefined}
                     className={`h-2 rounded-full transition-all ${
                       activeSlide === index
-                        ? "w-5 bg-(--app-red)"
+                        ? "w-5 bg-(--app-accent)"
                         : "w-2 bg-zinc-500/60"
                     }`}
                   />

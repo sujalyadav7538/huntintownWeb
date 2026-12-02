@@ -31,7 +31,7 @@ const CATEGORY_COLORS = {
   tutoring: "#8B5CF6",
   delivery: "#EC4899",
   repair: "#EF4444",
-  default: "#FF3F3F",
+  default: "var(--app-accent)",
 };
 
 const MessageSidebar = ({
@@ -162,7 +162,7 @@ const MessageSidebar = ({
 
 const LoadingState = ({ mode }) => {
   return (
-    <div className="flex flex-col items-center justify-center px-6 py-16">
+    <div className="flex flex-col items-center justify-center px-6 py-8 md:py-16">
       <div className="h-5 w-5 animate-spin rounded-full border-2 border-zinc-700 border-t-[#FF3F3F]" />
 
       <p className="mt-3 text-[11px] text-zinc-600">
@@ -275,7 +275,7 @@ const MyChatsList = ({ chats, selectedChatId, onSelectChat }) => {
         return (
           <div
             key={chat._id}
-            className={`group relative flex w-full items-center gap-3 px-4 py-4 text-left transition-colors ${
+            className={`group relative flex w-full items-center gap-3 px-4 py-3 text-left transition-colors md:py-4 ${
               selected ? "bg-white/[0.045]" : "hover:bg-white/[0.025]"
             }`}
           >
@@ -350,7 +350,7 @@ const MyChatsList = ({ chats, selectedChatId, onSelectChat }) => {
 
 const EmptyState = ({ icon: Icon, title, description }) => {
   return (
-    <div className="flex flex-col items-center px-7 py-16 text-center">
+    <div className="flex flex-col items-center px-7 py-8 text-center md:py-16">
       <div className="flex h-11 w-11 items-center justify-center rounded-2xl border border-white/[0.05] bg-white/[0.025]">
         <Icon className="h-5 w-5 text-zinc-700" />
       </div>

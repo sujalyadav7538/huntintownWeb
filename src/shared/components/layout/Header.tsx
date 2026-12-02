@@ -27,6 +27,7 @@ export default function Header({
 
   const isAuthenticated = useAppSelector((s) => s.auth.isAuthenticated);
   const theme = useAppSelector((s) => s.ui.theme);
+  const isSidePanelOpen = useAppSelector((s) => s.ui.isSidePanelOpen);
 
   const unreadMessagesCount = useAppSelector((s) => s.conversations.unreadMessageCount);
 
@@ -62,6 +63,7 @@ export default function Header({
           setActiveTab={setActiveTab}
           unreadMessagesCount={unreadMessagesCount}
           handleSidePanelOpen={handleSidePanelOpen}
+          isSidePanelOpen={isSidePanelOpen}
           theme={theme}
           onToggleTheme={onToggleTheme}
         />

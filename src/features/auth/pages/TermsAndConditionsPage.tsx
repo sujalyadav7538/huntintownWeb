@@ -14,7 +14,7 @@ export default function TermsAndConditionsPage({
 
   const content = (
     <div className="relative mx-auto max-w-3xl ">
-      <header className="mb-8 border-b border-white/10 pb-6">
+      <header className="mb-5 border-b border-white/10 pb-4 lg:mb-8 lg:pb-6">
         <p className="text-xs font-semibold uppercase tracking-wider text-[#FF6B6B]">
           HuntInTown
         </p>
@@ -33,7 +33,7 @@ export default function TermsAndConditionsPage({
         </p>
       </header>
 
-      <div className="space-y-8 text-sm leading-7 text-zinc-300">
+      <div className="space-y-5 text-sm leading-7 text-zinc-300 lg:space-y-8">
         {/* Terms */}
         <section id="terms">
           <h2 className="mb-3 text-lg font-semibold text-white">
@@ -452,7 +452,7 @@ export default function TermsAndConditionsPage({
 
   if (mode === "page") {
     return (
-      <main className="theme-page-shell min-h-screen px-4 py-10 text-white sm:px-6">
+      <main className="theme-page-shell min-h-screen px-4 py-5 text-white sm:px-6 lg:py-10">
         <article className="mx-auto max-w-3xl rounded-xl border border-white/10 bg-black px-4 py-6 sm:px-8 sm:py-8">
           {onClose && <button type="button" onClick={onClose} className="mb-6 text-sm text-zinc-400">Back to sign up</button>}
           {content}

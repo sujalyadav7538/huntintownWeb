@@ -74,6 +74,21 @@ export default function PostDetail({
   const [hasApplied, setHasApplied] = useState(viewOnly || previouslyApplied);
   const [activityError, setActivityError] = useState("");
   const [activityLoading, setActivityLoading] = useState(isAuthenticated);
+  const [profileError, setProfileError] = useState("");
+
+  const handleViewProfile = (user: User) => {
+    const userId = user?.id || user?._id;
+    if (!userId) {
+      setProfileError("This profile is unavailable.");
+      return;
+    }
+    setProfileError("");
+    if (onViewProfile) {
+      onViewProfile(user);
+    } else {
+      navigate(`/profile/${encodeURIComponent(userId)}`);
+    }
+  };
 
   useEffect(() => {
     if (viewOnly) {
@@ -162,6 +177,7 @@ export default function PostDetail({
   return (
     <div className={`relative flex min-h-0 w-full flex-col theme-page-shell ${viewOnly ? "wrap-anywhere" : "h-full"}`}>
       {activityError && <p role="alert" className="px-4 py-2 text-sm text-red-400">{activityError}</p>}
+      {profileError && <p role="alert" className="px-4 py-2 text-sm text-red-400">{profileError}</p>}
       <div className={viewOnly ? "min-w-0" : "min-h-0 flex-1 overflow-hidden"}>
         <div
           className={`mx-auto w-full max-w-7xl ${viewOnly ? "" : "h-full"} ${
@@ -174,7 +190,7 @@ export default function PostDetail({
               post={post}
               onBack={onBack}
               backLabel={backLabel}
-              onViewProfile={onViewProfile}
+              onViewProfile={handleViewProfile}
               onApply={handleResponseOpen}
               expired={expired}
               hasApplied={hasApplied}
@@ -190,7 +206,7 @@ export default function PostDetail({
               post={post}
               onBack={onBack}
               backLabel={backLabel}
-              onViewProfile={onViewProfile}
+              onViewProfile={handleViewProfile}
               onApply={handleResponseOpen}
               expired={expired}
               hasApplied={hasApplied}
@@ -210,7 +226,7 @@ export default function PostDetail({
                 post={post}
                 hasApplied={hasApplied}
                 applicationUnavailable={activityLoading || Boolean(activityError)}
-                onViewProfile={onViewProfile}
+                onViewProfile={handleViewProfile}
                 onApply={handleResponseOpen}
                 responseLimit={responseLimit}
                 onStartChat={onStartChat}
@@ -489,7 +505,7 @@ function LeftPanelMobile({
     : "Just now";
 
   return (
-    <main className={`min-h-0 min-w-0 py-4 lg:hidden ${viewOnly ? "" : "overflow-y-auto scrollbar-hide"}`}>
+    <main className={`min-h-0 min-w-0 py-3 lg:hidden ${viewOnly ? "" : "overflow-y-auto scrollbar-hide"}`}>
       {/* Header */}
       <div className="flex items-center justify-between">
         <button
@@ -504,7 +520,7 @@ function LeftPanelMobile({
       </div>
 
       {/* Content */}
-      <section className="mt-6">
+      <section className="mt-4">
         {/* Author */}
         <div className="flex items-center justify-between gap-3">
           <button
@@ -542,7 +558,7 @@ function LeftPanelMobile({
         </div>
 
         {/* Status */}
-        <div className="mt-5 flex flex-wrap items-center gap-1.5">
+        <div className="mt-3 flex flex-wrap items-center gap-1.5">
           {post.category && (
             <span
               className="rounded-md border px-2 py-1 text-[9px] font-bold uppercase tracking-wide"
@@ -585,7 +601,7 @@ function LeftPanelMobile({
         </div>
 
         {/* Title */}
-        <div className="mt-6">
+        <div className="mt-4">
           <h1 className="wrap-anywhere text-[27px] font-semibold leading-[1.15] tracking-[-0.025em] text-zinc-100">
             {post.title}
           </h1>
@@ -599,7 +615,7 @@ function LeftPanelMobile({
         </div>
 
         {/* Requirement Info */}
-        <div className="mt-7 grid grid-cols-3 divide-x divide-white/8 border-y border-white/8 py-4">
+        <div className="mt-4 grid grid-cols-3 divide-x divide-white/8 border-y border-white/8 py-3">
           {/* Location */}
           <div className="min-w-0 pr-3">
             <p className="text-[9px] font-semibold uppercase tracking-wider text-zinc-600">
@@ -635,7 +651,7 @@ function LeftPanelMobile({
         </div>
 
         {/* Trust */}
-        <div className="mt-5 flex flex-wrap items-center gap-2 text-[9px] text-zinc-600">
+        <div className="mt-3 flex flex-wrap items-center gap-2 text-[9px] text-zinc-600">
           <span className="text-zinc-500">Posted on HuntInTown</span>
           <span>•</span>
           <span>Safe</span>
@@ -647,7 +663,7 @@ function LeftPanelMobile({
 
         {/* Attachments */}
         {post.images?.length > 0 && (
-          <div className="mt-7">
+          <div className="mt-4">
             <div className="mb-3 flex items-center justify-between">
               <p className="text-[9px] font-semibold uppercase tracking-[0.14em] text-zinc-600">
                 Attachments
@@ -664,7 +680,7 @@ function LeftPanelMobile({
         )}
 
         {/* Responses */}
-        <div className="mt-8 border-t border-white/8 pt-7">
+        <div className="mt-5 border-t border-white/8 pt-4">
           <ResponsesPanel
             post={post}
             hasApplied={hasApplied}

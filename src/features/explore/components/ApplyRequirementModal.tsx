@@ -506,14 +506,13 @@ function ApplyFormContent({
             justify-center
             gap-2
             rounded-full
-            bg-[#FF3F3F]
+            theme-btn-accent
             px-5
             py-2.5
             text-[10px]
             font-bold
             text-white
             transition
-            hover:bg-[#e93636]
             active:scale-[0.98]
             disabled:cursor-not-allowed
             disabled:opacity-40

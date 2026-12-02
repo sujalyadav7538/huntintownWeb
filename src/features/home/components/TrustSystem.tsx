@@ -22,6 +22,11 @@ const TRUST_FEATURES = [
       "Reviews and completed work shape your score",
       "Response behaviour, reliability and participation also contribute",
     ],
+    mobilePoints: [
+      "Reviews contribute to your score",
+      "Completed work helps shape it",
+      "Response behaviour and reliability also count",
+    ],
   },
   {
     icon: Award,
@@ -30,6 +35,11 @@ const TRUST_FEATURES = [
     bullets: [
       "Earn badges by consistently helping the community",
       "High-quality interactions count toward progress",
+    ],
+    mobilePoints: [
+      "Help people in the community",
+      "Contribute consistently",
+      "Quality interactions count toward badges",
     ],
   },
   {
@@ -40,6 +50,11 @@ const TRUST_FEATURES = [
       "Only genuine collaborations contribute to your reputation",
       "Verified experiences make reviews more trustworthy",
     ],
+    mobilePoints: [
+      "Reviews reflect genuine collaborations",
+      "They contribute to your reputation",
+      "Verified experiences support trust",
+    ],
   },
   {
     icon: Zap,
@@ -47,6 +62,11 @@ const TRUST_FEATURES = [
     accent: "trust-icon-cyan",
     bullets: [
       "Quick responses build confidence",
+      "Help others choose reliable collaborators",
+    ],
+    mobilePoints: [
+      "Quick responses build confidence",
+      "Response behaviour informs reputation",
       "Help others choose reliable collaborators",
     ],
   },
@@ -58,6 +78,11 @@ const TRUST_FEATURES = [
       "Repeated policy violations can reduce credibility",
       "Poor conduct affects community trust over time",
     ],
+    mobilePoints: [
+      "Policy violations can reduce credibility",
+      "Poor conduct affects community trust",
+      "Reputation reflects participation over time",
+    ],
   },
   {
     icon: UserCheck,
@@ -67,19 +92,24 @@ const TRUST_FEATURES = [
       "Complete profiles help other members get to know you",
       "Verified information supports confident collaboration",
     ],
+    mobilePoints: [
+      "Complete your profile",
+      "Help others get to know you",
+      "Verified information supports trust",
+    ],
   },
 ];
 
 export default function TrustSystem() {
   return (
-    <section id="trust-system" className="scroll-mt-20 py-8 sm:py-12">
+    <section id="trust-system" className="scroll-mt-20 py-4 lg:py-12">
       <div>
-        <div className="mx-auto mb-6 max-w-3xl text-center sm:mb-12">
-          <p className="landing-eyebrow text-sm font-semibold uppercase tracking-[0.2em]">
+        <div className="mx-auto mb-4 max-w-3xl text-center lg:mb-12">
+          <p className="landing-eyebrow hidden text-sm font-semibold uppercase tracking-[0.2em] lg:block">
             TRUST ECOSYSTEM
           </p>
 
-          <h2 className="theme-text-primary mt-4 text-3xl font-black sm:text-4xl">
+          <h2 className="theme-text-primary text-3xl font-black sm:text-4xl lg:mt-4">
             Reputation That Is
             <span className="landing-eyebrow"> Earned</span>,
             Not Claimed
@@ -104,7 +134,7 @@ export default function TrustSystem() {
               const Icon = item.icon;
 
               return (
-                <SwiperSlide key={item.title}>
+                <SwiperSlide key={item.title} className="h-auto">
                   <TrustCardMobile item={item} Icon={Icon} />
                 </SwiperSlide>
               );
@@ -149,13 +179,13 @@ function TrustCardMobile({
 }: {
   item: {
     title: string;
-    bullets: string[];
+    mobilePoints: string[];
     accent: string;
   };
   Icon: React.ElementType;
 }) {
   return (
-    <article className="home-feature-card landing-card rounded-2xl p-5 sm:p-7">
+    <article className="h-full landing-card rounded-2xl p-5 sm:p-7">
       <div className="mb-3 flex items-center gap-3 sm:mb-5 sm:gap-4">
         <div className="landing-icon-box flex h-11 w-11 shrink-0 items-center justify-center rounded-xl sm:h-14 sm:w-14">
           <Icon
@@ -170,7 +200,7 @@ function TrustCardMobile({
       </div>
 
       <ul className="theme-text-muted list-disc space-y-1 pl-5 text-sm leading-6 sm:leading-7">
-        {item.bullets.map((bullet) => (
+        {item.mobilePoints.map((bullet) => (
           <li key={bullet}>{bullet}</li>
         ))}
       </ul>

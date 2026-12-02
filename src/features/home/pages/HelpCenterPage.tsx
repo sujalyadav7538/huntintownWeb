@@ -62,15 +62,15 @@ export default function HelpCenterPage() {
 
   return (
     <>
-      <section className="mx-auto max-w-3xl px-4 py-10 sm:py-14">
+      <section className="mx-auto max-w-3xl px-4 py-5 lg:py-14">
         <Link to="/" className="theme-text-secondary text-sm underline underline-offset-4">
           Back to home
         </Link>
-        <h1 className="theme-text-primary mt-6 text-3xl font-bold">Help Center</h1>
+        <h1 className="theme-text-primary mt-3 text-3xl font-bold lg:mt-6">Help Center</h1>
         <p className="theme-text-muted mt-3 text-sm leading-6">
           Answers to common questions about using HuntInTown.
         </p>
-        <div className="mt-8 space-y-3">
+        <div className="mt-5 space-y-3 lg:mt-8">
           {questions.map((item) => (
             <details key={item.question} className="theme-panel theme-divider rounded-xl border p-5">
               <summary className="theme-text-primary cursor-pointer text-sm font-semibold">
@@ -83,7 +83,7 @@ export default function HelpCenterPage() {
             </details>
           ))}
         </div>
-        <div className="theme-panel theme-divider mt-8 rounded-xl border p-5">
+        <div className="theme-panel theme-divider mt-5 rounded-xl border p-5 lg:mt-8">
           <h2 className="theme-text-primary font-semibold">Still need help?</h2>
           <p className="theme-text-muted mt-2 text-sm">Find the right contact for your question.</p>
           <Link to="/contact" className="theme-btn-accent mt-4 inline-block rounded-lg px-4 py-2 text-sm font-semibold">

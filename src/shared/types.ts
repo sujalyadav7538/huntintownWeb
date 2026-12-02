@@ -102,6 +102,7 @@ export interface UserMetric {
     contactScore: number;
     acceptanceScore: number;
     completedResponses: number;
+    chatCompletedResponses?: number;
     cancelledResponses: number;
     completionScore: number;
     score?: number;

@@ -198,8 +198,8 @@ export default function App() {
   );
 
   const handleUpdateStatus = useCallback(
-    async (postId: string, status: Post["status"]) => {
-      await dispatch(updatePostStatusThunk(postId, status) as any);
+    async (postId: string, status: Post["status"], responseIds?: string[]) => {
+      await dispatch(updatePostStatusThunk(postId, status, responseIds));
       const labels: Record<Post["status"], string> = {
         live: "Requirement reopened.",
         in_progress: "Requirement marked in progress.",
@@ -287,7 +287,6 @@ export default function App() {
             activeTab={activeTab}
             setActiveTab={setActiveTab}
             isAuthenticated={isAuthenticated}
-            currentUser={currentUser}
             onCreatePost={guardedOpenCreatePost}
           />
         )}

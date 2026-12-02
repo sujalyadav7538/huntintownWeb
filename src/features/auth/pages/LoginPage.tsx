@@ -194,8 +194,8 @@ export default function LoginPage({ onLogin }: LoginPageProps) {
 
   return (
     <>
-    <main className="min-h-dvh  text-white">
-      <div className="mx-auto grid min-h-dvh w-full max-w-7xl lg:grid-cols-[minmax(0,1fr)_520px]">
+    <main className="min-h-[calc(100dvh-7.5rem)] text-white sm:min-h-dvh">
+      <div className="mx-auto grid min-h-[calc(100dvh-7.5rem)] w-full max-w-7xl sm:min-h-dvh lg:grid-cols-[minmax(0,1fr)_520px]">
         {/* =====================================================
          * LEFT — Desktop Brand / Context
          * ===================================================== */}
@@ -212,7 +212,7 @@ export default function LoginPage({ onLogin }: LoginPageProps) {
                 <span className="h-1.5 w-1.5 rounded-full bg-[#FF3F3F]" />
 
                 <span className="text-[10px] font-bold uppercase tracking-[0.2em] text-zinc-500">
-                  HuntIn<b className="text-red-600 text-xs">Town</b> Your local
+                  HuntIn<b className="text-(--app-accent) text-xs">Town</b> Your local
                   community
                 </span>
               </div>
@@ -266,12 +266,12 @@ export default function LoginPage({ onLogin }: LoginPageProps) {
         {/* =====================================================
          * RIGHT — Authentication
          * ===================================================== */}
-        <section className="flex min-h-dvh w-full sm:items-center justify-center px-5 py-5 sm:px-8 ">
+        <section className="flex min-h-[calc(100dvh-7.5rem)] w-full items-center justify-center px-5 py-3 sm:min-h-dvh sm:px-8 lg:py-5">
           <div className="w-full max-w-97.5">
             {/* =================================================
              * Heading
              * ================================================= */}
-            <div className="mb-5">
+            <div className="mb-4 lg:mb-5">
               <h2 className="text-2xl font-bold tracking-tight text-white">
                 {isSignup ? "Create your account" : "Welcome back"}
               </h2>
@@ -286,7 +286,7 @@ export default function LoginPage({ onLogin }: LoginPageProps) {
             {/* =================================================
              * Auth Toggle
              * ================================================= */}
-            <div className="mb-7 flex border-b border-white/8">
+            <div className="mb-4 flex border-b border-white/8 lg:mb-7">
               <button
                 type="button"
                 onClick={() => {
@@ -348,7 +348,7 @@ export default function LoginPage({ onLogin }: LoginPageProps) {
             {/* =================================================
              * Divider
              * ================================================= */}
-            <div className="my-6 flex items-center gap-4">
+            <div className="my-4 flex items-center gap-4 lg:my-6">
               <div className="h-px flex-1 bg-white/[0.07]" />
 
               <span className="text-[10px] font-medium uppercase tracking-wider text-zinc-700">
@@ -413,7 +413,7 @@ export default function LoginPage({ onLogin }: LoginPageProps) {
             {/* =================================================
              * Switch Account Type
              * ================================================= */}
-            <p className="mt-7 text-center text-xs text-zinc-600">
+            <p className="mt-4 text-center text-xs text-zinc-600 lg:mt-7">
               {isSignup ? "Already have an account?" : "Don't have an account?"}
 
               <button

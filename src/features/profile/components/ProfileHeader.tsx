@@ -124,7 +124,7 @@ export default function ProfileHeader({
 
       {/* Main profile content above UserStats */}
       <div className="px-4 pb-4 sm:px-5 sm:pb-5 md:px-6 md:pb-6">
-        <div className="relative mt-3">
+        <div className="relative sm:mt-3">
           {/* Desktop */}
           <div className="hidden sm:flex sm:items-start sm:gap-5 md:gap-6">
             <div className="relative h-24 w-24 shrink-0 md:h-28 md:w-28">
@@ -155,14 +155,14 @@ export default function ProfileHeader({
               </div>
 
               {user.role && (
-                <span className="mt-1.5 inline-flex rounded-md border border-[#ef4444]/30 bg-[#ef4444]/15 px-2 py-0.5 text-[9px] font-bold uppercase tracking-wider text-[#ff6b6b] md:text-[10px]">
+                <span className="mt-1.5 inline-flex rounded-md border border-[color-mix(in_srgb,var(--app-accent)_30%,transparent)] bg-[color-mix(in_srgb,var(--app-accent)_15%,transparent)] px-2 py-0.5 text-[9px] font-bold uppercase tracking-wider text-(--app-accent) md:text-[10px]">
                   {user.role}
                 </span>
               )}
 
               {user.address && (
                 <div className="mt-2 flex items-center gap-1.5 text-[10px] text-zinc-400 md:text-[11px]">
-                  <MapPin className="h-3 w-3 shrink-0 text-[#ef4444]" />
+                  <MapPin className="h-3 w-3 shrink-0 text-(--app-accent)" />
                   <span className="truncate">{user.address}</span>
                 </div>
               )}
@@ -178,7 +178,7 @@ export default function ProfileHeader({
               className={` mt-3 w-56 shrink-0  p-4`}
             >
               <div className="flex gap-4">
-                  <Shield className="h-10 w-10 text-[#d1d1d1] fill-red-600" />
+                  <Shield className="h-10 w-10 fill-(--app-accent) text-[#d1d1d1]" />
 
                 <div className="min-w-0">
                   <p className="theme-text-inset text-[10px] font-medium md:text-[11px]">
@@ -198,13 +198,13 @@ export default function ProfileHeader({
           </div>
 
           {/* Mobile */}
-          <div className="sm:hidden ">
-            <div className="flex flex-row gap-5">
-              <div className="relative h-20 w-20 shrink-0">
+          <div className="sm:hidden">
+            <div className="flex items-start gap-4">
+              <div className="relative -mt-9 h-24 w-24 shrink-0">
                 <UserAvatar
                   name={user.name}
                   src={user.avatar}
-                  className="h-full w-full rounded-full border-4 border-[#0d1118] bg-zinc-900 shadow-xl"
+                  className="h-full w-full rounded-full border-4 border-(--app-surface) bg-(--app-surface) shadow-xl"
                   imageClassName="object-cover"
                 />
 
@@ -228,14 +228,14 @@ export default function ProfileHeader({
                 </div>
 
                 {user.role && (
-                  <span className="mt-1 inline-flex rounded-md border border-[#ef4444]/30 bg-[#ef4444]/15 px-2 py-0.5 text-[9px] font-bold uppercase tracking-wider text-[#ff6b6b]">
+                  <span className="mt-1 inline-flex rounded-md border border-[color-mix(in_srgb,var(--app-accent)_30%,transparent)] bg-[color-mix(in_srgb,var(--app-accent)_15%,transparent)] px-2 py-0.5 text-[9px] font-bold uppercase tracking-wider text-(--app-accent)">
                     {user.role}
                   </span>
                 )}
 
                 {user.address && (
                   <div className="mt-1.5 flex items-center gap-1.5 text-[10px] text-zinc-400">
-                    <MapPin className="h-3 w-3 shrink-0 text-[#ef4444]" />
+                    <MapPin className="h-3 w-3 shrink-0 text-(--app-accent)" />
                     <span className="truncate">{user.address}</span>
                   </div>
                 )}

@@ -90,7 +90,7 @@ export default function PublishedListingItem({
             <AlertCircle className="h-4 w-4" />
           </button>
         )}
-        {post.status !== "live" && post.status !== "cancelled" && (
+        {post.status !== "live" && post.status !== "cancelled" && post.status !== "completed" && (
           <button
             type="button"
             onClick={() => onUpdateStatus(postId, "live")}

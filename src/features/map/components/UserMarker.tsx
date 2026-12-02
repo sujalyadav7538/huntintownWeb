@@ -21,7 +21,7 @@ export default function UserMarker({
       const el = document.createElement("div");
 
       el.className =
-        "w-5 h-5 rounded-full bg-red-500 border-4 border-white shadow-lg";
+        "w-5 h-5 rounded-full bg-(--app-accent) border-4 border-white shadow-lg";
 
       markerRef.current = new maplibregl.Marker(el)
         .setLngLat([location.longitude, location.latitude])

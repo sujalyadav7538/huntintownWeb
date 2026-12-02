@@ -20,6 +20,11 @@ const STEPS = [
       "Describe what you need",
       "Set your budget, location and timeline",
     ],
+    mobilePoints: [
+      "Describe what you need",
+      "Set a budget and location",
+      "Choose a timeline",
+    ],
   },
   {
     icon: Handshake,
@@ -28,6 +33,11 @@ const STEPS = [
     bullets: [
       "Nearby helpers submit offers",
       "Each offer explains how they can help",
+    ],
+    mobilePoints: [
+      "Nearby helpers submit offers",
+      "Review their proposals",
+      "See how each helper can help",
     ],
   },
   {
@@ -38,6 +48,11 @@ const STEPS = [
       "Review each helper's profile and offer",
       "Start a private chat with the people you want to contact",
     ],
+    mobilePoints: [
+      "Review each helper's profile",
+      "Compare their offers",
+      "Start a private chat",
+    ],
   },
   {
     icon: MessageCircle,
@@ -46,6 +61,11 @@ const STEPS = [
     bullets: [
       "Open a conversation from an individual offer",
       "Discuss the work directly with each helper",
+    ],
+    mobilePoints: [
+      "Open a conversation from an offer",
+      "Discuss the work with each helper",
+      "Coordinate directly in chat",
     ],
   },
   {
@@ -56,19 +76,24 @@ const STEPS = [
       "Finish the agreed work",
       "Leave an honest review to build community trust",
     ],
+    mobilePoints: [
+      "Finish the agreed work",
+      "Leave an honest review",
+      "Help build community trust",
+    ],
   },
 ];
 
 export default function HowItWorks() {
   return (
-    <section className="py-8 sm:py-12">
+    <section className="py-4 lg:py-12">
       <div>
-        <div className="text-center max-w-3xl mx-auto mb-6 sm:mb-12">
-          <p className="landing-eyebrow uppercase tracking-[0.2em] text-sm font-semibold">
+        <div className="text-center max-w-3xl mx-auto mb-4 lg:mb-12">
+          <p className="landing-eyebrow hidden uppercase tracking-[0.2em] text-sm font-semibold lg:block">
             HOW IT WORKS
           </p>
 
-          <h2 className="mt-3 text-3xl sm:text-4xl font-black theme-text-primary">
+          <h2 className="text-3xl sm:text-4xl font-black theme-text-primary lg:mt-3">
             From Requirement
             <span className="landing-eyebrow"> to Completion</span>
           </h2>
@@ -91,14 +116,13 @@ export default function HowItWorks() {
             }}
             className="home-feature-carousel pb-2"
           >
-            {STEPS.map((step, index) => {
+            {STEPS.map((step) => {
               const Icon = step.icon;
 
               return (
-                <SwiperSlide key={step.title}>
+                <SwiperSlide key={step.title} className="h-auto">
                   <StepCardMobile
                     step={step}
-                    index={index}
                     Icon={Icon}
                   />
                 </SwiperSlide>
@@ -143,21 +167,19 @@ export default function HowItWorks() {
 
 function StepCardMobile({
   step,
-  index,
   Icon,
 }: {
   step: {
     title: string;
     accent: string;
-    bullets: string[];
+    mobilePoints: string[];
   };
-  index: number;
   Icon: React.ElementType;
 }) {
   return (
     <div
       className="
-        home-feature-card
+        h-full
         rounded-2xl
         landing-card
         p-5 sm:p-7
@@ -168,18 +190,13 @@ function StepCardMobile({
           <Icon className={`h-5 w-5 sm:h-7 sm:w-7 ${step.accent}`} />
         </div>
 
-        <div className="min-w-0">
-          <p className="text-[10px] font-bold uppercase tracking-wider landing-eyebrow">
-            Step {index + 1}
-          </p>
-          <h3 className="text-base font-bold leading-tight theme-text-primary">
-            {step.title}
-          </h3>
-        </div>
+        <h3 className="min-w-0 text-base font-bold leading-tight theme-text-primary">
+          {step.title}
+        </h3>
       </div>
 
       <ul className="list-disc space-y-1 pl-5 text-sm leading-6 theme-text-muted sm:leading-7">
-        {step.bullets.map((bullet) => (
+        {step.mobilePoints.map((bullet) => (
           <li key={bullet}>{bullet}</li>
         ))}
       </ul>

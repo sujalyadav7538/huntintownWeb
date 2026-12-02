@@ -75,7 +75,7 @@ export default function DesktopNavigation({
                 className="desktop-nav-item relative flex h-9 shrink-0 cursor-pointer items-center gap-1.5 whitespace-nowrap rounded-lg px-2 text-(--app-text-muted) transition hover:text-(--app-text) lg:px-3"
                 style={active ? {
                   color: "var(--app-text)",
-                  background: "linear-gradient(135deg, rgb(255 255 255 / 18%), rgb(255 255 255 / 3%)), color-mix(in srgb, var(--app-red) 9%, transparent)",
+                  background: "linear-gradient(135deg, rgb(255 255 255 / 18%), rgb(255 255 255 / 3%)), color-mix(in srgb, var(--app-accent) 9%, transparent)",
                   boxShadow: "0 3px 10px rgb(0 0 0 / 6%)",
                   WebkitBackdropFilter: "blur(14px) saturate(160%)",
                   backdropFilter: "blur(14px) saturate(160%)",

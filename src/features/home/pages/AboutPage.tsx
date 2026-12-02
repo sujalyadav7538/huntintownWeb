@@ -12,22 +12,22 @@ const stats = [
 
 const values = [
   {
-    icon: <Target className="h-6 w-6 text-red-400" />,
+    icon: <Target className="h-6 w-6 text-(--app-accent)" />,
     title: "Precision Matching",
     desc: "Smart algorithms surface the most relevant providers for your specific requirement.",
   },
   {
-    icon: <Shield className="h-6 w-6 text-red-400" />,
+    icon: <Shield className="h-6 w-6 text-(--app-accent)" />,
     title: "Verified Network",
     desc: "Every provider goes through a verification process so you always connect with trust.",
   },
   {
-    icon: <Zap className="h-6 w-6 text-red-400" />,
+    icon: <Zap className="h-6 w-6 text-(--app-accent)" />,
     title: "Instant Responses",
     desc: "Post a requirement and start receiving responses within minutes, not days.",
   },
   {
-    icon: <MapPin className="h-6 w-6 text-red-400" />,
+    icon: <MapPin className="h-6 w-6 text-(--app-accent)" />,
     title: "Hyper-Local Focus",
     desc: "Built for Indian cities — your neighbourhood, your language, your needs.",
   },
@@ -72,22 +72,22 @@ export default function AboutPage() {
   return (
     <main className="theme-page-shell min-h-screen overflow-x-hidden">
       {/* ── HERO ── */}
-      <section className="relative px-4 sm:px-6 md:px-12 lg:px-20 pt-24 pb-16 md:pb-24 text-center overflow-hidden">
+      <section className="relative px-4 sm:px-6 md:px-12 lg:px-20 pt-6 pb-8 md:pt-24 md:pb-24 text-center overflow-hidden">
         {/* <div className="absolute -top-32 left-1/2 -translate-x-1/2 w-150 h-150 bg-red-600/15 rounded-full blur-[120px] pointer-events-none" /> */}
-        <div className="absolute top-20 -right-40 w-100 h-100 bg-red-800/10 rounded-full blur-[100px] pointer-events-none" />
+        <div className="absolute top-20 -right-40 w-100 h-100 bg-[color-mix(in_srgb,var(--app-accent)_10%,transparent)] rounded-full blur-[100px] pointer-events-none" />
 
         <div className="relative z-10 max-w-4xl mx-auto">
-          <span className="inline-flex items-center gap-2 text-xs font-semibold uppercase tracking-widest text-red-400 bg-red-500/10 border border-red-500/20 px-4 py-1.5 rounded-full mb-5">
+          <span className="inline-flex items-center gap-2 text-xs font-semibold uppercase tracking-widest text-(--app-accent) bg-[color-mix(in_srgb,var(--app-accent)_10%,transparent)] border border-[color-mix(in_srgb,var(--app-accent)_20%,transparent)] px-4 py-1.5 rounded-full mb-5">
             Our Story
           </span>
 
           <h1 className="text-3xl sm:text-4xl md:text-5xl lg:text-7xl font-extrabold leading-[1.1] tracking-tight">
-            Connecting People. <span className="text-red-500">Creating</span>{" "}
+            Connecting People. <span className="text-(--app-accent)">Creating</span>{" "}
             Opportunities.
           </h1>
 
           <p className="theme-text-secondary mx-auto mt-5 max-w-2xl text-base leading-relaxed sm:text-lg md:text-xl">
-            HuntIn<span className="text-red-500">Town</span> is built on a
+            HuntIn<span className="text-(--app-accent)">Town</span> is built on a
             simple belief: no one should miss an opportunity just because they
             don&apos;t know the right person.
           </p>
@@ -106,8 +106,8 @@ export default function AboutPage() {
       </section>
 
       {/* ── STATS BAR ── */}
-      <section className="theme-divider border-y px-4 py-8 sm:px-6 md:px-12 md:py-10 lg:px-20">
-        <div className="max-w-5xl mx-auto grid grid-cols-2 md:grid-cols-4 gap-6 md:gap-8 text-center">
+      <section className="theme-divider border-y px-4 py-5 sm:px-6 md:px-12 md:py-10 lg:px-20">
+        <div className="max-w-5xl mx-auto grid grid-cols-2 md:grid-cols-4 gap-4 md:gap-8 text-center">
           {stats.map((s) => (
             <div key={s.label}>
               <p className="theme-text-primary text-3xl font-extrabold sm:text-4xl md:text-5xl">
@@ -122,11 +122,11 @@ export default function AboutPage() {
       </section>
 
       {/* ── ABOUT / CORE BELIEF ── */}
-      <section className="px-4 sm:px-6 md:px-12 lg:px-20 py-14 md:py-24">
-        <div className="max-w-6xl mx-auto grid md:grid-cols-2 gap-10 md:gap-14 items-center">
+      <section className="px-4 sm:px-6 md:px-12 lg:px-20 py-6 md:py-24">
+        <div className="max-w-6xl mx-auto grid md:grid-cols-2 gap-6 md:gap-14 items-center">
           <div>
-            <span className="text-xs font-semibold uppercase tracking-widest text-red-400">
-              About HuntIn<span className="text-red-400">Town</span>
+            <span className="text-xs font-semibold uppercase tracking-widest text-(--app-accent)">
+              About HuntIn<span className="text-(--app-accent)">Town</span>
             </span>
             <h2 className="mt-3 text-2xl sm:text-3xl md:text-4xl font-bold leading-tight">
               No one should miss an opportunity because they don&apos;t know the
@@ -140,7 +140,7 @@ export default function AboutPage() {
               <span className="theme-text-primary font-medium">right connection</span>.
             </p>
             <p className="theme-text-secondary mt-3 text-sm leading-relaxed sm:text-base">
-              HuntIn<span className="text-red-500">Town</span> bridges that gap.
+              HuntIn<span className="text-(--app-accent)">Town</span> bridges that gap.
               We are building a community-driven platform where people can post
               their requirements and connect with genuine individuals,
               businesses, and professionals who can help.
@@ -148,8 +148,8 @@ export default function AboutPage() {
           </div>
 
           <div className="grid grid-cols-1 gap-4">
-            <div className="rounded-2xl border border-red-500/20 bg-red-500/10 p-5 sm:p-6">
-              <h3 className="text-red-400 font-semibold text-base sm:text-lg mb-2">
+            <div className="rounded-2xl border border-[color-mix(in_srgb,var(--app-accent)_20%,transparent)] bg-[color-mix(in_srgb,var(--app-accent)_10%,transparent)] p-5 sm:p-6">
+              <h3 className="text-(--app-accent) font-semibold text-base sm:text-lg mb-2">
                 The Problem
               </h3>
               <p className="theme-text-secondary text-sm leading-relaxed">
@@ -173,15 +173,15 @@ export default function AboutPage() {
       </section>
 
       {/* ── WHY HUNTINTOWN ── */}
-      <section className="theme-panel-soft px-4 py-14 sm:px-6 md:px-12 md:py-20 lg:px-20">
+      <section className="theme-panel-soft px-4 py-6 sm:px-6 md:px-12 md:py-20 lg:px-20">
         <div className="max-w-6xl mx-auto">
-          <div className="text-center mb-10 md:mb-14">
-            <span className="text-xs font-semibold uppercase tracking-widest text-red-400">
-              Why HuntIn<span className="text-red-400">Town</span>?
+          <div className="text-center mb-6 md:mb-14">
+            <span className="text-xs font-semibold uppercase tracking-widest text-(--app-accent)">
+              Why HuntIn<span className="text-(--app-accent)">Town</span>?
             </span>
             <h2 className="mt-3 text-2xl sm:text-3xl md:text-4xl font-bold">
               Finding a service is easy.{" "}
-              <span className="text-red-500">Finding the right one</span> is
+              <span className="text-(--app-accent)">Finding the right one</span> is
               harder.
             </h2>
             <p className="theme-text-secondary mx-auto mt-4 max-w-3xl text-sm leading-relaxed sm:text-base">
@@ -189,11 +189,11 @@ export default function AboutPage() {
               — website development, construction, digital marketing, legal
               services, manufacturing, design, repairs, logistics. Most
               don&apos;t know who to trust or how to evaluate quality. HuntIn
-              <span className="text-red-500">Town</span> changes that.
+              <span className="text-(--app-accent)">Town</span> changes that.
             </p>
           </div>
 
-          <div className="grid md:grid-cols-2 gap-8 md:gap-12 items-start">
+          <div className="grid md:grid-cols-2 gap-6 md:gap-12 items-start">
             {/* left — explanation */}
             <div className="theme-card rounded-2xl border p-6 sm:p-8">
               <p className="theme-text-secondary text-sm leading-relaxed sm:text-base">
@@ -204,10 +204,10 @@ export default function AboutPage() {
               </p>
               <p className="theme-text-secondary mt-4 text-sm leading-relaxed sm:text-base">
                 Even if you know nothing about a particular field, HuntIn
-                <span className="text-red-500">Town</span> helps you connect
+                <span className="text-(--app-accent)">Town</span> helps you connect
                 with people who do.
               </p>
-              <p className="theme-text-muted mt-5 border-l-2 border-red-500/50 pl-4 text-sm italic">
+              <p className="theme-text-muted mt-5 border-l-2 border-[color-mix(in_srgb,var(--app-accent)_50%,transparent)] pl-4 text-sm italic">
                 &quot;Because everyone deserves access to the right expertise,
                 the right connections, and the best possible solution.&quot;
               </p>
@@ -224,7 +224,7 @@ export default function AboutPage() {
                     key={item}
                     className="theme-card flex items-center gap-3 rounded-xl border px-4 py-3 sm:px-5 sm:py-4"
                   >
-                    <CheckCircle className="h-4 w-4 shrink-0 text-red-500 sm:h-5 sm:w-5" />
+                    <CheckCircle className="h-4 w-4 shrink-0 text-(--app-accent) sm:h-5 sm:w-5" />
                     <span className="theme-text-secondary text-sm sm:text-base">
                       {item}
                     </span>
@@ -237,10 +237,10 @@ export default function AboutPage() {
       </section>
 
       {/* ── VALUES ── */}
-      <section className="px-4 sm:px-6 md:px-12 lg:px-20 py-14 md:py-20">
+      <section className="px-4 sm:px-6 md:px-12 lg:px-20 py-6 md:py-20">
         <div className="max-w-6xl mx-auto">
-          <div className="text-center mb-10 md:mb-14">
-            <span className="text-xs font-semibold uppercase tracking-widest text-red-400">
+          <div className="text-center mb-6 md:mb-14">
+            <span className="text-xs font-semibold uppercase tracking-widest text-(--app-accent)">
               What drives us
             </span>
             <h2 className="mt-3 text-2xl sm:text-3xl md:text-4xl font-bold">
@@ -252,9 +252,9 @@ export default function AboutPage() {
             {values.map((v) => (
               <div
                 key={v.title}
-                className="theme-card cursor-pointer rounded-2xl border p-6 transition-all duration-300 hover:-translate-y-1 hover:border-red-500/40 hover:shadow-[0_0_30px_rgba(239,68,68,0.08)] sm:p-7"
+                className="theme-card cursor-pointer rounded-2xl border p-6 transition-all duration-300 hover:-translate-y-1 hover:border-[color-mix(in_srgb,var(--app-accent)_40%,transparent)] hover:shadow-[0_0_30px_color-mix(in_srgb,var(--app-accent)_8%,transparent)] sm:p-7"
               >
-                <div className="w-11 h-11 rounded-xl bg-red-500/10 flex items-center justify-center mb-4">
+                <div className="w-11 h-11 rounded-xl bg-[color-mix(in_srgb,var(--app-accent)_10%,transparent)] flex items-center justify-center mb-4">
                   {v.icon}
                 </div>
                 <h3 className="font-semibold text-base mb-2">{v.title}</h3>
@@ -268,10 +268,10 @@ export default function AboutPage() {
       </section>
 
       {/* ── VISION ── */}
-      <section className="theme-panel-soft px-4 py-14 sm:px-6 md:px-12 md:py-24 lg:px-20">
-        <div className="max-w-6xl mx-auto grid md:grid-cols-2 gap-10 md:gap-14 items-start">
+      <section className="theme-panel-soft px-4 py-6 sm:px-6 md:px-12 md:py-24 lg:px-20">
+        <div className="max-w-6xl mx-auto grid md:grid-cols-2 gap-6 md:gap-14 items-start">
           <div className="md:sticky md:top-24">
-            <span className="text-xs font-semibold uppercase tracking-widest text-red-400">
+            <span className="text-xs font-semibold uppercase tracking-widest text-(--app-accent)">
               Our Vision
             </span>
             <h2 className="mt-3 text-2xl sm:text-3xl md:text-4xl font-bold leading-tight">
@@ -284,7 +284,7 @@ export default function AboutPage() {
               connections — empowering people to solve problems, discover
               possibilities, and grow together.
             </p>
-            <p className="theme-text-muted mt-5 border-l-2 border-red-500/50 pl-4 text-sm italic sm:text-base">
+            <p className="theme-text-muted mt-5 border-l-2 border-[color-mix(in_srgb,var(--app-accent)_50%,transparent)] pl-4 text-sm italic sm:text-base">
               &quot;Because when people connect, opportunities multiply.&quot;
             </p>
           </div>
@@ -298,7 +298,7 @@ export default function AboutPage() {
                 key={item}
                 className="theme-card flex items-start gap-3 rounded-xl border px-4 py-4 sm:gap-4 sm:px-6 sm:py-5"
               >
-                <CheckCircle className="mt-0.5 h-4 w-4 shrink-0 text-red-500 sm:h-5 sm:w-5" />
+                <CheckCircle className="mt-0.5 h-4 w-4 shrink-0 text-(--app-accent) sm:h-5 sm:w-5" />
                 <span className="theme-text-secondary text-sm sm:text-base">
                   {item}
                 </span>
@@ -309,10 +309,10 @@ export default function AboutPage() {
       </section>
 
       {/* ── THE CHANGE WE WANT TO CREATE ── */}
-      <section className="px-4 sm:px-6 md:px-12 lg:px-20 py-14 md:py-20">
+      <section className="px-4 sm:px-6 md:px-12 lg:px-20 py-6 md:py-20">
         <div className="max-w-6xl mx-auto">
-          <div className="mb-10 text-center md:mb-14">
-            <span className="text-xs font-semibold uppercase tracking-widest text-red-400">
+          <div className="mb-6 text-center md:mb-14">
+            <span className="text-xs font-semibold uppercase tracking-widest text-(--app-accent)">
               Our Impact
             </span>
             <h2 className="mt-3 text-2xl sm:text-3xl md:text-4xl font-bold">
@@ -321,7 +321,7 @@ export default function AboutPage() {
             <p className="theme-text-secondary mx-auto mt-4 max-w-2xl text-sm leading-relaxed sm:text-base">
               India is full of talent, skills, businesses, and opportunities.
               Yet millions still rely on a limited circle of contacts. HuntIn
-              <span className="text-red-500">Town</span> aims to change that.
+              <span className="text-(--app-accent)">Town</span> aims to change that.
             </p>
           </div>
 
@@ -329,9 +329,9 @@ export default function AboutPage() {
             {changeItems.map((item, i) => (
               <div
                 key={i}
-                className="theme-card group relative cursor-pointer overflow-hidden rounded-2xl border p-5 transition hover:border-red-500/30 sm:p-7"
+                className="theme-card group relative cursor-pointer overflow-hidden rounded-2xl border p-5 transition hover:border-[color-mix(in_srgb,var(--app-accent)_30%,transparent)] sm:p-7"
               >
-                <div className="absolute top-0 left-0 w-1 h-full bg-linear-to-b from-red-500 to-transparent rounded-l-2xl" />
+                <div className="absolute top-0 left-0 w-1 h-full bg-linear-to-b from-(--app-accent) to-transparent rounded-l-2xl" />
                 <p className="theme-text-secondary pl-1 text-sm leading-relaxed sm:text-base">
                   {item}
                 </p>
@@ -340,7 +340,7 @@ export default function AboutPage() {
           </div>
 
           {/* closing tagline */}
-          <div className="mt-12 sm:mt-16 text-center space-y-2">
+          <div className="mt-6 md:mt-16 text-center space-y-2">
             <p className="theme-text-muted text-sm sm:text-base">
               A single connection can change a person&apos;s day.
             </p>

@@ -178,16 +178,16 @@ export default function NotificationsPage() {
   };
 
   return (
-    <div className="theme-page-shell mx-auto w-full max-w-3xl space-y-5 px-1 py-5 sm:py-7">
+    <div className="theme-page-shell mx-auto w-full max-w-3xl space-y-3 px-1 py-3 lg:space-y-5 lg:py-7">
       <header className="flex flex-wrap items-end justify-between gap-3">
         <AnimatedContent variant="fade" duration={0.3}>
-          <p className="text-[10px] font-bold uppercase tracking-[0.16em] text-[#FF3F3F]">
+          <p className="text-[10px] font-bold uppercase tracking-[0.16em] text-(--app-accent)">
             Activity
           </p>
           <h1 className="theme-text-primary mt-1 flex items-center gap-2 font-display text-xl font-bold">
             Notifications
             {unreadCount > 0 && (
-              <span className="rounded-full bg-[#FF3F3F]/12 px-2 py-0.5 text-[10px] font-bold text-[#FF3F3F]">
+              <span className="rounded-full bg-[color-mix(in_srgb,var(--app-accent)_12%,transparent)] px-2 py-0.5 text-[10px] font-bold text-(--app-accent)">
                 {unreadCount} new
               </span>
             )}
@@ -229,8 +229,8 @@ export default function NotificationsPage() {
               onClick={() => setStatus(value)}
               className={`border-b-2 px-3 py-2 text-[11px] font-semibold transition ${
                 status === value
-                  ? "border-[#FF3F3F] theme-text-primary"
-                  : "theme-text-muted border-transparent hover:text-[#FF3F3F]"
+                  ? "border-(--app-accent) theme-text-primary"
+                  : "theme-text-muted border-transparent hover:text-(--app-accent)"
               }`}
             >
               {label}
@@ -259,7 +259,7 @@ export default function NotificationsPage() {
       </div>
 
       {error && (
-        <p className="rounded-lg border border-[#FF3F3F]/30 bg-[#FF3F3F]/10 px-3 py-2 text-xs text-[#FF6B6B]">
+        <p className="rounded-lg border border-red-500/30 bg-red-500/10 px-3 py-2 text-xs text-red-400">
           {error}
         </p>
       )}
@@ -304,13 +304,13 @@ export default function NotificationsPage() {
                   key={notification._id}
                   className={`group flex items-start gap-3 rounded-xl border px-4 py-3.5 transition ${
                     unread
-                      ? "border-[#FF3F3F]/25 bg-[#FF3F3F]/6"
+                      ? "border-[color-mix(in_srgb,var(--app-accent)_25%,transparent)] bg-[color-mix(in_srgb,var(--app-accent)_6%,transparent)]"
                       : "theme-card"
                   }`}
                 >
                   <span
                     className={`mt-1.5 h-2 w-2 shrink-0 rounded-full ${
-                      unread ? "bg-[#FF3F3F]" : "bg-transparent"
+                      unread ? "bg-(--app-accent)" : "bg-transparent"
                     }`}
                   />
 
@@ -342,7 +342,7 @@ export default function NotificationsPage() {
                     <span className="theme-text-muted mt-1.5 flex items-center gap-2 text-[10px]">
                       {formatTime(notification.createdAt)}
                       {link && (
-                        <span className="inline-flex items-center gap-0.5 font-semibold text-[#FF3F3F]">
+                        <span className="inline-flex items-center gap-0.5 font-semibold text-(--app-accent)">
                           Open
                           <ChevronRight className="h-3 w-3" />
                         </span>

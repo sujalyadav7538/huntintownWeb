@@ -42,14 +42,14 @@ const PRINCIPLES = [
 
 export default function CommunityPrinciples() {
   return (
-    <section id="community-principles" className="py-8 sm:py-12 scroll-mt-20">
+    <section id="community-principles" className="py-4 lg:py-12 scroll-mt-20">
       <div className="">
-        <div className="text-center max-w-3xl mx-auto mb-6 sm:mb-12">
-          <p className="uppercase tracking-[0.2em] landing-eyebrow text-sm font-semibold">
+        <div className="text-center max-w-3xl mx-auto mb-4 lg:mb-12">
+          <p className="hidden uppercase tracking-[0.2em] landing-eyebrow text-sm font-semibold lg:block">
             COMMUNITY FIRST
           </p>
 
-          <h2 className="mt-3 text-3xl sm:text-4xl font-black theme-text-primary">
+          <h2 className="text-3xl sm:text-4xl font-black theme-text-primary lg:mt-3">
             Simple Principles.
             <span className="landing-eyebrow"> Strong Community.</span>
           </h2>
@@ -77,7 +77,7 @@ export default function CommunityPrinciples() {
               const Icon = item.icon;
 
               return (
-                <SwiperSlide key={item.title}>
+                <SwiperSlide key={item.title} className="h-auto">
                   <PrincipleCard item={item} Icon={Icon} />
                 </SwiperSlide>
               );
@@ -126,23 +126,28 @@ function PrincipleCard({
         p-5 sm:p-8
       "
     >
-      <div
-        className="
+      <div className="mb-3 flex items-center gap-3 lg:mb-0 lg:block">
+        <div
+          className="
           w-11 h-11 sm:w-16 sm:h-16
           rounded-xl
           landing-icon-box
-          flex items-center justify-center
-          mb-4 sm:mb-6
+          flex shrink-0 items-center justify-center
+          lg:mb-6
         "
-      >
-        <Icon className={`w-5 h-5 sm:w-8 sm:h-8 ${item.color}`} />
+        >
+          <Icon className={`w-5 h-5 sm:w-8 sm:h-8 ${item.color}`} aria-hidden="true" />
+        </div>
+
+        <h3 className="text-base font-bold theme-text-primary lg:mb-6 lg:text-2xl">
+          {item.title}
+        </h3>
       </div>
 
-      <h3 className="text-lg sm:text-2xl font-bold theme-text-primary mb-3 sm:mb-6">
-        {item.title}
-      </h3>
-
-      <div className="space-y-2 sm:space-y-4">
+      <ul className="list-disc space-y-1 pl-5 text-sm leading-6 theme-text-muted lg:hidden">
+        {item.points.map((point) => <li key={point}>{point}</li>)}
+      </ul>
+      <div className="hidden space-y-4 lg:block">
         {item.points.map((point) => (
           <div key={point} className="flex items-start gap-3">
             <ArrowRight className="w-4 h-4 mt-1 landing-eyebrow" aria-hidden="true" />

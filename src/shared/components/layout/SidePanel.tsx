@@ -1,19 +1,20 @@
 import { useAppDispatch, useAppSelector } from "@/src/store/hooks";
 import { toggleTheme } from "@/src/store/uiSlice";
+import { useEffect, useState } from "react";
+import { apiFetchJSON } from "@/src/shared/lib/api";
+import { useIsTablet } from "@/src/shared/hooks/useBreakpoint";
 import UserAvatar from "@/src/shared/components/UserAvatar";
 import {
-  User,
   LogOut,
   ChevronRight,
   Inbox,
   MessageSquare,
-  Compass,
+  Search,
   Sun,
   Moon,
   LogIn,
   BookOpen,
-  Footprints,
-  BowArrow,
+  ClipboardList,
 } from "lucide-react";
 import { useNavigate } from "react-router-dom";
 
@@ -34,6 +35,34 @@ export default function SidePanel({
   const currentUser = useAppSelector((s) => s.auth.currentUser);
   const isAuthenticated = useAppSelector((s) => s.auth.isAuthenticated);
   const theme = useAppSelector((s) => s.ui.theme);
+  const isTablet = useIsTablet();
+  const userId = currentUser?.id || currentUser?._id;
+  const [completion, setCompletion] = useState<number | null>(null);
+  const [completionError, setCompletionError] = useState(false);
+
+  useEffect(() => {
+    if (!open || !isAuthenticated || !userId || isTablet) return;
+
+    const controller = new AbortController();
+    setCompletion(null);
+    setCompletionError(false);
+    apiFetchJSON<{ metric?: { profileMetrics?: { completion?: number } } }>(
+      "/api/profile/metrics",
+      { signal: controller.signal },
+    )
+      .then(({ metric }) => {
+        const value = metric?.profileMetrics?.completion;
+        if (typeof value !== "number" || !Number.isFinite(value) || value < 0 || value > 100) {
+          throw new Error("Invalid profile completion");
+        }
+        setCompletion(value);
+      })
+      .catch(() => {
+        if (!controller.signal.aborted) setCompletionError(true);
+      });
+
+    return () => controller.abort();
+  }, [open, isAuthenticated, userId, isTablet]);
 
   const onToggleTheme = () => dispatch(toggleTheme());
 
@@ -50,7 +79,7 @@ export default function SidePanel({
   const navigationItems = [
     {
       label: "Explore",
-      icon: Compass,
+      icon: Search,
       path: "/explore",
       authRequired: false,
     },
@@ -62,7 +91,7 @@ export default function SidePanel({
     },
     {
       label: "Activity",
-      icon: Footprints,
+      icon: ClipboardList,
       path: "/dashboard?view=submitted",
       authRequired: true,
     },
@@ -75,8 +104,8 @@ export default function SidePanel({
     {
       label: "About",
       icon: BookOpen,
-      path: "about",
-      authRequired: true,
+      path: "/about",
+      authRequired: false,
     },
   ];
 
@@ -90,6 +119,7 @@ export default function SidePanel({
 
       {/* Mobile Drawer */}
       <aside
+        id="mobile-side-panel"
         className={`fixed left-0 top-0 z-[9999] flex lg:hidden h-dvh w-[78%] max-w-[300px] flex-col border-r border-white/[0.07] bg-[#111113] shadow-2xl shadow-black/40 transition-transform duration-300 ease-out ${open ? "translate-x-0" : "-translate-x-full"}`}
       >
         {/* Profile / Sign In */}
@@ -124,7 +154,13 @@ export default function SidePanel({
               </p>
 
               <p className="mt-0.5 text-[11px] text-zinc-500">
-                {isAuthenticated ? "View profile" : "Sign in to your account"}
+                {isAuthenticated
+                  ? completionError
+                    ? "Profile completion unavailable"
+                    : completion === null
+                      ? "Loading profile completion..."
+                      : `${completion}% profile complete`
+                  : "Sign in to your account"}
               </p>
             </div>
 
@@ -149,7 +185,7 @@ export default function SidePanel({
                   }}
                   className="group flex w-full items-center gap-4 rounded-lg px-3 py-3.5 text-left transition hover:bg-white/[0.05]"
                 >
-                  <Icon className="h-[19px] w-[19px] text-zinc-500 transition group-hover:text-[#FF3F3F]" />
+                  <Icon className="h-[19px] w-[19px] text-zinc-500 transition group-hover:text-(--app-accent)" />
 
                   <span className="text-sm font-medium text-zinc-300 transition group-hover:text-white">
                     {item.label}

@@ -9,6 +9,7 @@ import type { DashboardPost, PostStatus } from "../types";
 import ReceivedOffersView from "./ReceivedOffersView";
 import RateHelpersModal from "./RateHelpersModal";
 import RequirementCard from "./RequirementCard";
+import CompleteRequirementModal from "./CompleteRequirementModal";
 import { EmptyState, ErrorState, LoadingState } from "./RequirementUI";
 
 const PAGE_SIZE = 8;
@@ -25,7 +26,7 @@ interface PublishedRequirementsProps {
   onDataChange: (posts: DashboardPost[]) => void;
   onInitiateChat: (postId: string, conversationId?: string) => void;
   onChanged: () => void;
-  onUpdateStatus: (postId: string, status: PostStatus) => void | Promise<void>;
+  onUpdateStatus: (postId: string, status: PostStatus, responseIds?: string[]) => void | Promise<void>;
   onDeleteListing: (postId: string) => void | Promise<void>;
 }
 
@@ -42,6 +43,7 @@ export default function PublishedRequirements({
   const [visibleCount, setVisibleCount] = useState(PAGE_SIZE);
   const [loading, setLoading] = useState(true);
   const [error, setError] = useState("");
+  const [completionPost, setCompletionPost] = useState<DashboardPost | null>(null);
   const postScreen = useRouteScreen("postId");
   const ratingScreen = useRouteScreen("rate");
   const requestedPostId = postScreen.value ?? ratingScreen.value;
@@ -163,10 +165,10 @@ export default function PublishedRequirements({
         className="mb-3 flex flex-wrap items-end justify-between gap-3"
       >
         <div>
-          <p className="text-[10px] font-bold uppercase tracking-[0.16em] text-[#FF3F3F]">
+          <p className="hidden text-[10px] font-bold uppercase tracking-[0.16em] text-[#FF3F3F] md:block">
             Your listings
           </p>
-          <h2 className="theme-text-primary mt-1 font-display text-lg font-bold">
+          <h2 className="theme-text-primary font-display text-lg font-bold md:mt-1">
             My published requirements
           </h2>
         </div>
@@ -235,9 +237,12 @@ export default function PublishedRequirements({
                   post={post}
                   onExplore={() => postScreen.open(post._id)}
                   onUpdateStatus={async (status) => {
+                    if (status === "completed") {
+                      setCompletionPost(post);
+                      return;
+                    }
                     await onUpdateStatus(post._id, status);
                     await refreshRequirements();
-                    if (status === "completed") ratingScreen.open(post._id);
                   }}
                   onRate={() => ratingScreen.open(post._id)}
                   onDelete={async () => {
@@ -256,6 +261,18 @@ export default function PublishedRequirements({
         <p className="theme-text-muted py-2 text-center text-xs">
           Refreshing requirements…
         </p>
+      )}
+      {completionPost && (
+        <CompleteRequirementModal
+          post={completionPost}
+          onClose={() => setCompletionPost(null)}
+          onConfirm={async (responseIds) => {
+            await onUpdateStatus(completionPost._id, "completed", responseIds);
+            await refreshRequirements();
+            setCompletionPost(null);
+            if (responseIds.length > 0) ratingScreen.open(completionPost._id);
+          }}
+        />
       )}
     </section>
   );

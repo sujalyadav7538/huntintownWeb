@@ -46,16 +46,16 @@ export default function ContactPage() {
 
   return (
     <>
-      <section className="mx-auto max-w-3xl px-4 py-10 sm:py-14">
+      <section className="mx-auto max-w-3xl px-4 py-5 lg:py-14">
         <Link to="/" className="theme-text-secondary text-sm underline underline-offset-4">
           Back to home
         </Link>
-        <h1 className="theme-text-primary mt-6 text-3xl font-bold">Contact Us</h1>
+        <h1 className="theme-text-primary mt-3 text-3xl font-bold lg:mt-6">Contact Us</h1>
         <p className="theme-text-muted mt-3 text-sm leading-6">
           Need assistance? Choose the contact below that best matches your question.
           You can use the email link or copy the address into your preferred email service.
         </p>
-        <div className="mt-8 space-y-4">
+        <div className="mt-5 space-y-4 lg:mt-8">
           {contacts.map((contact) => (
             <article key={contact.email} className="theme-panel theme-divider rounded-xl border p-5">
               <h2 className="theme-text-primary font-semibold">{contact.title}</h2>

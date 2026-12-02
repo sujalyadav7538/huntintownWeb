@@ -9,7 +9,7 @@ import {
   Settings,
   X,
 } from "lucide-react";
-import { useNavigate } from "react-router-dom";
+import { useLocation, useNavigate } from "react-router-dom";
 import {
   NotificationItem,
   resolveNotificationLink,
@@ -51,7 +51,7 @@ const NotificationIcon = ({ unread }: { unread: boolean }) => (
   <span
     className={`flex h-9 w-9 shrink-0 items-center justify-center rounded-xl ${
       unread
-        ? "bg-[color-mix(in_srgb,var(--app-red)_14%,transparent)] text-[var(--app-red)]"
+        ? "bg-[color-mix(in_srgb,var(--app-accent)_14%,transparent)] text-[var(--app-accent)]"
         : "bg-[var(--app-surface-3)] text-[var(--app-text-muted)]"
     }`}
   >
@@ -116,7 +116,7 @@ const NotificationFooter = ({
     <button
       type="button"
       onClick={onViewAll}
-      className="flex items-center gap-1 font-semibold text-(--app-red) transition hover:opacity-80"
+      className="flex items-center gap-1 font-semibold text-(--app-accent) transition hover:opacity-80"
     >
       View all
       <ChevronRight className="h-3.5 w-3.5" />
@@ -149,7 +149,7 @@ const NotificationHeader = ({
         </h2>
 
         {unreadCount > 0 && (
-          <span className="rounded-full bg-[color-mix(in_srgb,var(--app-red)_12%,transparent)] px-2 py-0.5 text-[10px] font-bold text-(--app-red)">
+          <span className="rounded-full bg-[color-mix(in_srgb,var(--app-accent)_12%,transparent)] px-2 py-0.5 text-[10px] font-bold text-(--app-accent)">
             {unreadCount} new
           </span>
         )}
@@ -201,7 +201,7 @@ const PushControl = ({
       }`}
     >
       <span className="flex min-w-0 items-center gap-3">
-        <span className="flex h-9 w-9 shrink-0 items-center justify-center rounded-xl bg-[color-mix(in_srgb,var(--app-red)_14%,transparent)] text-(--app-red)">
+        <span className="flex h-9 w-9 shrink-0 items-center justify-center rounded-xl bg-[color-mix(in_srgb,var(--app-accent)_14%,transparent)] text-(--app-accent)">
           <Bell className="h-4 w-4" />
         </span>
 
@@ -223,7 +223,7 @@ const PushControl = ({
       {enabled ? (
         <Settings className="h-4 w-4 shrink-0 text-(--app-text-muted)" />
       ) : (
-        <span className="shrink-0 text-[10px] font-bold text-(--app-red)">
+        <span className="shrink-0 text-[10px] font-bold text-(--app-accent)">
           Enable
         </span>
       )}
@@ -250,7 +250,7 @@ const NotificationItemRow = ({
         mobile ? "px-5 py-4" : "px-4 py-3.5"
       } ${
         unread
-          ? "border-[color-mix(in_srgb,var(--app-red)_22%,var(--app-border))] bg-[color-mix(in_srgb,var(--app-red)_8%,transparent)] hover:bg-[color-mix(in_srgb,var(--app-red)_13%,transparent)]"
+          ? "border-[color-mix(in_srgb,var(--app-accent)_22%,var(--app-border))] bg-[color-mix(in_srgb,var(--app-accent)_8%,transparent)] hover:bg-[color-mix(in_srgb,var(--app-accent)_13%,transparent)]"
           : "border-[var(--app-border)] hover:bg-[var(--app-surface-3)]"
       }`}
     >
@@ -284,7 +284,7 @@ const NotificationItemRow = ({
         </span>
 
         {notification.link && (
-          <span className="mt-2 inline-flex items-center gap-1 text-[10px] font-semibold text-[var(--app-red)]">
+          <span className="mt-2 inline-flex items-center gap-1 text-[10px] font-semibold text-[var(--app-accent)]">
             View details
             <ExternalLink className="h-3 w-3" />
           </span>
@@ -422,9 +422,11 @@ const MobileNotification = ({
     document.body,
   );
 
-const Notification = () => {
+const Notification = ({ variant = "header" }: { variant?: "header" | "bottom-nav" }) => {
   const navigate = useNavigate();
+  const location = useLocation();
   const ref = useRef<HTMLDivElement>(null);
+  const isActive = variant === "bottom-nav" && location.pathname === "/notifications";
 
   const {
     notifications,
@@ -557,26 +559,36 @@ const Notification = () => {
   /* -------------------------------- Render -------------------------------- */
 
   return (
-    <div ref={ref} className="relative">
+    <div ref={ref} className={variant === "bottom-nav" ? "relative min-w-0" : "relative"}>
       <button
         type="button"
-        onClick={() => setIsOpen((open) => !open)}
-        aria-label="Notifications"
-        aria-expanded={isOpen}
-        className="
+        onClick={() => {
+          if (variant === "bottom-nav") {
+            navigate("/notifications");
+          } else {
+            setIsOpen((open) => !open);
+          }
+        }}
+        aria-label={variant === "bottom-nav" && unreadCount > 0
+          ? `Notifications, ${unreadCount} unread`
+          : "Notifications"}
+        aria-expanded={variant === "header" ? isOpen : undefined}
+        aria-current={isActive ? "page" : undefined}
+        className={variant === "bottom-nav" ? `flex w-full min-w-0 flex-col items-center gap-0.5 py-2.5 transition ${isActive ? "text-(--app-accent)" : "text-(--app-text-muted) hover:text-(--app-text)"}` : `
           relative flex h-10 w-10
           items-center justify-center
           rounded-full
           text-(--app-text-muted)
           transition
           hover:bg-(--app-surface-3)
-        "
+        `}
       >
-        <Bell className="h-5 w-5" />
+        <span className={variant === "bottom-nav" ? "relative" : "contents"}>
+          <Bell className={variant === "bottom-nav" ? "h-4 w-4" : "h-5 w-5"} />
 
-        {unreadCount > 0 && (
-          <span
-            className="
+          {unreadCount > 0 && (
+            <span
+              className={variant === "bottom-nav" ? "absolute -right-3 -top-2 flex h-4 min-w-4 items-center justify-center rounded-full bg-[#FF3F3F] px-1 text-[9px] font-bold text-white" : `
               absolute -right-0.5 -top-0.5
               flex min-w-5
               items-center justify-center
@@ -588,9 +600,17 @@ const Notification = () => {
               text-white
               ring-2
               ring-[var(--app-surface)]
-            "
-          >
-            {unreadCount > 99 ? "99+" : unreadCount}
+              `}
+            >
+              {variant === "bottom-nav" && unreadCount > 9
+                ? "9+"
+                : unreadCount > 99 ? "99+" : unreadCount}
+            </span>
+          )}
+        </span>
+        {variant === "bottom-nav" && (
+          <span className="inline-flex h-4 items-center justify-center rounded-md text-[8px] font-bold uppercase">
+            Notifications
           </span>
         )}
       </button>

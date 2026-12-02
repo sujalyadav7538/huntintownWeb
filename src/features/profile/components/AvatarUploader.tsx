@@ -147,8 +147,8 @@ export default function AvatarUploader({
             </span>
           ) : (
           <>
-          <span className="absolute -inset-0.5 rounded-full bg-linear-to-br from-[#FF3F3F] via-rose-400 to-violet-500 opacity-70 blur-[1px] transition-opacity group-hover:opacity-100" />
-          <span className="relative block rounded-full bg-linear-to-br from-[#FF3F3F] to-violet-500 p-0.5">
+          <span className="absolute -inset-0.5 rounded-full bg-linear-to-br from-(--app-accent) via-blue-400 to-violet-500 opacity-70 blur-[1px] transition-opacity group-hover:opacity-100" />
+          <span className="relative block rounded-full bg-linear-to-br from-(--app-accent) to-violet-500 p-0.5">
             <UserAvatar
               name={name}
               src={avatar}

@@ -79,10 +79,10 @@ export default function Footer() {
     <footer className="relative overflow-hidden border-t theme-divider">
       <div className="hero-glow pointer-events-none absolute inset-x-0 top-0 h-72" aria-hidden="true" />
 
-      <div className="pointer-events-none absolute inset-x-0 top-0 h-px bg-linear-to-r from-transparent via-(--app-red) to-transparent opacity-60" />
+      <div className="pointer-events-none absolute inset-x-0 top-0 h-px bg-linear-to-r from-transparent via-(--app-accent) to-transparent opacity-60" />
 
       <div className="relative px-4 pt-6 pb-6">
-        <div className="grid gap-12 lg:grid-cols-12">
+        <div className="grid gap-6 lg:grid-cols-12 lg:gap-12">
           {/* Brand Section */}
           <div className="lg:col-span-5">
             <h2 className="text-4xl font-black tracking-tight theme-text-primary">
@@ -90,12 +90,12 @@ export default function Footer() {
               <span className="landing-eyebrow">InTown</span>
             </h2>
 
-            <p className="mt-5 max-w-md text-sm leading-7 theme-text-muted">
+            <p className="mt-3 max-w-md text-sm leading-7 theme-text-muted lg:mt-5">
               A local-first network where neighbours find trusted help,
               collaborate transparently, and grow reputation through real work.
             </p>
 
-            <div className="mt-7 space-y-3">
+            <div className="mt-4 space-y-3 lg:mt-7">
               {[
                 {
                   icon: ShieldCheck,
@@ -135,7 +135,7 @@ export default function Footer() {
               onSubmit={handleNewsletterSubmit}
               className="
               landing-card
-              mt-8 rounded-2xl
+              mt-4 rounded-2xl lg:mt-8
               p-3
               lg:p-4
             "
@@ -271,7 +271,7 @@ export default function Footer() {
                   items-center justify-center
                   rounded-xl
                   theme-text-muted
-                  hover:text-(--app-red)
+                  hover:text-(--app-accent)
                 "
                 >
                   <Icon className="h-5 w-5" />

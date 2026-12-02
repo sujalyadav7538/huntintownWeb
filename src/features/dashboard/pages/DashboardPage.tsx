@@ -20,7 +20,7 @@ import type {
 type PostStatus = Post["status"];
 
 interface DashboardProps {
-  onUpdateStatus: (postId: string, status: PostStatus) => void;
+  onUpdateStatus: (postId: string, status: PostStatus, responseIds?: string[]) => void | Promise<void>;
   onDeleteListing: (postId: string) => void;
   onSelectPost: (postId: string) => void;
   setActiveTab: (tab: string) => void;
@@ -80,7 +80,7 @@ export default function DashboardPage({
     <div className={`theme-page-shell mx-auto w-full max-w-7xl px-1 ${
       publishedDetail || submittedDetail
         ? "py-2 sm:py-4"
-        : "space-y-7 py-5 sm:space-y-8 sm:py-7"
+        : "space-y-3 py-3 md:space-y-8 md:py-7"
     }`}>
       <AnimatedContent
         variant="fade"
@@ -108,7 +108,7 @@ export default function DashboardPage({
         />
       </nav>
       <div
-        className={`grid min-w-0 items-start gap-7 ${
+        className={`grid min-w-0 items-start gap-4 md:gap-7 ${
           publishedDetail || submittedDetail
             ? "grid-cols-1"
             : "grid-cols-[minmax(0,1fr)] xl:grid-cols-[minmax(0,1.15fr)_minmax(0,0.85fr)]"

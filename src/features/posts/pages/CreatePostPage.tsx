@@ -357,7 +357,7 @@ export default function CreatePost({ onPostCreated }: CreatePostProps) {
       <fieldset
         disabled={publishing}
         aria-busy={publishing}
-        className={`mt-7 min-w-0 border-0 p-0 ${publishing ? "pointer-events-none opacity-60" : ""}`}
+        className={`mt-4 min-w-0 border-0 p-0 lg:mt-7 ${publishing ? "pointer-events-none opacity-60" : ""}`}
       >
         {/* STEP 1 */}
 

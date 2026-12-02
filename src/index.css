@@ -41,21 +41,24 @@
 
 :root {
   color-scheme: dark;
-  --app-bg: #1e1e1f6b;
-  --app-surface: #0e0e10;
-  --app-surface-2: #111113;
-  --app-surface-3: #17171b;
-  --app-surface-soft: #15161a;
-  --app-card: #19191d;
-  --app-card-subtle: #15171b;
-  --app-card-raised: #1d1d22;
-  --app-card-hover: #242429;
-  --app-card-border: #323238;
-  --app-border: #1e1e22;
-  --app-border-strong: #242428;
+  --app-bg: #111318;
+  --app-surface: #17191f;
+  --app-surface-2: #1c1f26;
+  --app-surface-3: #20242c;
+  --app-surface-soft: #222630;
+  --app-card: #1b1e25;
+  --app-card-subtle: #1c2028;
+  --app-card-raised: #232731;
+  --app-card-hover: #292e39;
+  --app-card-border: #343a46;
+  --app-border: #2b303a;
+  --app-border-strong: #373e4a;
   --app-text: #f4f4f5;
   /* zinc-400: ~7.5:1 on --app-surface, meets WCAG AA (was #71717a at ~4.0:1) */
   --app-text-muted: #a1a1aa;
+  --app-accent: #1a63d8;
+  --app-accent-solid: #1a63d8;
+  --app-accent-hover: #1554b8;
   --app-red: #ff3f3f;
   --home-feature-card-height: 15rem;
   --trust-icon-emerald: #34d399;
@@ -63,7 +66,7 @@
   --trust-icon-sky: #38bdf8;
   --trust-icon-cyan: #22d3ee;
   --trust-icon-orange: #fb923c;
-  /* darker fill so white button/badge labels reach 4.5:1 (raw --app-red only gives ~3.5:1) */
+  /* Kept separate from the brand accent for destructive/error feedback. */
   --app-red-solid: #e02020;
   --app-header: #010101;
   --app-shadow: 0 4px 4px rgba(0, 0, 0, 0.35);
@@ -132,22 +135,17 @@
 .hero-glow {
   background: radial-gradient(
     ellipse 70% 60% at 50% 0%,
-    color-mix(in srgb, var(--app-red) 22%, transparent) 0%,
-    color-mix(in srgb, var(--app-red) 8%, transparent) 45%,
+    color-mix(in srgb, var(--app-accent) 22%, transparent) 0%,
+    color-mix(in srgb, var(--app-accent) 8%, transparent) 45%,
     transparent 75%
   );
 }
-    --app-red: #d81a1a;
+
 html[data-theme="light"] .hero-glow {
   background: radial-gradient(
     ellipse 70% 60% at 50% 0%,
-    color-mix(in srgb, var(--app-red) 12%, transparent) 0%,
-    color-mix(in srgb, var(--app-red) 4%, transparent) 45%,
-    --trust-icon-emerald: #34d399;
-    --trust-icon-amber: #fbbf24;
-    --trust-icon-sky: #38bdf8;
-    --trust-icon-cyan: #22d3ee;
-    --trust-icon-orange: #fb923c;
+    color-mix(in srgb, var(--app-accent) 12%, transparent) 0%,
+    color-mix(in srgb, var(--app-accent) 4%, transparent) 45%,
     transparent 75%
   );
 }
@@ -171,13 +169,13 @@ html[data-theme="light"] .hero-glow {
 .trust-icon-sky { color: var(--trust-icon-sky); }
 .home-icon-cyan,
 .trust-icon-cyan { color: var(--trust-icon-cyan); }
-.home-icon-red,
+.home-icon-red { color: var(--app-accent); }
 .trust-icon-red { color: var(--app-red); }
 .home-icon-orange,
 .trust-icon-orange { color: var(--trust-icon-orange); }
 
 .home-feature-card li::marker {
-  color: var(--app-red);
+  color: var(--app-accent);
 }
 
 .home-feature-carousel .swiper-pagination {
@@ -186,7 +184,7 @@ html[data-theme="light"] .hero-glow {
 }
 
 .landing-card:hover {
-  border-color: color-mix(in srgb, var(--app-red) 40%, var(--app-border));
+  border-color: color-mix(in srgb, var(--app-accent) 40%, var(--app-border));
 }
 
 .landing-icon-box {
@@ -203,11 +201,11 @@ html[data-theme="light"] .hero-glow {
 
 .landing-btn-secondary:hover {
   background: var(--app-surface-soft);
-  border-color: color-mix(in srgb, var(--app-red) 45%, var(--app-border));
+  border-color: color-mix(in srgb, var(--app-accent) 45%, var(--app-border));
 }
 
 .landing-eyebrow {
-  color: var(--app-red);
+  color: var(--app-accent);
 }
 
 .swiper-pagination-bullet {
@@ -216,7 +214,7 @@ html[data-theme="light"] .hero-glow {
 }
 
 .swiper-pagination-bullet-active {
-  background: var(--app-red) !important;
+  background: var(--app-accent) !important;
   opacity: 1 !important;
 }
 
@@ -271,30 +269,33 @@ html[data-theme="light"] .hero-glow {
 
 html[data-theme="light"] {
   color-scheme: light;
-  --app-bg: #f6f7fb;
+  --app-bg: #f6f7fa;
   --app-surface: #ffffff;
-  --app-surface-2: #fffdfd;
-  --app-surface-3: #fff2f2;
-  --app-surface-soft: #fff7f7;
-  --app-card: #fffdfd;
-  --app-card-subtle: #fffbfb;
-  --app-card-raised: #f7f3f3;
-  --app-card-hover: #f4eeee;
-  --app-card-border: #e7dede;
-  --app-border: #eadede;
-  --app-border-strong: #e3d3d3;
-  --app-text: #18181b;
+  --app-surface-2: #ffffff;
+  --app-surface-3: #f1f3f6;
+  --app-surface-soft: #f6f7fa;
+  --app-card: #ffffff;
+  --app-card-subtle: #fbfcfe;
+  --app-card-raised: #f2f4f7;
+  --app-card-hover: #edf0f4;
+  --app-card-border: #e1e4e8;
+  --app-border: #e1e4e8;
+  --app-border-strong: #d6dbe2;
+  --app-text: #202124;
   --app-text-muted: #6b7280;
+  --app-accent: #1a63d8;
+  --app-accent-solid: #1a63d8;
+  --app-accent-hover: #1554b8;
   --app-red: #d81a1a;
   --trust-icon-emerald: #047857;
   --trust-icon-amber: #92400e;
   --trust-icon-sky: #0369a1;
   --trust-icon-cyan: #0e7490;
   --trust-icon-orange: #c2410c;
-  /* already ~5.1:1 on white, safe to reuse for solid fills */
+  /* Kept separate from the brand accent for destructive/error feedback. */
   --app-red-solid: #d81a1a;
   --app-header: #ffffff;
-  --app-shadow: 0 18px 40px rgba(190, 24, 24, 0.08);
+  --app-shadow: 0 18px 40px rgba(31, 41, 55, 0.08);
 }
 
 /* Hide all scrollbars globally while keeping scroll functionality */
@@ -354,11 +355,11 @@ html[data-theme="light"] [class*="bg-zinc-9"] {
 
 /* Slightly darker than surfaces so skeletons and chips stay visible on white */
 html[data-theme="light"] [class*="bg-zinc-8"] {
-  background-color: #efe7e7 !important;
+  background-color: #e9edf3 !important;
 }
 
 html[data-theme="light"] [class*="bg-zinc-7"] {
-  background-color: #d9cfcf !important;
+  background-color: #d7dce4 !important;
 }
 
 /* Labels on solid accent fills must stay white in light mode */
@@ -379,7 +380,7 @@ html[data-theme="light"] [class*="text-zinc-700"]:not(:is(input, textarea, selec
 html[data-theme="light"] [class*="hover:bg-zinc-8"]:hover,
 html[data-theme="light"] [class*="hover:bg-zinc-9"]:hover,
 html[data-theme="light"] [class*="hover:bg-white/"]:hover {
-  background-color: #fff1f1 !important;
+  background-color: #f0f4fb !important;
 }
 
 html[data-theme="light"] input,
@@ -406,19 +407,7 @@ html[data-theme="light"] textarea::placeholder {
 /* Tailwind's light status shades (red/amber/emerald/green-400/500) drop under 3:1 on white; use darker, AA-safe shades in light mode */
 html[data-theme="light"] [class*="text-red-400"],
 html[data-theme="light"] [class*="text-red-500"],
-html[data-theme="light"] [class~="text-[#ff6b6b]"],
-html[data-theme="light"] [class~="text-[#FF6B6B]"],
-html[data-theme="light"] [class~="text-[#ff6565]"],
-html[data-theme="light"] [class~="text-[#ff6262]"],
-html[data-theme="light"] [class*="text-rose-"],
-html[data-theme="light"] [class~="text-[#ff8585]"],
-html[data-theme="light"] [class~="text-[#FF3F3F]"],
-html[data-theme="light"] [class~="text-[#ff3f3f]"] {
-  color: var(--app-red) !important;
-}
-
-html[data-theme="light"] [class~="hover:text-[#ff6b6b]"]:hover,
-html[data-theme="light"] [class~="hover:text-[#ff8585]"]:hover {
+html[data-theme="light"] [class*="text-rose-"] {
   color: var(--app-red) !important;
 }
 
@@ -473,17 +462,17 @@ html[data-theme="light"] [class*="text-yellow-5"] {
   /* yellow-700, ~4.9:1 on white */
 }
 
-/* Solid brand-red fills with white labels fail AA at the raw --app-red lightness in both themes; force the darker solid token */
+/* Recolor legacy hard-coded brand fills without changing semantic error reds. */
 [class~="bg-[#FF3F3F]"],
 [class~="bg-[#ff3f3f]"] {
-  background-color: var(--app-red-solid) !important;
+  background-color: var(--app-accent-solid) !important;
 }
 
 [class~="bg-[#E53535]"],
 [class~="bg-[#e53535]"],
 [class~="hover:bg-[#E53535]"]:hover,
 [class~="hover:bg-[#e53535]"]:hover {
-  background-color: color-mix(in srgb, var(--app-red-solid) 85%, black) !important;
+  background-color: var(--app-accent-hover) !important;
 }
 
 .theme-header {
@@ -586,7 +575,7 @@ html[data-theme="light"] .dashboard-offer-reject {
 
 /* Keep avatar initials on the same solid accent in both themes. */
 html[data-theme] .theme-avatar-fallback {
-  background-color: var(--app-red-solid) !important;
+  background-color: var(--app-accent-solid) !important;
   color: #fff !important;
 }
 
@@ -614,7 +603,7 @@ html[data-theme] .theme-avatar-fallback {
 
 .theme-input:focus {
   background: var(--app-surface-soft);
-  border-color: color-mix(in srgb, var(--app-red) 26%, var(--app-border));
+  border-color: color-mix(in srgb, var(--app-accent) 38%, var(--app-border));
 }
 
 .theme-hover-soft:hover {
@@ -632,8 +621,8 @@ html[data-theme] .theme-avatar-fallback {
 }
 
 .theme-chip-active {
-  background: color-mix(in srgb, var(--app-red) 10%, var(--app-surface));
-  border-color: color-mix(in srgb, var(--app-red) 30%, transparent);
+  background: color-mix(in srgb, var(--app-accent) 10%, var(--app-surface));
+  border-color: color-mix(in srgb, var(--app-accent) 30%, transparent);
   color: var(--app-text);
 }
 
@@ -654,7 +643,7 @@ html[data-theme] .theme-avatar-fallback {
 
 .theme-post-card:hover {
   background: var(--app-card-hover) !important;
-  border-color: color-mix(in srgb, var(--app-red) 22%, var(--app-border)) !important;
+  border-color: color-mix(in srgb, var(--app-accent) 22%, var(--app-border)) !important;
 }
 
 /* Give rounded, explicitly colored cards the same separation as theme-card. */
@@ -698,30 +687,30 @@ html[data-theme] .theme-avatar-fallback {
 }
 
 .theme-btn-accent {
-  background: var(--app-red-solid) !important;
+  background: var(--app-accent-solid) !important;
   color: #ffffff !important;
-  border-color: color-mix(in srgb, var(--app-red-solid) 70%, transparent) !important;
+  border-color: color-mix(in srgb, var(--app-accent-solid) 70%, transparent) !important;
 }
 
 .theme-link-accent {
-  color: var(--app-red) !important;
-  border-color: color-mix(in srgb, var(--app-red) 70%, transparent) !important;
+  color: var(--app-accent) !important;
+  border-color: color-mix(in srgb, var(--app-accent) 70%, transparent) !important;
 }
 
 
 
 .theme-btn-accent:hover {
-  background: color-mix(in srgb, var(--app-red-solid) 88%, black) !important;
+  background: var(--app-accent-hover) !important;
 }
 
 .theme-btn-accent-soft {
-  background: color-mix(in srgb, var(--app-red) 10%, var(--app-surface)) !important;
-  color: var(--app-red) !important;
-  border-color: color-mix(in srgb, var(--app-red) 28%, transparent) !important;
+  background: color-mix(in srgb, var(--app-accent) 10%, var(--app-surface)) !important;
+  color: var(--app-accent) !important;
+  border-color: color-mix(in srgb, var(--app-accent) 28%, transparent) !important;
 }
 
 .theme-btn-accent-soft:hover {
-  background: color-mix(in srgb, var(--app-red) 18%, var(--app-surface)) !important;
+  background: color-mix(in srgb, var(--app-accent) 18%, var(--app-surface)) !important;
 }
 
 .theme-filter-button {
@@ -731,20 +720,91 @@ html[data-theme] .theme-avatar-fallback {
 }
 
 .theme-badge-accent {
-  background: var(--app-red-solid) !important;
+  background: var(--app-accent-solid) !important;
   color: #ffffff !important;
 }
 
 html[data-theme="light"] .theme-hero-profile {
-  background: linear-gradient(135deg, #fff8f8 0%, #fff2f2 48%, #ffe7e7 100%) !important;
+  background: linear-gradient(135deg, #ffffff 0%, #f6f8fb 48%, #edf2f8 100%) !important;
 }
 
 html[data-theme="light"] .theme-hero-post {
-  background: linear-gradient(135deg, #ffffff 0%, #fff7f7 48%, #ffecec 100%) !important;
+  background: linear-gradient(135deg, #ffffff 0%, #f6f8fb 48%, #edf2f8 100%) !important;
 }
 
 html[data-theme="light"] .theme-trust-card {
-  background: linear-gradient(135deg, #fffdfd 0%, #fff6f6 100%) !important;
+  background: linear-gradient(135deg, #ffffff 0%, #f6f8fb 100%) !important;
+}
+
+/* Preserve error reds while re-theming legacy hard-coded brand utility classes. */
+[class~="text-[#FF3F3F]"],
+[class~="text-[#ff3f3f]"] {
+  color: var(--app-accent) !important;
+}
+
+[class~="border-[#FF3F3F]"],
+[class~="border-[#ff3f3f]"],
+[class*="border-[#FF3F3F]/"]:not([class*="hover:border-[#FF3F3F]/"]):not([class*="focus:border-[#FF3F3F]/"]),
+[class*="border-[#ff3f3f]/"]:not([class*="hover:border-[#ff3f3f]/"]):not([class*="focus:border-[#ff3f3f]/"]),
+[class*="hover:border-[#FF3F3F]/"]:hover,
+[class*="hover:border-[#ff3f3f]/"]:hover,
+[class*="focus:border-[#FF3F3F]/"]:focus,
+[class*="focus:border-[#ff3f3f]/"]:focus,
+[class*="border-t-[#FF3F3F]"],
+[class*="border-t-[#ff3f3f]"] {
+  border-color: var(--app-accent) !important;
+}
+
+[class*="outline-[#FF3F3F]"],
+[class*="outline-[#ff3f3f]"] {
+  outline-color: var(--app-accent) !important;
+}
+
+[class~="hover:text-[#FF3F3F]"]:hover,
+[class~="hover:text-[#ff3f3f]"]:hover,
+[class~="hover:text-[#ff7777]"]:hover,
+.group:hover [class~="group-hover:text-(--app-accent)"] {
+  color: var(--app-accent) !important;
+}
+
+[class*="bg-[#FF3F3F]/"]:not([class*="hover:bg-[#FF3F3F]/"]),
+[class*="bg-[#ff3f3f]/"]:not([class*="hover:bg-[#ff3f3f]/"]) {
+  background-color: color-mix(in srgb, var(--app-accent) 12%, transparent) !important;
+}
+
+[class*="hover:bg-[#FF3F3F]/"]:hover,
+[class*="hover:bg-[#ff3f3f]/"]:hover {
+  background-color: color-mix(in srgb, var(--app-accent) 15%, transparent) !important;
+}
+
+[class*="hover:bg-[#e53535]"]:hover,
+[class*="hover:bg-[#E53535]"]:hover,
+[class*="hover:bg-[#ff5353]"]:hover {
+  background-color: var(--app-accent-hover) !important;
+}
+
+[class~="text-[#ff6b6b]"],
+[class~="text-[#FF6B6B]"],
+[class~="text-[#ff6565]"],
+[class~="text-[#ff6262]"],
+[class~="text-[#ff8585]"],
+[class~="text-[#ff5a5a]"] {
+  color: var(--app-accent) !important;
+}
+
+[class~="text-[#ff6b6b]/70"] {
+  color: color-mix(in srgb, var(--app-accent) 70%, transparent) !important;
+}
+
+[class*="hover:text-[#ff6b6b]"]:hover,
+[class*="hover:text-[#FF6B6B]"]:hover,
+[class*="hover:text-[#ff8585]"]:hover {
+  color: var(--app-accent) !important;
+}
+
+[class*="accent-[#FF3F3F]"],
+[class*="accent-[#ff3f3f]"] {
+  accent-color: var(--app-accent);
 }
 
 @keyframes arrowShoot {

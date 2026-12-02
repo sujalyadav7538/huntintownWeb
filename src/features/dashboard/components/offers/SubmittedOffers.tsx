@@ -179,10 +179,10 @@ export default function SubmittedOffers({
     <section className="min-w-0">
       <AnimatedContent variant="fade" duration={0.3} className="mb-3 flex flex-wrap items-end justify-between gap-3">
         <div>
-          <p className="text-[10px] font-bold uppercase tracking-[0.16em] text-[#FF3F3F]">
+          <p className="hidden text-[10px] font-bold uppercase tracking-[0.16em] text-[#FF3F3F] md:block">
             Your responses
           </p>
-          <h2 className="theme-text-primary mt-1 font-display text-lg font-bold">
+          <h2 className="theme-text-primary font-display text-lg font-bold md:mt-1">
             My submitted offers
           </h2>
         </div>

@@ -1,5 +1,9 @@
 import { Star, Shield, MessageCircle, UserCheck } from "lucide-react";
 import { UserMetric } from "@/src/shared/types";
+import ContextInfo, {
+  PROFILE_COMPLETION_INFO,
+  TRUST_SCORE_INFO,
+} from "@/src/shared/components/ContextInfo";
 
 interface UserStatsProps {
   metric?: UserMetric | null;
@@ -97,6 +101,8 @@ const UserStats = ({
       value: trustScore > 0 ? trustScore.toFixed(1) : "0",
       icon: Shield,
       iconClass: "text-[#ff5a5a] fill-[#ff3f3f]/20",
+      info: TRUST_SCORE_INFO,
+      infoTitle: "Trust Score",
     },
     {
       label: "Rating",
@@ -120,6 +126,8 @@ const UserStats = ({
       value: `${profileCompletion}%`,
       icon: UserCheck,
       iconClass: "text-blue-400 fill-blue-400/10",
+      info: PROFILE_COMPLETION_INFO,
+      infoTitle: "Profile Completion",
       desc:
         responsesReceived > 0
           ? `${responsesReceived} responses`
@@ -143,13 +151,29 @@ const UserStats = ({
               className="theme-profile-stat flex min-w-0 flex-row items-center gap-3 rounded-lg border px-3 py-3.5 sm:justify-center sm:px-4"
             >
               <div className=" flex h-8 w-8 shrink-0 items-center justify-center sm:h-9 sm:w-9">
-                <Icon className={`h-6 w-6 ${stat.iconClass}`} />
+                {stat.label === "Trust Score" ? (
+                  <>
+                    <Icon className="h-6 w-6 fill-[color-mix(in_srgb,var(--app-red)_20%,transparent)] text-(--app-red) sm:hidden" />
+                    <Icon className={`hidden h-6 w-6 sm:block ${stat.iconClass}`} />
+                  </>
+                ) : (
+                  <Icon className={`h-6 w-6 ${stat.iconClass}`} />
+                )}
               </div>
 
               <div className="min-w-0 flex flex-col">
-                <span className="theme-text-primary text-[13px] font-bold sm:text-[14px]">
-                  {stat.value}
-                </span>
+                <div className="flex items-center gap-1">
+                  <span className="theme-text-primary text-[13px] font-bold sm:text-[14px]">
+                    {stat.value}
+                  </span>
+                  {stat.info && stat.infoTitle && (
+                    <ContextInfo
+                      title={stat.infoTitle}
+                      message={stat.info}
+                      className="sm:hidden"
+                    />
+                  )}
+                </div>
 
                 <p className="theme-text-secondary line-clamp-1 text-[9px] font-medium sm:text-[10px]">
                   {stat.label}

@@ -61,7 +61,7 @@ export default function CategoryFilterRow({
       </div>
 
       {/* Active count */}
-      <div className="theme-chip-count flex shrink-0 items-center gap-1.5 rounded-full border px-3 py-1.5">
+      <div className="theme-chip-count hidden shrink-0 items-center gap-1.5 rounded-full border px-3 py-1.5 lg:flex">
         <Flame className="h-3 w-3 text-[#FF3F3F]" />
 
         <span className="theme-text-muted text-[10px] font-medium">

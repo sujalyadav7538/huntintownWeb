@@ -22,6 +22,7 @@ import {
 } from "lucide-react";
 
 import { User } from "@/src/shared/types";
+import ContextInfo, { PROFILE_COMPLETION_INFO } from "@/src/shared/components/ContextInfo";
 
 import AboutSection from "@/src/features/profile/components/edit/AboutSection";
 import BasicSection from "@/src/features/profile/components/edit/BasicSection";
@@ -601,7 +602,7 @@ function DesktopProfileEditLayout({
 
         <div className="flex-1 min-w-0">
           <div className="relative rounded-2xl bg-white/2.5 border border-white/6 overflow-hidden">
-            <div className="absolute top-0 left-0 w-full h-px bg-linear-to-r from-transparent via-[#FF3F3F]/40 to-transparent opacity-60" />
+            <div className="absolute top-0 left-0 w-full h-px bg-linear-to-r from-transparent via-[#1A63D8]/40 to-transparent opacity-60" />
 
             <div className="p-7">
               <h2 className="text-base font-bold text-white mb-6">
@@ -698,6 +699,7 @@ function MobileProfileEditLayout({
           >
             {completionPct}%
           </span>
+          <ContextInfo title="Profile Completion" message={PROFILE_COMPLETION_INFO} />
 
           <button
             type="button"
@@ -743,7 +745,7 @@ function MobileProfileEditLayout({
       {/*Content */}
 
       <div className="relative rounded-2xl bg-white/2.5 border border-white/6 overflow-hidden">
-        <div className="absolute top-0 left-0 w-full h-px bg-linear-to-r from-transparent via-[#FF3F3F]/40 to-transparent opacity-60" />
+        <div className="absolute top-0 left-0 w-full h-px bg-linear-to-r from-transparent via-[#1A63D8]/40 to-transparent opacity-60" />
 
         <div className="p-5">
           <h2 className="text-base font-bold text-white mb-6">{activeLabel}</h2>

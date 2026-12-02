@@ -783,7 +783,7 @@ function UserProfileMobile({
     : TABS.filter((tab) => tab.id !== "analytics");
 
   return (
-    <div className="theme-page-shell w-full space-y-3 pt-2">
+    <div className="theme-page-shell w-full space-y-2 pt-2">
       <AnimatedContent variant="fade" duration={0.35} className="theme-panel overflow-hidden rounded-xl border">
         <ProfileHeader
           user={user}

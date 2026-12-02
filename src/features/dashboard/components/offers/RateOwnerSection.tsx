@@ -7,6 +7,7 @@ import { notifySuccess } from "@/src/shared/components/layout/ToastProvider";
 interface ReviewStatus {
   hasReviewedOwner: boolean;
   ownerHasReviewedYou: boolean;
+  canReviewOwner: boolean;
 }
 
 export default function RateOwnerSection({
@@ -21,15 +22,18 @@ export default function RateOwnerSection({
   const [comment, setComment] = useState("");
   const [submitting, setSubmitting] = useState(false);
   const [error, setError] = useState("");
+  const [loadError, setLoadError] = useState("");
 
   useEffect(() => {
     let active = true;
+    setStatus(null);
+    setLoadError("");
     apiFetchJSON<ReviewStatus>(`/api/rating/review-status/${postId}`)
       .then((data) => {
         if (active) setStatus(data);
       })
-      .catch(() => {
-        if (active) setStatus({ hasReviewedOwner: false, ownerHasReviewedYou: false });
+      .catch((cause) => {
+        if (active) setLoadError(cause instanceof Error ? cause.message : "Could not check rating eligibility.");
       });
     return () => {
       active = false;
@@ -51,6 +55,7 @@ export default function RateOwnerSection({
       setStatus((prev) => ({
         ownerHasReviewedYou: prev?.ownerHasReviewedYou ?? false,
         hasReviewedOwner: true,
+        canReviewOwner: true,
       }));
       notifySuccess(`${ownerName} has been rated.`);
     } catch (cause) {
@@ -60,6 +65,9 @@ export default function RateOwnerSection({
     }
   };
 
+  if (loadError) {
+    return <p role="alert" className="text-xs text-red-400">{loadError}</p>;
+  }
   if (!status) {
     return (
       <div className="theme-text-muted flex items-center gap-2 text-xs">
@@ -67,6 +75,8 @@ export default function RateOwnerSection({
       </div>
     );
   }
+
+  if (!status.canReviewOwner) return null;
 
   return (
     <section className="theme-divider space-y-3 border-t pt-4">

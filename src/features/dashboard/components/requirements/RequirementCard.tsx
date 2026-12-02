@@ -1,10 +1,12 @@
 import { useEffect, useRef, useState } from "react";
 import {
   CheckCircle2,
+  Clock3,
   MoreHorizontal,
   Star,
   Trash2,
   Users,
+  Wallet,
 } from "lucide-react";
 import { getCategoryPresentation } from "@/src/shared/lib/postConstants";
 import { useAppDialog } from "@/src/shared/components/layout/AppDialogProvider";
@@ -88,7 +90,7 @@ export default function RequirementCard({
     getCategoryPresentation(post.category);
 
   return (
-    <article className="theme-card group relative min-w-0 overflow-hidden rounded-lg border p-4 shadow-sm transition duration-200 hover:-translate-y-0.5 hover:border-[#FF3F3F]/40 hover:shadow-md focus-within:border-[#FF3F3F]/40">
+    <article className={`theme-card group relative min-w-0 rounded-xl border p-3.5 shadow-sm transition duration-200 hover:-translate-y-0.5 hover:border-[#FF3F3F]/40 hover:shadow-md focus-within:border-[#FF3F3F]/40 md:rounded-lg md:p-4 ${actionsOpen ? "z-20" : ""}`}>
       <button
         type="button"
         onClick={onExplore}
@@ -102,13 +104,31 @@ export default function RequirementCard({
           background: `linear-gradient(90deg, transparent, ${categoryAccent}, transparent)`,
         }}
       />
+      <span
+        aria-hidden="true"
+        className="absolute inset-y-3 left-0 w-1 rounded-r-full md:hidden"
+        style={{ backgroundColor: categoryAccent }}
+      />
+      <div className="mb-2 flex items-center justify-between gap-2 pr-10 md:hidden">
+        <span
+          className="rounded-full border px-2.5 py-1 text-[9px] font-bold uppercase tracking-wider"
+          style={{
+            backgroundColor: `color-mix(in srgb, ${categoryAccent} 8%, transparent)`,
+            borderColor: `color-mix(in srgb, ${categoryAccent} 20%, transparent)`,
+            color: categoryAccent,
+          }}
+        >
+          {categoryLabel}
+        </span>
+        <StatusBadge status={post.status} />
+      </div>
       <div className="flex items-start justify-between gap-3">
         <div className="min-w-0 flex-1">
           <div className="flex min-w-0 items-center gap-2">
-            <h3 className="theme-text-primary min-w-0 flex-1 truncate whitespace-nowrap text-[14px] font-semibold leading-5">
+            <h3 className="theme-text-primary min-w-0 flex-1 text-[15px] font-bold leading-5 md:truncate md:whitespace-nowrap md:text-[14px] md:font-semibold">
               {post.title}
             </h3>
-            <span className="shrink-0">
+            <span className="hidden shrink-0 md:block">
               <StatusBadge status={post.status} />
             </span>
           </div>
@@ -129,7 +149,7 @@ export default function RequirementCard({
             </button>
           )}
         </div>
-        <div className="relative z-10 flex shrink-0 items-center gap-1.5">
+        <div className="absolute right-3 top-2.5 z-10 flex shrink-0 items-center gap-1.5 md:relative md:right-auto md:top-auto">
           <details
             ref={actionsRef}
             className="relative"
@@ -144,7 +164,7 @@ export default function RequirementCard({
             <div className="theme-panel absolute right-0 top-9 z-10 w-40 rounded-md border p-1 shadow-lg">
               <button
                 type="button"
-                disabled={pending || post.status === "completed"}
+                disabled={pending || !["live", "in_progress"].includes(post.status)}
                 onClick={() => {
                   actionsRef.current?.removeAttribute("open");
                   setActionsOpen(false);
@@ -190,7 +210,7 @@ export default function RequirementCard({
       </div>
       <div className="theme-divider theme-text-muted mt-3 flex flex-wrap items-center gap-x-3 gap-y-2 border-t pt-2.5 text-[11px]">
         <span
-          className="shrink-0 rounded-full border px-2 py-1 text-[8px] font-bold uppercase tracking-wider"
+          className="hidden shrink-0 rounded-full border px-2 py-1 text-[8px] font-bold uppercase tracking-wider md:inline-flex"
           style={{
             backgroundColor: `${categoryAccent}0d`,
             borderColor: `${categoryAccent}22`,
@@ -199,13 +219,19 @@ export default function RequirementCard({
         >
           {categoryLabel}
         </span>
-        <span>{post.budget || "Negotiable"}</span>
-        <span>{post.timeline || "Flexible"}</span>
+        <span className="inline-flex items-center gap-1 text-xs font-bold text-(--app-text) md:text-[11px] md:font-normal md:text-(--app-text-muted)">
+          <Wallet className="h-3.5 w-3.5 text-(--app-accent) md:hidden" aria-hidden="true" />
+          {post.budget || "Negotiable"}
+        </span>
+        <span className="inline-flex items-center gap-1">
+          <Clock3 className="h-3.5 w-3.5 text-(--app-accent) md:hidden" aria-hidden="true" />
+          {post.timeline || "Flexible"}
+        </span>
         <button
           type="button"
           onClick={onExplore}
           aria-label={`View ${post.responsesCount} ${post.responsesCount === 1 ? "offer" : "offers"} for ${post.title}`}
-          className="relative z-10 ml-auto inline-flex items-center gap-1 rounded px-1 py-1 transition hover:text-[#FF3F3F] focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#FF3F3F]"
+          className="relative z-10 ml-auto inline-flex min-h-8 items-center gap-1 rounded-lg bg-[color-mix(in_srgb,var(--app-accent)_10%,transparent)] px-2.5 text-[11px] font-semibold text-(--app-accent) transition hover:bg-[color-mix(in_srgb,var(--app-accent)_18%,transparent)] focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#FF3F3F] md:min-h-0 md:rounded md:bg-transparent md:px-1 md:py-1 md:font-normal md:text-(--app-text-muted)"
         >
           <Users className="h-3.5 w-3.5" />
           {post.responsesCount} {post.responsesCount === 1 ? "offer" : "offers"}

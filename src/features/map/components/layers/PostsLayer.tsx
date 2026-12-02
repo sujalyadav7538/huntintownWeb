@@ -64,11 +64,11 @@ export default function PostsLayer({
           "circle-color": [
             "step",
             ["get", "point_count"],
-            "#ef4444",
+            "#1a63d8",
             20,
-            "#dc2626",
+            "#1554b8",
             50,
-            "#b91c1c",
+            "#10428f",
           ],
           "circle-radius": ["step", ["get", "point_count"], 20, 20, 26, 50, 34],
           "circle-stroke-width": 2,
@@ -97,7 +97,7 @@ export default function PostsLayer({
         filter: ["!", ["has", "point_count"]],
         paint: {
           "circle-radius": 7,
-          "circle-color": "#ef4444",
+          "circle-color": "#1a63d8",
           "circle-stroke-width": 2,
           "circle-stroke-color": "#ffffff",
         },

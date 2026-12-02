@@ -42,6 +42,7 @@ export const updatePostStatusThunk =
   (
     postId: string,
     status: "live" | "in_progress" | "completed" | "expired" | "cancelled",
+    responseIds?: string[],
   ) =>
   async (dispatch: AppDispatch): Promise<void> => {
     const isCompletion = status === "completed";
@@ -50,7 +51,7 @@ export const updatePostStatusThunk =
       {
         method: isCompletion ? "PATCH" : "PUT",
         headers: { "Content-Type": "application/json" },
-        body: isCompletion ? undefined : JSON.stringify({ status }),
+        body: JSON.stringify(isCompletion ? { responseIds } : { status }),
       },
     );
     const data = await res.json();

@@ -49,7 +49,7 @@ export default function ChatList({
       }`}
     >
       {/* Header */}
-      <header className="shrink-0 border-b border-[#1e1e22] px-4 py-4">
+      <header className="shrink-0 border-b border-[#1e1e22] px-4 py-3 md:py-4">
         {onBackToPosts && (
           <button
             type="button"
@@ -128,7 +128,7 @@ export default function ChatList({
               return (
                 <div
                   key={conv._id}
-                  className={`group relative flex w-full items-center gap-3 px-4 py-4 text-left transition-colors ${
+                  className={`group relative flex w-full items-center gap-3 px-4 py-3 text-left transition-colors md:py-4 ${
                     isSelected ? "bg-white/4.5" : "hover:bg-white/2.5"
                   }`}
                 >

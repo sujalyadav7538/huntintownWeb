@@ -2,13 +2,14 @@
 
 import { useAppSelector } from "@/src/store/hooks";
 import { Menu, MessageSquare, UserRound } from "lucide-react";
-import Notification from "../Notification";
+import UserAvatar from "@/src/shared/components/UserAvatar";
 
 interface MobileNavigationProps {
   activeTab: string;
   setActiveTab: (tab: string) => void;
   unreadMessagesCount: number;
   handleSidePanelOpen: () => void;
+  isSidePanelOpen: boolean;
   theme: "dark" | "light";
   onToggleTheme: () => void;
 }
@@ -18,6 +19,7 @@ export default function MobileNavigation({
   setActiveTab,
   unreadMessagesCount,
   handleSidePanelOpen,
+  isSidePanelOpen,
   theme,
 }: MobileNavigationProps) {
   const { isAuthenticated, currentUser } = useAppSelector(
@@ -29,14 +31,38 @@ export default function MobileNavigation({
 
   return (
     <div className="grid h-full grid-cols-[1fr_auto_1fr] items-center px-3 sm:px-4">
-      <button
-        type="button"
-        onClick={handleSidePanelOpen}
-        aria-label="Menu"
-        className="flex h-10 w-10 items-center justify-center rounded-full text-(--app-text-muted) transition hover:text-(--app-text)"
-      >
-        <Menu className="h-5 w-5" />
-      </button>
+      {isAuthenticated ? (
+        <button
+          type="button"
+          onClick={handleSidePanelOpen}
+          aria-label="Open profile menu"
+          aria-expanded={isSidePanelOpen}
+          aria-controls="mobile-side-panel"
+          className="flex h-10 w-10 items-center justify-center rounded-full text-(--app-text-muted) transition hover:text-(--app-text)"
+        >
+          {currentUser ? (
+            <UserAvatar
+              name={currentUser.name}
+              src={currentUser.avatar}
+              className="h-8 w-8 rounded-full"
+              fallbackClassName="text-xs font-semibold"
+            />
+          ) : (
+            <UserRound className="h-5 w-5" aria-hidden="true" />
+          )}
+        </button>
+      ) : (
+        <button
+          type="button"
+          onClick={handleSidePanelOpen}
+          aria-label="Open menu"
+          aria-expanded={isSidePanelOpen}
+          aria-controls="mobile-side-panel"
+          className="flex h-10 w-10 items-center justify-center rounded-full text-(--app-text-muted) transition hover:text-(--app-text)"
+        >
+          <Menu className="h-5 w-5" aria-hidden="true" />
+        </button>
+      )}
 
       <button
         type="button"
@@ -47,13 +73,11 @@ export default function MobileNavigation({
         <img
           src={theme === "dark" ? "/dark_logo.png" : "/light_logo.png"}
           alt="HuntInTown"
-          className="h-8 w-auto max-w-[42vw] object-contain"
+          className="h-11 w-auto max-w-[42vw] object-contain"
         />
       </button>
 
       <div className="flex items-center justify-self-end gap-1.5">
-        {isAuthenticated && <Notification />}
-
         {isAuthenticated && currentUser ? (
           <button
             type="button"
@@ -62,7 +86,7 @@ export default function MobileNavigation({
             aria-current={isMessagingActive ? "page" : undefined}
             className={`relative flex h-10 w-10 shrink-0 items-center justify-center rounded-xl transition ${
               isMessagingActive
-                ? "bg-[color-mix(in_srgb,var(--app-red)_12%,transparent)] text-(--app-red)"
+                ? "bg-[color-mix(in_srgb,var(--app-accent)_12%,transparent)] text-(--app-accent)"
                 : "text-(--app-text-muted) hover:text-(--app-text)"
             }`}
           >
@@ -73,20 +97,20 @@ export default function MobileNavigation({
               </span>
             )}
           </button>
-        ) : (
+        ) : isAuthenticated ? (
           <button
             type="button"
             onClick={() => setActiveTab("login")}
             aria-label="Sign In"
             className={`flex h-10 w-10 items-center justify-center rounded-full transition ${
               isLoginActive
-                ? "text-(--app-red)"
+                ? "text-(--app-accent)"
                 : "text-(--app-text-muted) hover:text-(--app-text)"
             }`}
           >
             <UserRound className="h-5 w-5" />
           </button>
-        )}
+        ) : null}
       </div>
     </div>
   );
