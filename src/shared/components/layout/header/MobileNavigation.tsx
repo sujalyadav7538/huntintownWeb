@@ -84,7 +84,7 @@ export default function MobileNavigation({
         <img
           src={theme === "dark" ? "/dark_logo.png" : "/light_logo.png"}
           alt="HuntInTown"
-          className="h-11 w-auto max-w-[42vw] object-contain"
+          className="h-11 w-auto max-w-[42vw] scale-x-110 object-contain"
         />
       </button>
 
