@@ -130,15 +130,13 @@ export default function SidePanel({
             className="flex w-full items-center gap-3 text-left"
           >
             {isAuthenticated && currentUser ? (
-              <div className="relative shrink-0">
+              <div className="shrink-0">
                 <UserAvatar
                   name={currentUser.name}
                   src={currentUser.avatar}
                   className="h-11 w-11 rounded-full ring-1 ring-white/10"
                   imageClassName="object-cover"
                 />
-
-                <span className="absolute bottom-0 right-0 h-2.5 w-2.5 rounded-full border-2 border-[#111113] bg-emerald-400" />
               </div>
             ) : (
               <div className="flex h-11 w-11 shrink-0 items-center justify-center rounded-full bg-zinc-800">

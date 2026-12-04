@@ -60,7 +60,6 @@
   --app-accent-solid: #1a63d8;
   --app-accent-hover: #1554b8;
   --app-red: #ff3f3f;
-  --home-feature-card-height: 15rem;
   --trust-icon-emerald: #34d399;
   --trust-icon-amber: #fbbf24;
   --trust-icon-sky: #38bdf8;
@@ -70,12 +69,6 @@
   --app-red-solid: #e02020;
   --app-header: #010101;
   --app-shadow: 0 4px 4px rgba(0, 0, 0, 0.35);
-}
-
-@media (max-width: 380px) {
-  :root {
-    --home-feature-card-height: 17rem;
-  }
 }
 
 @keyframes heroFadeUp {
@@ -141,6 +134,8 @@
   );
 }
 
+
+
 html[data-theme="light"] .hero-glow {
   background: radial-gradient(
     ellipse 70% 60% at 50% 0%,
@@ -157,10 +152,6 @@ html[data-theme="light"] .hero-glow {
   transition: border-color 0.3s ease, transform 0.3s ease;
 }
 
-.home-feature-card {
-  height: var(--home-feature-card-height);
-}
-
 .home-icon-emerald,
 .trust-icon-emerald { color: var(--trust-icon-emerald); }
 .home-icon-amber,
@@ -174,7 +165,7 @@ html[data-theme="light"] .hero-glow {
 .home-icon-orange,
 .trust-icon-orange { color: var(--trust-icon-orange); }
 
-.home-feature-card li::marker {
+.home-info-card li::marker {
   color: var(--app-accent);
 }
 
@@ -477,6 +468,35 @@ html[data-theme="light"] [class*="text-yellow-5"] {
 
 .theme-header {
   background: var(--app-header);
+}
+
+@media (max-width: 1023px) {
+  .theme-header-landing {
+    background: color-mix(in srgb, var(--app-bg) 82%, var(--app-accent) 18%);
+    border-color: color-mix(in srgb, var(--app-text) 12%, transparent);
+  }
+
+  .home-main {
+    background-image:
+      linear-gradient(
+        to bottom,
+        color-mix(in srgb, var(--app-bg) 82%, var(--app-accent) 18%) 0%,
+        transparent 20%,
+        transparent 72%,
+        var(--app-bg) 100%
+      ),
+      url("/hero.png");
+    background-position: center 4rem, center 4rem;
+    background-repeat: no-repeat;
+    background-size: 100% 56.3vw, 100% auto;
+    background-attachment: local, local;
+  }
+}
+
+@media (max-width: 767px) {
+  .home-main {
+    background-position: center 3.5rem, center 3.5rem;
+  }
 }
 
 .desktop-nav-item {

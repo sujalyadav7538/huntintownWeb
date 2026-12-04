@@ -3,6 +3,7 @@
 import { useAppSelector } from "@/src/store/hooks";
 import { Menu, MessageSquare, UserRound } from "lucide-react";
 import UserAvatar from "@/src/shared/components/UserAvatar";
+import { getProfileCompletion } from "@/src/shared/lib/profileCompletion";
 
 interface MobileNavigationProps {
   activeTab: string;
@@ -28,6 +29,7 @@ export default function MobileNavigation({
 
   const isMessagingActive = activeTab === "messaging";
   const isLoginActive = activeTab === "login";
+  const profileCompletion = getProfileCompletion(currentUser);
 
   return (
     <div className="grid h-full grid-cols-[1fr_auto_1fr] items-center px-3 sm:px-4">
@@ -35,18 +37,27 @@ export default function MobileNavigation({
         <button
           type="button"
           onClick={handleSidePanelOpen}
-          aria-label="Open profile menu"
+          aria-label={`Open profile menu. Profile ${profileCompletion}% complete`}
+          title={`Profile ${profileCompletion}% complete`}
           aria-expanded={isSidePanelOpen}
           aria-controls="mobile-side-panel"
-          className="flex h-10 w-10 items-center justify-center rounded-full text-(--app-text-muted) transition hover:text-(--app-text)"
+          className="relative flex h-10 w-10 items-center justify-center rounded-full text-(--app-text-muted) transition hover:text-(--app-text)"
         >
           {currentUser ? (
-            <UserAvatar
-              name={currentUser.name}
-              src={currentUser.avatar}
-              className="h-8 w-8 rounded-full"
-              fallbackClassName="text-xs font-semibold"
-            />
+            <>
+              <UserAvatar
+                name={currentUser.name}
+                src={currentUser.avatar}
+                className="h-8 w-8 rounded-full"
+                fallbackClassName="text-xs font-semibold"
+              />
+              <span
+                className={`pointer-events-none absolute bottom-0 right-0 h-3 w-3 rounded-full border-2 border-white ${
+                  profileCompletion === 100 ? "bg-emerald-500" : "bg-red-500"
+                }`}
+                aria-hidden="true"
+              />
+            </>
           ) : (
             <UserRound className="h-5 w-5" aria-hidden="true" />
           )}

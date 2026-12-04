@@ -54,6 +54,7 @@ export default function App() {
   const navigate = useNavigate();
   const mainRef = useRef<HTMLElement>(null);
   const isPostRoute = location.pathname.startsWith("/post/");
+  const isLandingPage = location.pathname === "/";
 
   // The first load's browser PageView is fired in index.html; here we send its server copy,
   // then track later navigations. Comparing paths keeps StrictMode's double effect from re-firing.
@@ -247,6 +248,7 @@ export default function App() {
       <div className="fixed inset-0 flex flex-col  overflow-hidden theme-page-shell antialiased select-text text-zinc-100">
       <div className="flex h-full min-h-0 flex-1 flex-col">
         <Header
+          isLandingPage={isLandingPage}
           activeTab={activeTab}
           setActiveTab={setActiveTab}
           openCreatePost={guardedOpenCreatePost}
@@ -258,6 +260,8 @@ export default function App() {
         <main
           ref={mainRef}
           className={`min-h-0 flex-1 w-full mx-auto ${
+            isLandingPage ? "home-main" : ""
+          } ${
             hideUpperNavigation ? "pt-0 md:pt-16" : "pt-14 md:pt-16"
           } ${
             isPostRoute

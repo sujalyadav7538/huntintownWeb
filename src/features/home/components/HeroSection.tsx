@@ -25,13 +25,12 @@ export default function HeroSection({
   children,
 }: HeroSectionProps) {
   return (
-    <section className="relative overflow-hidden">
+    <section className="relative">
       <div
         className="hero-glow pointer-events-none absolute inset-x-0 top-0 h-120"
         aria-hidden="true"
       />
-
-      <div className="relative grid grid-cols-1 items-center gap-4 px-2 py-4 sm:px-6 lg:grid-cols-2 lg:gap-x-12 lg:gap-y-0 lg:px-10 lg:pt-12 lg:pb-0">
+      <div className="relative z-10 grid grid-cols-1 items-center gap-4 px-2 py-4 sm:px-6 lg:grid-cols-2 lg:gap-x-12 lg:gap-y-0 lg:px-10 lg:pt-12 lg:pb-0">
         {/* Desktop Content */}
         <div className="hidden lg:block">
           <HeroSectionDesktop
@@ -157,15 +156,18 @@ function HeroSectionMobile({
   const address = currentUser?.address?.trim();
 
   return (
-    <>
-      <div className="mb-3 flex items-center gap-2">
+    <div>
+      <div className="relative left-1/2 aspect-[1672/941] w-screen -translate-x-1/2">
+        <h1 className="sr-only">Find. Connect. Get It Done.</h1>
+      </div>
+      <div className="relative z-10 flex items-center justify-between gap-2 px-4 py-3 sm:px-8">
         {isAuthenticated && currentUser ? (
-          <div className="min-w-0 flex-1 px-1">
-            <p className="theme-text-primary truncate text-base font-semibold">
+          <div className="min-w-0 max-w-[62%] px-1 py-1">
+            <p className="theme-text-primary truncate text-sm font-semibold">
               Hi, <span className="font-bold text-(--app-accent)">{currentUser.name}</span>
             </p>
             {address && (
-              <p className="theme-text-muted mt-0.5 flex items-center gap-1 text-xs">
+              <p className="theme-text-muted mt-0.5 flex items-center gap-1 truncate text-xs">
                 <MapPin className="h-3 w-3 shrink-0" aria-hidden="true" />
                 <span className="truncate">{address}</span>
               </p>
@@ -174,7 +176,7 @@ function HeroSectionMobile({
         ) : (
           <Link
             to="/login"
-            className="theme-panel-soft theme-text-primary inline-flex h-11 flex-1 items-center justify-center gap-2 rounded-xl border px-3 text-sm font-semibold transition hover:opacity-80"
+            className="theme-panel-soft theme-text-primary inline-flex h-10 shrink-0 items-center justify-center gap-2 rounded-xl border theme-divider px-3 text-sm font-semibold shadow-sm transition hover:opacity-80"
           >
             <LogIn className="h-4 w-4" aria-hidden="true" />
             Sign In
@@ -183,18 +185,12 @@ function HeroSectionMobile({
         <button
           type="button"
           onClick={onPostRequirement}
-          className={`theme-btn-accent inline-flex h-11 items-center justify-center gap-2 rounded-xl px-3 text-xs font-semibold transition sm:text-sm ${isAuthenticated && currentUser ? "shrink-0" : "flex-[1.4]"}`}
+          className="theme-btn-accent inline-flex h-10 shrink-0 items-center justify-center gap-2 rounded-xl px-3 text-xs font-semibold shadow-sm transition sm:px-4 sm:text-sm"
         >
           <Plus className="h-4 w-4 shrink-0" aria-hidden="true" />
           Post what you need
         </button>
       </div>
-      <div
-        className="relative aspect-[1672/941] overflow-hidden rounded-xl bg-cover bg-center"
-        style={{ backgroundImage: 'url("/hero.png")' }}
-      >
-        <h1 className="sr-only">Find. Connect. Get It Done.</h1>
-      </div>
-    </>
+    </div>
   );
 }

@@ -2,12 +2,13 @@ import { User, UserMetric } from "@/src/shared/types";
 import {
   MapPin,
   Edit3,
-  Settings,
   CheckCircle2,
+  CircleDashed,
   Shield,
   ArrowLeft,
 } from "lucide-react";
 import UserAvatar from "@/src/shared/components/UserAvatar";
+import { getProfileCompletion } from "@/src/shared/lib/profileCompletion";
 
 interface ProfileHeaderProps {
   user: User;
@@ -29,6 +30,8 @@ export default function ProfileHeader({
   onBack,
   trustScore,
 }: ProfileHeaderProps) {
+  const profileCompletion = getProfileCompletion(user, metric);
+
   /*
    * Backend trustScore currently appears to be on a 0-100 scale
    * in the profile design.
@@ -135,7 +138,7 @@ export default function ProfileHeader({
                 imageClassName="object-cover"
               />
 
-              {user.isOnline && (
+              {!isOwner && user.isOnline && (
                 <span
                   className="absolute bottom-2 right-3 h-4 w-4 rounded-full border-2 border-[#0d1118] bg-emerald-400 shadow-[0_0_0_2px_rgba(16,185,129,0.2)]"
                   aria-hidden="true"
@@ -154,11 +157,14 @@ export default function ProfileHeader({
                 )}
               </div>
 
-              {user.role && (
-                <span className="mt-1.5 inline-flex rounded-md border border-[color-mix(in_srgb,var(--app-accent)_30%,transparent)] bg-[color-mix(in_srgb,var(--app-accent)_15%,transparent)] px-2 py-0.5 text-[9px] font-bold uppercase tracking-wider text-(--app-accent) md:text-[10px]">
-                  {user.role}
-                </span>
-              )}
+              <div className="mt-1.5 flex flex-wrap items-center gap-2">
+                {user.role && (
+                  <span className="inline-flex rounded-md border border-[color-mix(in_srgb,var(--app-accent)_30%,transparent)] bg-[color-mix(in_srgb,var(--app-accent)_15%,transparent)] px-2 py-0.5 text-[9px] font-bold uppercase tracking-wider text-(--app-accent) md:text-[10px]">
+                    {user.role}
+                  </span>
+                )}
+                <ProfileCompletionIndicator completion={profileCompletion} />
+              </div>
 
               {user.address && (
                 <div className="mt-2 flex items-center gap-1.5 text-[10px] text-zinc-400 md:text-[11px]">
@@ -208,7 +214,7 @@ export default function ProfileHeader({
                   imageClassName="object-cover"
                 />
 
-                {user.isOnline && (
+                {!isOwner && user.isOnline && (
                   <span
                     className="absolute bottom-1 right-2 h-3.5 w-3.5 rounded-full border-2 border-[#0d1118] bg-emerald-400 shadow-[0_0_0_2px_rgba(16,185,129,0.2)]"
                     aria-hidden="true"
@@ -227,11 +233,14 @@ export default function ProfileHeader({
                   )}
                 </div>
 
-                {user.role && (
-                  <span className="mt-1 inline-flex rounded-md border border-[color-mix(in_srgb,var(--app-accent)_30%,transparent)] bg-[color-mix(in_srgb,var(--app-accent)_15%,transparent)] px-2 py-0.5 text-[9px] font-bold uppercase tracking-wider text-(--app-accent)">
-                    {user.role}
-                  </span>
-                )}
+                <div className="mt-1 flex flex-wrap items-center gap-2">
+                  {user.role && (
+                    <span className="inline-flex rounded-md border border-[color-mix(in_srgb,var(--app-accent)_30%,transparent)] bg-[color-mix(in_srgb,var(--app-accent)_15%,transparent)] px-2 py-0.5 text-[9px] font-bold uppercase tracking-wider text-(--app-accent)">
+                      {user.role}
+                    </span>
+                  )}
+                  <ProfileCompletionIndicator completion={profileCompletion} />
+                </div>
 
                 {user.address && (
                   <div className="mt-1.5 flex items-center gap-1.5 text-[10px] text-zinc-400">
@@ -275,5 +284,30 @@ export default function ProfileHeader({
         </div>
       </div>
     </section>
+  );
+}
+
+function ProfileCompletionIndicator({
+  completion,
+}: {
+  completion: number;
+}) {
+  const isComplete = completion === 100;
+  const Icon = isComplete ? CheckCircle2 : CircleDashed;
+  const label = isComplete ? "100% complete" : `${completion}% complete`;
+
+  return (
+    <span
+      title={`Profile is ${label}`}
+      aria-label={`Profile is ${label}`}
+      className={`inline-flex items-center gap-1 rounded-full border px-2 py-0.5 text-[9px] font-semibold ${
+        isComplete
+          ? "border-emerald-500/25 bg-emerald-500/10 text-emerald-300"
+          : "border-amber-500/25 bg-amber-500/10 text-amber-300"
+      }`}
+    >
+      <Icon className="h-3 w-3" aria-hidden="true" />
+      {label}
+    </span>
   );
 }

@@ -1,24 +1,21 @@
 import {
-  ShieldCheck,
   Award,
-  Star,
-  Zap,
   ShieldAlert,
+  ShieldCheck,
+  Star,
   UserCheck,
+  Zap,
 } from "lucide-react";
+import HomeInfoSection, {
+  type HomeInfoCardData,
+} from "@/src/features/home/components/HomeInfoSection";
 
-import { Swiper, SwiperSlide } from "swiper/react";
-import { Pagination } from "swiper/modules";
-
-import "swiper/css";
-import "swiper/css/pagination";
-
-const TRUST_FEATURES = [
+const TRUST_FEATURES: HomeInfoCardData[] = [
   {
     icon: ShieldCheck,
     title: "Trust Score",
     accent: "trust-icon-emerald",
-    bullets: [
+    desktopPoints: [
       "Reviews and completed work shape your score",
       "Response behaviour, reliability and participation also contribute",
     ],
@@ -32,7 +29,7 @@ const TRUST_FEATURES = [
     icon: Award,
     title: "Achievement Badges",
     accent: "trust-icon-amber",
-    bullets: [
+    desktopPoints: [
       "Earn badges by consistently helping the community",
       "High-quality interactions count toward progress",
     ],
@@ -46,7 +43,7 @@ const TRUST_FEATURES = [
     icon: Star,
     title: "Verified Reviews",
     accent: "trust-icon-sky",
-    bullets: [
+    desktopPoints: [
       "Only genuine collaborations contribute to your reputation",
       "Verified experiences make reviews more trustworthy",
     ],
@@ -60,7 +57,7 @@ const TRUST_FEATURES = [
     icon: Zap,
     title: "Response Insights",
     accent: "trust-icon-cyan",
-    bullets: [
+    desktopPoints: [
       "Quick responses build confidence",
       "Help others choose reliable collaborators",
     ],
@@ -74,7 +71,7 @@ const TRUST_FEATURES = [
     icon: ShieldAlert,
     title: "Community Accountability",
     accent: "trust-icon-red",
-    bullets: [
+    desktopPoints: [
       "Repeated policy violations can reduce credibility",
       "Poor conduct affects community trust over time",
     ],
@@ -88,7 +85,7 @@ const TRUST_FEATURES = [
     icon: UserCheck,
     title: "Profile Strength",
     accent: "trust-icon-orange",
-    bullets: [
+    desktopPoints: [
       "Complete profiles help other members get to know you",
       "Verified information supports confident collaboration",
     ],
@@ -102,148 +99,18 @@ const TRUST_FEATURES = [
 
 export default function TrustSystem() {
   return (
-    <section id="trust-system" className="scroll-mt-20 py-4 lg:py-12">
-      <div>
-        <div className="mx-auto mb-4 max-w-3xl text-center lg:mb-12">
-          <p className="landing-eyebrow hidden text-sm font-semibold uppercase tracking-[0.2em] lg:block">
-            TRUST ECOSYSTEM
-          </p>
-
-          <h2 className="theme-text-primary text-3xl font-black sm:text-4xl lg:mt-4">
-            Reputation That Is
-            <span className="landing-eyebrow"> Earned</span>,
-            Not Claimed
-          </h2>
-
-          <p className="theme-text-muted mt-3 text-sm leading-6 sm:mt-5 sm:text-base sm:leading-8">
-            Every interaction contributes to your reputation. HuntInTown
-            combines multiple trust signals to help community members make
-            informed decisions.
-          </p>
-        </div>
-
-        <div className="block lg:hidden">
-          <Swiper
-            modules={[Pagination]}
-            spaceBetween={12}
-            slidesPerView={1.12}
-            pagination={{ clickable: true }}
-            className="home-feature-carousel pb-2"
-          >
-            {TRUST_FEATURES.map((item) => {
-              const Icon = item.icon;
-
-              return (
-                <SwiperSlide key={item.title} className="h-auto">
-                  <TrustCardMobile item={item} Icon={Icon} />
-                </SwiperSlide>
-              );
-            })}
-          </Swiper>
-        </div>
-
-        <div className="hidden lg:block">
-          <Swiper
-            modules={[Pagination]}
-            pagination={{ clickable: true }}
-            spaceBetween={24}
-            slidesPerView={2}
-            breakpoints={{
-              1280: { slidesPerView: 3 },
-            }}
-            className="home-feature-carousel trust-system-desktop-swiper px-1 pt-2 pb-2"
-          >
-            {TRUST_FEATURES.map((item, index) => {
-              const Icon = item.icon;
-
-              return (
-                <SwiperSlide key={item.title}>
-                  <TrustCardDesktop
-                    item={item}
-                    index={index}
-                    Icon={Icon}
-                  />
-                </SwiperSlide>
-              );
-            })}
-          </Swiper>
-        </div>
-      </div>
-    </section>
-  );
-}
-
-function TrustCardMobile({
-  item,
-  Icon,
-}: {
-  item: {
-    title: string;
-    mobilePoints: string[];
-    accent: string;
-  };
-  Icon: React.ElementType;
-}) {
-  return (
-    <article className="h-full landing-card rounded-2xl p-5 sm:p-7">
-      <div className="mb-3 flex items-center gap-3 sm:mb-5 sm:gap-4">
-        <div className="landing-icon-box flex h-11 w-11 shrink-0 items-center justify-center rounded-xl sm:h-14 sm:w-14">
-          <Icon
-            className={`h-5 w-5 sm:h-7 sm:w-7 ${item.accent}`}
-            aria-hidden="true"
-          />
-        </div>
-
-        <h3 className="theme-text-primary text-base font-bold sm:text-xl">
-          {item.title}
-        </h3>
-      </div>
-
-      <ul className="theme-text-muted list-disc space-y-1 pl-5 text-sm leading-6 sm:leading-7">
-        {item.mobilePoints.map((bullet) => (
-          <li key={bullet}>{bullet}</li>
-        ))}
-      </ul>
-    </article>
-  );
-}
-
-function TrustCardDesktop({
-  item,
-  index,
-  Icon,
-}: {
-  item: {
-    title: string;
-    bullets: string[];
-    accent: string;
-  };
-  index: number;
-  Icon: React.ElementType;
-}) {
-  return (
-    <article className="home-feature-card landing-card rounded-2xl p-5 sm:p-6">
-      <div className="flex items-center justify-between">
-        <p className="landing-eyebrow font-mono text-sm font-semibold uppercase tracking-wider">
-          Signal {String(index + 1).padStart(2, "0")}
-        </p>
-        <div className="landing-icon-box flex h-12 w-12 items-center justify-center rounded-xl">
-          <Icon
-            className={`h-6 w-6 ${item.accent}`}
-            aria-hidden="true"
-          />
-        </div>
-      </div>
-
-      <h3 className="theme-text-primary mt-4 text-xl font-bold">
-        {item.title}
-      </h3>
-
-      <ul className="theme-text-muted mt-4 list-disc space-y-1 pl-5 text-sm leading-5">
-        {item.bullets.map((bullet) => (
-          <li key={bullet}>{bullet}</li>
-        ))}
-      </ul>
-    </article>
+    <HomeInfoSection
+      id="trust-system"
+      eyebrow="TRUST ECOSYSTEM"
+      title={
+        <>
+          Reputation That Is
+          <span className="landing-eyebrow"> Earned</span>, Not Claimed
+        </>
+      }
+      description="Every interaction contributes to your reputation. HuntInTown combines multiple trust signals to help community members make informed decisions."
+      items={TRUST_FEATURES}
+      cardLabel="Signal"
+    />
   );
 }

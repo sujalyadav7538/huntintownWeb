@@ -1,4 +1,5 @@
 import { User, UserSocialLinks } from "@/src/shared/types";
+import { calculateProfileCompletion } from "@/src/shared/lib/profileCompletion";
 
 export interface DraftState {
   name: string;
@@ -104,21 +105,15 @@ export function draftReducer(
 }
 
 export function calcCompletion(draft: DraftState): number {
-  const checks = [
-    Boolean(draft.name),
-    Boolean(draft.role),
-    Boolean(draft.location),
-    Boolean(draft.bio),
-    Boolean(draft.about),
-    Boolean(draft.avatar),
-    draft.skillsRaw.trim().length > 0,
-    draft.servicesRaw.trim().length > 0,
-    Boolean(
-      draft.socialLinks.linkedin ||
-        draft.socialLinks.github ||
-        draft.socialLinks.website,
-    ),
-  ];
-
-  return Math.round((checks.filter(Boolean).length / checks.length) * 100);
+  return calculateProfileCompletion({
+    name: draft.name,
+    role: draft.role,
+    address: draft.location,
+    bio: draft.bio,
+    about: draft.about,
+    avatar: draft.avatar,
+    skills: draft.skillsRaw.trim() ? [draft.skillsRaw] : [],
+    services: draft.servicesRaw.trim() ? [draft.servicesRaw] : [],
+    socialLinks: draft.socialLinks,
+  });
 }

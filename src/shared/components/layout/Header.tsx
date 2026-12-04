@@ -6,6 +6,7 @@ import DesktopNavigation from "@/src/shared/components/layout/header/DesktopNavi
 import MobileNavigation from "@/src/shared/components/layout/header/MobileNavigation";
 
 interface HeaderProps {
+  isLandingPage: boolean;
   activeTab: string;
   setActiveTab: (tab: string) => void;
   openCreatePost: () => void;
@@ -15,6 +16,7 @@ interface HeaderProps {
 }
 
 export default function Header({
+  isLandingPage,
   activeTab,
   setActiveTab,
   openCreatePost,
@@ -40,7 +42,7 @@ export default function Header({
 
   return (
     <header
-      className={`theme-header fixed top-0 right-0 left-0 z-100 pt-2 backdrop-blur-xl ${
+      className={`theme-header ${isLandingPage ? "theme-header-landing" : ""} fixed top-0 right-0 left-0 z-100 pt-2 backdrop-blur-xl ${
         isTablet
           ? "h-16 border-b border-[#242428]"
           : "h-14 border-b border-[#242428]"
