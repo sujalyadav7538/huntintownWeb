@@ -181,9 +181,7 @@ export default function NotificationsPage() {
     <div className="theme-page-shell mx-auto w-full max-w-3xl space-y-3 px-1 py-3 lg:space-y-5 lg:py-7">
       <header className="flex flex-wrap items-end justify-between gap-3">
         <AnimatedContent variant="fade" duration={0.3}>
-          <p className="text-[10px] font-bold uppercase tracking-[0.16em] text-(--app-accent)">
-            Activity
-          </p>
+        
           <h1 className="theme-text-primary mt-1 flex items-center gap-2 font-display text-xl font-bold">
             Notifications
             {unreadCount > 0 && (

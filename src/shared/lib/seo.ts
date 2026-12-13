@@ -6,6 +6,8 @@
  * canonicals correct on preview deploys where the variable isn't set.
  */
 
+import { isNoIndexPath, NOINDEX_PREFIXES } from "../../../scripts/seo-html.mjs";
+
 const ENV_SITE_URL = (import.meta.env.VITE_SITE_URL as string | undefined)
   ?.trim()
   ?.replace(/\/$/, "");
@@ -21,7 +23,7 @@ export const DEFAULT_TITLE = `${SITE_NAME} — Find Local Help, Offer Your Skill
 export const DEFAULT_DESCRIPTION =
   "HuntInTown connects people within local communities to post requirements, discover skilled helpers, collaborate securely, and build lasting reputation through verified interactions.";
 
-export const DEFAULT_OG_IMAGE = "/logo.jpeg";
+export const DEFAULT_OG_IMAGE = "/logo.png";
 
 /** Google truncates titles past roughly 60 characters. */
 const MAX_TITLE_LENGTH = 60;
@@ -67,20 +69,4 @@ export function absoluteUrl(pathOrUrl: string): string {
  * Routes that must never be indexed: they are behind auth, per-user, or
  * transient. Robots.txt permits crawling so crawlers can read noindex tags.
  */
-export const NOINDEX_PREFIXES = [
-  "/dashboard",
-  "/messaging",
-  "/activity",
-  "/responses",
-  "/create-post",
-  "/profile",
-  "/login",
-  "/notifications",
-  "/response",
-];
-
-export function isNoIndexPath(pathname: string): boolean {
-  return /^\/post\/[^/]+\/apply\/?$/.test(pathname) || NOINDEX_PREFIXES.some(
-    (prefix) => pathname === prefix || pathname.startsWith(`${prefix}/`),
-  );
-}
+export { isNoIndexPath, NOINDEX_PREFIXES };

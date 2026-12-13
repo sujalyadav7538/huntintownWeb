@@ -1,8 +1,26 @@
 {
+  "functions": {
+    "api/seo.mjs": {
+      "includeFiles": "dist/app-shell.html",
+      "maxDuration": 60
+    }
+  },
+  "trailingSlash": false,
   "rewrites": [
+    { "source": "/", "destination": "/index.html" },
+    { "source": "/about", "destination": "/about/index.html" },
+    { "source": "/explore", "destination": "/explore/index.html" },
+    { "source": "/legal", "destination": "/legal/index.html" },
+    { "source": "/help", "destination": "/help/index.html" },
+    { "source": "/contact", "destination": "/contact/index.html" },
+    { "source": "/sitemap.xml", "destination": "/api/seo?path=/sitemap.xml" },
+    { "source": "/post/:id", "destination": "/api/seo?path=/post/:id" },
+    { "source": "/((?!assets/|.*\\.[^/]+$).*)", "destination": "/api/seo?path=/$1" }
+  ],
+  "headers": [
     {
-      "source": "/(.*)",
-      "destination": "/index.html"
+      "source": "/(app-shell.html|llms.txt|llms-full.txt)",
+      "headers": [{ "key": "X-Robots-Tag", "value": "noindex" }]
     }
   ]
 }

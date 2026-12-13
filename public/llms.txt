@@ -1,0 +1,23 @@
+# HuntInTown
+
+> HuntInTown is a hyperlocal community platform connecting neighbours who need help with people, professionals, and businesses who can offer their skills.
+
+## Public pages
+- [Home](https://www.huntintown.com/)
+- [explore](https://www.huntintown.com/explore)
+- [about](https://www.huntintown.com/about)
+- [legal](https://www.huntintown.com/legal)
+- [help](https://www.huntintown.com/help)
+- [contact](https://www.huntintown.com/contact)
+
+## Using HuntInTown
+- Browse public requirements in Explore.
+- Sign in to publish a requirement, submit an offer, or manage conversations.
+- Review profiles and reputation, and agree on scope, budget, and timeline before working together.
+- Contact support through the Contact page. Never share passwords or verification codes.
+
+## Discovery
+- [Sitemap](https://www.huntintown.com/sitemap.xml)
+- [Public page text](https://www.huntintown.com/llms-full.txt)
+
+Account, dashboard, messaging, notification, and profile pages are private and not intended for indexing.

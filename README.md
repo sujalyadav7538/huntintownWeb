@@ -67,17 +67,38 @@ placeholders stay muted.
 
 ## SEO
 
-Public requirement pages are indexable after their data loads. Application
-forms, profiles, account pages, and dashboard/chat screens remain noindex;
-failed post loads are also noindex. Canonicals omit query strings.
-The build generates a sitemap for the static public pages, including Help Center
-and Contact Us. Dynamic requirements are discovered through links rather than
-listed in this static sitemap. Help Center includes FAQ structured data matching
-its visible answers; Contact Us includes organization contact structured data.
+`npm run build` generates crawler rules and AI-readable `llms.txt`, then
+prerenders the six public pages from their existing React components. Their
+initial HTML contains page-specific titles, descriptions, canonicals, structured
+data, and visible content. `llms-full.txt` contains their public text. The browser
+still mounts the normal interactive application. AI-readable files are optional
+discovery aids, not a guarantee of indexing or AI citations.
 
-Route metadata is applied in the browser. Per-post social previews still require
-server-side rendering or prerendering; unknown URLs also require server-side
-status handling for true HTTP 404 responses.
+Set `VITE_SITE_URL=https://www.huntintown.com` (or the intended canonical origin)
+and `VITE_API_URL` to the public backend origin in Vercel for both builds and
+function execution. Neither variable may contain credentials. The default site
+origin is `https://www.huntintown.com`. The generator uses Vite's production
+environment precedence; do not edit generated crawler files manually.
+
+Vercel serves static prerendered pages and runs `api/seo.mjs` for public post
+URLs and the sitemap. The sitemap includes current live/in-progress requirements
+from every public API page, with a five-minute cache. Post HTML uses a one-minute
+cache and includes escaped public requirement content and metadata, so social
+preview bots do not need JavaScript. Expired, cancelled, and completed posts are
+noindex; missing posts and unknown page URLs return HTTP 404. Backend failures
+return HTTP 503 rather than an empty successful sitemap or an indexable error.
+Private routes receive noindex metadata and an `X-Robots-Tag` header before
+JavaScript runs. The browser also maintains noindex on private-route navigation.
+Query strings are omitted from canonicals.
+
+The favicon is a square 96 x 96 PNG derived from the current logo. Share images
+and organization structured data reference the existing `logo.png`.
+
+`npm run lint` runs the TypeScript check. Vite's local preview serves static build files but does not
+run Vercel functions: validate live post responses and the dynamic sitemap in a
+Vercel preview deployment. After deploying, submit the sitemap and request a
+homepage recrawl in Google Search Console; favicon refreshes may take days to
+weeks.
 
 Profile photo and cover uploads support drag-to-position and zoom before
 confirmation. Covers use a 4:1 crop saved as a 1600 x 400 JPEG; profile photos

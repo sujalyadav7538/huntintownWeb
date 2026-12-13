@@ -34,6 +34,7 @@ import { normalizePost } from "@/src/store/postsSlice";
 import { useSeo } from "@/src/shared/hooks/useSeo";
 import useRouteBack from "@/src/shared/hooks/useRouteBack";
 import { absoluteUrl } from "@/src/shared/lib/seo";
+import { isIndexablePost } from "../../../scripts/seo-html.mjs";
 
 interface AppRoutesProps {
   isAuthenticated: boolean;
@@ -400,7 +401,7 @@ function PostDetailRoute() {
     description: post?.description,
     path: id ? `/post/${id}` : undefined,
     type: "article",
-    noIndex: !post || Boolean(error),
+    noIndex: !post || Boolean(error) || !isIndexablePost(post),
     image: post?.images?.[0],
     jsonLd: post
       ? {

@@ -1,4 +1,4 @@
-import { useEffect } from "react";
+import { createContext, useContext, useEffect } from "react";
 import { useLocation } from "react-router-dom";
 
 import {
@@ -24,6 +24,8 @@ export interface SeoOptions {
   /** schema.org entity for this page, injected as JSON-LD. */
   jsonLd?: Record<string, unknown> | null;
 }
+
+export const SeoRenderContext = createContext<((options: SeoOptions) => void) | null>(null);
 
 /** Value a tag declared in index.html had before this hook touched it. */
 const originalContent = new Map<Element, string | null>();
@@ -103,6 +105,8 @@ const setJsonLd = (data: Record<string, unknown> | null) => {
  */
 export function useSeo(options: SeoOptions): void {
   const location = useLocation();
+  const collectSeo = useContext(SeoRenderContext);
+  if (collectSeo) collectSeo(options);
 
   const {
     title,

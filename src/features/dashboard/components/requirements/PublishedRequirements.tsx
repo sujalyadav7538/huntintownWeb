@@ -162,9 +162,9 @@ export default function PublishedRequirements({
       <AnimatedContent
         variant="fade"
         duration={0.3}
-        className="mb-3 flex flex-wrap items-end justify-between gap-3"
+        className="mb-3 hidden md:block"
       >
-        <div>
+        <div className="hidden md:block">
           <p className="hidden text-[10px] font-bold uppercase tracking-[0.16em] text-[#FF3F3F] md:block">
             Your listings
           </p>
@@ -172,15 +172,6 @@ export default function PublishedRequirements({
             My published requirements
           </h2>
         </div>
-        <button
-          type="button"
-          onClick={() => void loadPosts()}
-          disabled={loading}
-          aria-label="Refresh published requirements"
-          className="theme-icon-muted theme-hover-soft flex h-8 w-8 items-center justify-center rounded-md transition disabled:opacity-50"
-        >
-          <RefreshCw className={`h-4 w-4 ${loading ? "animate-spin" : ""}`} />
-        </button>
       </AnimatedContent>
 
       <div className="mb-3">
@@ -191,21 +182,32 @@ export default function PublishedRequirements({
         />
       </div>
 
-      <div
-        className="theme-divider mb-3 flex gap-1 overflow-x-auto border-b pb-2 scrollbar-hide"
-        aria-label="Filter requirements"
-      >
-        {FILTERS.map(({ value, label }) => (
-          <button
-            key={value}
-            type="button"
-            aria-pressed={filter === value}
-            onClick={() => setFilter(value)}
-            className={`shrink-0 border-b-2 px-2.5 py-1.5 text-[11px] font-semibold transition ${filter === value ? "border-[#FF3F3F] theme-text-primary" : "theme-text-muted border-transparent hover:text-[#FF3F3F]"}`}
-          >
-            {label}
-          </button>
-        ))}
+      <div className="theme-divider mb-3 flex items-center gap-2 border-b pb-2">
+        <div
+          className="flex min-w-0 flex-1 gap-1 overflow-x-auto scrollbar-hide"
+          aria-label="Filter requirements"
+        >
+          {FILTERS.map(({ value, label }) => (
+            <button
+              key={value}
+              type="button"
+              aria-pressed={filter === value}
+              onClick={() => setFilter(value)}
+              className={`shrink-0 border-b-2 px-2.5 py-1.5 text-[11px] font-semibold transition ${filter === value ? "border-[#FF3F3F] theme-text-primary" : "theme-text-muted border-transparent hover:text-[#FF3F3F]"}`}
+            >
+              {label}
+            </button>
+          ))}
+        </div>
+        <button
+          type="button"
+          onClick={() => void loadPosts()}
+          disabled={loading}
+          aria-label="Refresh published requirements"
+          className="theme-icon-muted theme-hover-soft flex h-8 w-8 shrink-0 items-center justify-center rounded-md transition disabled:opacity-50"
+        >
+          <RefreshCw className={`h-4 w-4 ${loading ? "animate-spin" : ""}`} />
+        </button>
       </div>
 
       <div className="md:h-[68vh] md:min-h-[420px] md:max-h-[680px] md:overflow-y-auto md:overscroll-contain md:pr-1 md:scrollbar-default">

@@ -7,10 +7,14 @@ import { defineConfig, loadEnv } from 'vite';
 export default defineConfig(({ mode }) => {
   const env = loadEnv(mode, process.cwd(), '');
   const apiTarget = env.VITE_API_URL ;
-  process.env.VITE_SITE_URL ||= env.VITE_SITE_URL || 'https://huntintown.com';
+  process.env.VITE_SITE_URL ||= env.VITE_SITE_URL || 'https://www.huntintown.com';
+  env.VITE_SITE_URL = process.env.VITE_SITE_URL;
 
 
   return {
+    define: {
+      'import.meta.env.VITE_SITE_URL': JSON.stringify(env.VITE_SITE_URL),
+    },
     plugins: [react(), tailwindcss(),svgr()],
     resolve: {
       alias: {

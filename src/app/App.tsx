@@ -36,6 +36,7 @@ import ToastProvider, {
   notifySuccess,
 } from "@/src/shared/components/layout/ToastProvider";
 import { metaEvents } from "@/src/shared/lib/metaPixel";
+import { isNoIndexPath } from "@/src/shared/lib/seo";
 
 export default function App() {
   const dispatch = useAppDispatch();
@@ -55,6 +56,12 @@ export default function App() {
   const mainRef = useRef<HTMLElement>(null);
   const isPostRoute = location.pathname.startsWith("/post/");
   const isLandingPage = location.pathname === "/";
+
+  useEffect(() => {
+    if (isNoIndexPath(location.pathname)) {
+      document.querySelector('meta[name="robots"]')?.setAttribute("content", "noindex, nofollow");
+    }
+  }, [location.pathname]);
 
   // The first load's browser PageView is fired in index.html; here we send its server copy,
   // then track later navigations. Comparing paths keeps StrictMode's double effect from re-firing.
