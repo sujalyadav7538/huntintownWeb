@@ -1,3 +1,5 @@
+import { getCategoryPresentation } from "@/src/shared/lib/postConstants";
+import { formatBudget } from "@/src/shared/utils";
 import { MessageCircle } from "lucide-react";
 import DashboardModal from "../DashboardModal";
 import type { SubmittedResponse } from "../types";
@@ -53,7 +55,7 @@ export default function SubmittedOfferModal({
                   {post.title}
                 </p>
                 <p className="theme-text-muted mt-1 text-xs">
-                  {post.category} · {post.budget || "Negotiable"}
+                  {getCategoryPresentation(post.category).label} · {formatBudget(post.budget)}
                 </p>
                 <p className="theme-text-secondary mt-2 whitespace-pre-wrap wrap-break-word text-sm leading-relaxed">
                   {post.description}

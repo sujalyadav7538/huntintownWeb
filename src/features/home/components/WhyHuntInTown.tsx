@@ -5,68 +5,38 @@ import HomeInfoSection, {
 
 const FEATURES: HomeInfoCardData[] = [
   {
-    icon: BadgeCheck,
-    title: "Transparent Trust",
-    accent: "home-icon-emerald",
-    description:
-      "Profiles include reviews, trust scores, badges and response metrics so you can make informed decisions.",
-    points: [
-      "See reviews and trust scores",
-      "Explore earned badges",
-      "Check response insights",
-    ],
-  },
-  {
-    icon: MessageCircleMore,
-    title: "Direct Conversations",
-    accent: "home-icon-cyan",
-    description:
-      "Start a secure in-app conversation with an applicant directly from their offer.",
-    points: [
-      "Review an applicant's offer",
-      "Start a conversation from the offer",
-      "Chat privately in the app",
-    ],
+    icon: Users,
+    title: "People near you",
+    accent: "home-icon-sky",
+    points: ["Search by city, area or distance", "Everyday tasks, repairs, tutoring and more"],
   },
   {
     icon: Wallet,
-    title: "Zero Commission",
+    title: "Zero commission",
     accent: "home-icon-amber",
-    description:
-      "HuntInTown never takes a percentage from your agreed payment. You decide the price together.",
-    points: [
-      "No platform commission",
-      "Agree on pricing directly",
-      "Payments remain between users",
-    ],
+    points: ["Free to post and respond", "Agree the price between yourselves"],
   },
   {
-    icon: Users,
-    title: "Built for Communities",
-    accent: "home-icon-sky",
-    description:
-      "Find reliable people nearby for everyday tasks, services and local collaborations.",
-    points: [
-      "Find people nearby",
-      "Get help with everyday tasks",
-      "Connect for local services and collaborations",
-    ],
+    icon: MessageCircleMore,
+    title: "Direct chat",
+    accent: "home-icon-cyan",
+    points: ["Talk before you commit", "No middleman passing messages"],
+  },
+  {
+    icon: BadgeCheck,
+    title: "Open track records",
+    accent: "home-icon-emerald",
+    points: ["Reviews from completed jobs", "A trust score with a published formula"],
   },
 ];
 
 export default function WhyHuntInTown() {
   return (
     <HomeInfoSection
-      eyebrow="WHY HUNTINTOWN"
-      title={
-        <>
-          Built Around Trust,
-          <span className="landing-eyebrow"> Not Transactions</span>
-        </>
-      }
-      description="HuntInTown helps neighbours connect with confidence through transparent reputation, direct communication and a community-first marketplace."
+      title="Neighbours helping neighbours"
+      description="HuntInTown is a local community, not an agency. You choose who helps, and you deal with them directly."
       items={FEATURES}
-      cardLabel="Benefit"
+      columns="lg:grid-cols-4"
     />
   );
 }

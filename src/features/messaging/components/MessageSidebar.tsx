@@ -7,6 +7,7 @@ import {
 } from "lucide-react";
 import UserProfileLink from "@/src/shared/components/UserProfileLink";
 import UserAvatar from "@/src/shared/components/UserAvatar";
+import { getCategoryPresentation } from "@/src/shared/lib/postConstants";
 type MessageSidebarProps = {
   posts: any[];
   chats: any[];
@@ -49,7 +50,7 @@ const MessageSidebar = ({
   const activeLoading = mode === "posts" ? loading : chatLoading;
 
   return (
-    <aside className=" pb-14 lg:pb-0 flex h-full min-h-0 w-full shrink-0 flex-col border-r border-[#1e1e22] bg-[#0c0c0e] md:w-72 lg:w-80">
+    <aside className="flex h-full min-h-0 w-full shrink-0 flex-col border-r border-[#1e1e22] bg-[#0c0c0e] md:w-72 lg:w-80">
       {/* Header */}
       <header className="shrink-0 border-b border-[#1e1e22] px-4 pt-4 pb-3">
         {/* Title */}
@@ -228,7 +229,7 @@ const MyPostsList = ({ posts, selectedPostId, onSelectPost }) => {
             <div className="mt-1 flex items-center gap-2">
               {post.category && (
                 <span className="text-[9px] font-medium uppercase tracking-wide text-zinc-600">
-                  {post.category}
+                  {getCategoryPresentation(post.category).label}
                 </span>
               )}
 

@@ -11,6 +11,49 @@
   }
 }
 
+/* Safe areas keep the UI clear of the notch, home indicator and browser bars. */
+:root {
+  --safe-top: env(safe-area-inset-top, 0px);
+  --safe-bottom: env(safe-area-inset-bottom, 0px);
+}
+
+html,
+body {
+  height: 100%;
+  overflow: hidden;
+  overscroll-behavior: none;
+}
+
+.app-shell {
+  position: fixed;
+  inset: 0;
+  padding-left: env(safe-area-inset-left, 0px);
+  padding-right: env(safe-area-inset-right, 0px);
+}
+
+/* Set by useKeyboardViewport while the on-screen keyboard is open. */
+html[data-keyboard="open"] {
+  --safe-bottom: 0px;
+}
+
+html[data-keyboard="open"] .app-shell {
+  top: var(--viewport-top, 0px);
+  bottom: auto;
+  height: var(--viewport-height, 100%);
+}
+
+html[data-keyboard="open"] .mobile-bottom-nav {
+  display: none;
+}
+
+@utility pt-safe {
+  padding-top: var(--safe-top);
+}
+
+@utility pb-safe {
+  padding-bottom: var(--safe-bottom);
+}
+
 .scrollbar-hide {
   scrollbar-width: none;
   -ms-overflow-style: none;
@@ -485,17 +528,11 @@ html[data-theme="light"] [class*="text-yellow-5"] {
         transparent 72%,
         var(--app-bg) 100%
       ),
-      url("/hero.png");
-    background-position: center 4rem, center 4rem;
+      url("/hero.webp");
+    background-position: center top, center top;
     background-repeat: no-repeat;
     background-size: 100% 56.3vw, 100% auto;
     background-attachment: local, local;
-  }
-}
-
-@media (max-width: 767px) {
-  .home-main {
-    background-position: center 3.5rem, center 3.5rem;
   }
 }
 

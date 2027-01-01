@@ -35,19 +35,16 @@ export default function Header({
 
   const onToggleTheme = () => dispatch(toggleTheme());
 
-  // The mobile header collapses to nothing on screens that hide it.
+  // Screens that hide the mobile header still need to start below the notch.
   if (!isTablet && hideOnMobile) {
-    return <header className="fixed top-0 right-0 left-0 z-100 h-0" />;
+    return <div className="theme-header shrink-0 pt-safe" aria-hidden="true" />;
   }
 
   return (
     <header
-      className={`theme-header ${isLandingPage ? "theme-header-landing" : ""} fixed top-0 right-0 left-0 z-100 pt-2 backdrop-blur-xl ${
-        isTablet
-          ? "h-16 border-b border-[#242428]"
-          : "h-14 border-b border-[#242428]"
-      }`}
+      className={`theme-header ${isLandingPage ? "theme-header-landing" : ""} relative z-100 shrink-0 border-b border-[#242428] pt-safe`}
     >
+      <div className={isTablet ? "h-16" : "h-14"}>
       {isTablet ? (
         <DesktopNavigation
           activeTab={activeTab}
@@ -70,6 +67,7 @@ export default function Header({
           onToggleTheme={onToggleTheme}
         />
       )}
+      </div>
     </header>
   );
 }

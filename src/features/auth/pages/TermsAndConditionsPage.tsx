@@ -20,7 +20,7 @@ export default function TermsAndConditionsPage({
         </p>
 
         <h1 id="terms-title" className="mt-2 text-3xl font-bold sm:text-4xl">
-          Terms &amp; Conditions
+          Terms &amp; Privacy
         </h1>
 
         <p className="mt-3 max-w-2xl text-sm leading-relaxed text-zinc-400">
@@ -452,7 +452,7 @@ export default function TermsAndConditionsPage({
 
   if (mode === "page") {
     return (
-      <main className="theme-page-shell min-h-screen px-4 py-5 text-white sm:px-6 lg:py-10">
+      <main className="theme-page-shell px-4 py-5 text-white sm:px-6 lg:py-10">
         <article className="mx-auto max-w-3xl rounded-xl border border-white/10 bg-black px-4 py-6 sm:px-8 sm:py-8">
           {onClose && <button type="button" onClick={onClose} className="mb-6 text-sm text-zinc-400">Back to sign up</button>}
           {content}

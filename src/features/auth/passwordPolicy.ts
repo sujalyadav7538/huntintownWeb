@@ -1,18 +1,27 @@
-export const PASSWORD_REQUIREMENTS = [
-  { label: "At least 8 characters", isMet: (value: string) => value.length >= 8 },
-  { label: "One uppercase letter", isMet: (value: string) => /[A-Z]/.test(value) },
-  { label: "One number", isMet: (value: string) => /[0-9]/.test(value) },
-  {
-    label: "One special character (such as ! or #)",
-    isMet: (value: string) => /[^A-Za-z0-9\s]/.test(value),
-  },
-] as const;
+export const PASSWORD_MIN_LENGTH = 8;
 
 export const PASSWORD_POLICY_MESSAGE =
-  "Use at least 8 characters, including one uppercase letter, one number, and one special character (such as ! or #).";
+  "Use at least 8 characters, and avoid repeating the same few.";
 
+// Keep in sync with Signup in backend/controllers/authController.js.
 export function isPasswordValid(password: string): boolean {
-  return PASSWORD_REQUIREMENTS.every((requirement) =>
-    requirement.isMet(password),
-  );
+  return password.length >= PASSWORD_MIN_LENGTH && new Set(password).size >= 4;
+}
+
+export interface PasswordStrength {
+  /** 0 (too short) to 3 (strong) */
+  level: 0 | 1 | 2 | 3;
+  label: string;
+}
+
+/** Guidance only: anything from "Okay" upwards is accepted. */
+export function getPasswordStrength(password: string): PasswordStrength {
+  if (!isPasswordValid(password)) return { level: 0, label: "Too weak" };
+  const variety = [/[a-z]/, /[A-Z]/, /\d/, /[^A-Za-z0-9]/].filter((pattern) =>
+    pattern.test(password),
+  ).length;
+  const points = variety + (password.length >= 12 ? 2 : 0);
+  if (points >= 4) return { level: 3, label: "Strong" };
+  if (points >= 3) return { level: 2, label: "Good" };
+  return { level: 1, label: "Okay" };
 }

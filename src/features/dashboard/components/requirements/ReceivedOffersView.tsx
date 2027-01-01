@@ -45,6 +45,18 @@ export default function ReceivedOffersView({
     }
   };
 
+  const acceptResponse = async (responseId: string) => {
+    const response = await apiFetch(`/api/responses/${responseId}/accept`, {
+      method: "PATCH",
+    });
+    const body = await response.json();
+    if (!response.ok) {
+      throw new Error(body?.message || "Could not accept this offer.");
+    }
+    await onChanged();
+  };
+  const canAccept = post.status === "live" || post.status === "in_progress";
+
   return (
     <PostDetailView
       key={post._id}
@@ -54,6 +66,7 @@ export default function ReceivedOffersView({
       responseLimit={10}
       onBack={onClose}
       backLabel="My published requirements"
+      onAcceptResponse={canAccept ? acceptResponse : undefined}
       onStartChat={openConversation}
       startingResponseId={startingResponseId}
     />

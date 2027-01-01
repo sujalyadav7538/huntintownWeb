@@ -15,8 +15,11 @@ import {
   LogIn,
   BookOpen,
   ClipboardList,
+  HelpCircle,
+  Users,
 } from "lucide-react";
-import { useNavigate } from "react-router-dom";
+import { useLocation, useNavigate } from "react-router-dom";
+import { loginPath } from "@/src/shared/lib/authRedirect";
 
 interface SidePanelProps {
   open: boolean;
@@ -30,6 +33,7 @@ export default function SidePanel({
   onLogout,
 }: SidePanelProps) {
   const navigate = useNavigate();
+  const { pathname, search } = useLocation();
   const dispatch = useAppDispatch();
 
   const currentUser = useAppSelector((s) => s.auth.currentUser);
@@ -70,7 +74,7 @@ export default function SidePanel({
     if (isAuthenticated) {
       navigate(`/profile/${currentUser?.id || currentUser?._id}`);
     } else {
-      navigate("/login");
+      navigate(loginPath(pathname + search));
     }
 
     onClose();
@@ -102,6 +106,18 @@ export default function SidePanel({
       authRequired: true,
     },
     {
+      label: "Find helpers",
+      icon: Users,
+      path: "/helpers",
+      authRequired: false,
+    },
+    {
+      label: "How it works",
+      icon: HelpCircle,
+      path: "/how-it-works",
+      authRequired: false,
+    },
+    {
       label: "About",
       icon: BookOpen,
       path: "/about",
@@ -120,7 +136,7 @@ export default function SidePanel({
       {/* Mobile Drawer */}
       <aside
         id="mobile-side-panel"
-        className={`fixed left-0 top-0 z-[9999] flex lg:hidden h-dvh w-[78%] max-w-[300px] flex-col border-r border-white/[0.07] bg-[#111113] shadow-2xl shadow-black/40 transition-transform duration-300 ease-out ${open ? "translate-x-0" : "-translate-x-full"}`}
+        className={`fixed left-0 top-0 z-[9999] flex lg:hidden h-full w-[78%] max-w-[300px] flex-col border-r border-white/[0.07] bg-[#111113] pt-safe pb-safe shadow-2xl shadow-black/40 transition-transform duration-300 ease-out ${open ? "translate-x-0" : "-translate-x-full"}`}
       >
         {/* Profile / Sign In */}
         <div className="shrink-0 border-b border-white/[0.07] px-5 py-6">

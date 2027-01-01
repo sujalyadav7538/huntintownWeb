@@ -45,13 +45,13 @@ function VerificationContent({ user }: VerificationSectionProps) {
           </p>
           <p className="mt-0.5 text-xs leading-relaxed text-zinc-500">
             {isVerified
-              ? "Your identity has been confirmed. Verified members receive 3× more responses."
-              : "Submit your ID to unlock the verified badge and increase trust."}
+              ? `HuntInTown has confirmed your ${user.isGovernmentVerified ? "government ID" : "email address"}.`
+              : "None of your details have been verified yet. Reviews and completed jobs also build trust."}
           </p>
         </div>
       </div>
       <p className="text-xs text-zinc-600">
-        Full verification management will be available in Settings → Identity.
+        Self-service verification isn't available yet.
       </p>
     </div>
   );

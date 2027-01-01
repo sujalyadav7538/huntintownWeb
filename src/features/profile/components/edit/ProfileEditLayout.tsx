@@ -762,7 +762,7 @@ function MobileProfileEditLayout({
 
       {/*Mobile Navigation*/}
 
-      <div className="fixed inset-x-0 bottom-0 z-30 flex items-center justify-between gap-3  px-4 py-3  backdrop-blur-md">
+      <div className="sticky bottom-0 z-30 -mx-4 mt-4 flex items-center justify-between gap-3 bg-(--app-bg)/95 px-4 pt-3 pb-[calc(0.75rem+var(--safe-bottom))] backdrop-blur-md">
         <button
           type="button"
           onClick={goToPrev}

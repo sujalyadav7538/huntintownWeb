@@ -2,14 +2,17 @@ import {
   ArrowLeft,
   BadgeCheck,
   Clock,
-  IndianRupee,
+  ImageOff,
   MapPin,
   Plus,
+  Wallet,
   Zap,
 } from "lucide-react";
 
 import { Post, User } from "@/src/shared/types";
 import {
+  formatBudget,
+  formatPostedAgo,
   isPostExpired,
   getPostExpiryLabel,
 } from "@/src/shared/utils";
@@ -17,23 +20,19 @@ import UserAvatar from "@/src/shared/components/UserAvatar";
 import { apiFetchJSON } from "@/src/shared/lib/api";
 import { metaEvents } from "@/src/shared/lib/metaPixel";
 
-import { CATEGORY_COLORS } from "@/src/shared/lib/postConstants";
+import { getCategoryPresentation } from "@/src/shared/lib/postConstants";
+import { loginPath } from "@/src/shared/lib/authRedirect";
+import { useIsDesktop } from "@/src/shared/hooks/useBreakpoint";
+import ContextInfo, { TRUST_SCORE_INFO } from "@/src/shared/components/ContextInfo";
 
 import PostImageGallery from "@/src/features/explore/components/PostImageGallery";
 import ResponsesPanel from "@/src/features/explore/components/ResponsePanel";
-import { useEffect, useState } from "react";
+import { useEffect, useState, type ReactNode } from "react";
 import ApplyRequirementModal from "@/src/features/explore/components/ApplyRequirementModal";
 import { useAppSelector } from "@/src/store/hooks";
-import { useNavigate } from "react-router-dom";
+import { Link, useNavigate, useSearchParams } from "react-router-dom";
 import { notifySuccess } from "@/src/shared/components/layout/ToastProvider";
 
-const STATUS_DOT: Record<string, string> = {
-  live: "bg-emerald-500",
-  in_progress: "bg-yellow-500",
-  completed: "bg-blue-500",
-  expired: "bg-zinc-600",
-  cancelled: "bg-red-700",
-};
 const STATUS_COLORS: Record<string, string> = {
   live: "#22c55e",
   in_progress: "#f59e0b",
@@ -49,6 +48,7 @@ interface PostDetailProps {
   responseLimit?: number;
   onStartChat?: (responseId: string) => Promise<void>;
   startingResponseId?: string | null;
+  onAcceptResponse?: (responseId: string) => Promise<void>;
   onBack: () => void;
   backLabel?: string;
   onViewProfile?: (author: Post["author"]) => void;
@@ -62,6 +62,7 @@ export default function PostDetail({
   responseLimit,
   onStartChat,
   startingResponseId,
+  onAcceptResponse,
   onBack,
   backLabel = "Requirements",
   onViewProfile,
@@ -69,6 +70,8 @@ export default function PostDetail({
 }: PostDetailProps) {
   const expired = post?.expiresAt ? isPostExpired(post.expiresAt) : false;
   const navigate = useNavigate();
+  const isDesktop = useIsDesktop();
+  const [params, setParams] = useSearchParams();
   const [isApplicationOpen, setIsApplicationOpen] = useState(false);
   const { isAuthenticated } = useAppSelector((state) => state.auth);
   const [hasApplied, setHasApplied] = useState(viewOnly || previouslyApplied);
@@ -125,11 +128,14 @@ export default function PostDetail({
     ? getPostExpiryLabel(post.expiresAt)
     : null;
 
-  const accent = CATEGORY_COLORS[post?.category?.toLowerCase()] ?? "#FF3F3F";
-
-  const isUrgent =
-    post?.title?.toLowerCase().includes("urgent") ||
-    post?.description?.toLowerCase().includes("urgent");
+  // Guests who tapped Apply come back here with ?apply=1 once they have signed in.
+  useEffect(() => {
+    if (!isAuthenticated || viewOnly || activityLoading || !params.has("apply")) return;
+    if (!hasApplied && !activityError && !expired) setIsApplicationOpen(true);
+    const next = new URLSearchParams(params);
+    next.delete("apply");
+    setParams(next, { replace: true });
+  }, [isAuthenticated, viewOnly, activityLoading, hasApplied, activityError, expired, params, setParams]);
 
   const handleSubmitResponse = async ({
     postId,
@@ -170,87 +176,64 @@ export default function PostDetail({
     if (isAuthenticated) {
       setIsApplicationOpen(true);
     } else {
-      navigate("/login");
+      navigate(loginPath(`/post/${post.id ?? post._id}?apply=1`, "respond"), {
+        state: { listingTitle: post.title },
+      });
     }
   };
 
+  const applyButton = (
+    <button
+      type="button"
+      onClick={handleResponseOpen}
+      disabled={expired || hasApplied || activityLoading || Boolean(activityError)}
+      className="theme-btn-accent flex h-12 w-full items-center justify-center gap-2 rounded-lg text-sm font-semibold disabled:cursor-not-allowed disabled:opacity-50"
+    >
+      {hasApplied ? <BadgeCheck className="h-4 w-4" /> : <Plus className="h-4 w-4" />}
+      {hasApplied
+        ? "Applied"
+        : expired
+          ? "No longer accepting responses"
+          : post.type === "offer_help"
+            ? "Respond to this offer"
+            : "Apply for this requirement"}
+    </button>
+  );
+
   return (
-    <div className={`relative flex min-h-0 w-full flex-col theme-page-shell ${viewOnly ? "wrap-anywhere" : "h-full"}`}>
+    <div className={`relative flex min-h-0 w-full flex-col theme-page-shell ${viewOnly ? "" : "h-full"}`}>
       {activityError && <p role="alert" className="px-4 py-2 text-sm text-red-400">{activityError}</p>}
       {profileError && <p role="alert" className="px-4 py-2 text-sm text-red-400">{profileError}</p>}
-      <div className={viewOnly ? "min-w-0" : "min-h-0 flex-1 overflow-hidden"}>
-        <div
-          className={`mx-auto w-full max-w-7xl ${viewOnly ? "" : "h-full"} ${
-            viewOnly ? "px-1 sm:px-6" : "px-4 sm:px-6"
-          }`}
-        >
-          <div className={`grid min-h-0 ${viewOnly ? "items-start" : "h-full"} lg:grid-cols-[minmax(0,1fr)_360px]`}>
-            {/* Left - Desktop */}
-            <LeftPanelDesktop
+      <div className={viewOnly ? "min-w-0" : "min-h-0 flex-1 overflow-y-auto overscroll-contain"}>
+        <div className="mx-auto grid w-full max-w-7xl items-start px-4 sm:px-6 lg:grid-cols-[minmax(0,1fr)_360px]">
+          <PostPanel
+            post={post}
+            onBack={onBack}
+            backLabel={backLabel}
+            onViewProfile={handleViewProfile}
+            expired={expired}
+            expiryLabel={expiryLabel}
+            viewOnly={viewOnly}
+            applyAction={viewOnly || !isDesktop ? null : applyButton}
+          />
+          <div className="theme-divider min-w-0 border-t py-5 lg:border-l lg:border-t-0 lg:py-6 lg:pl-5">
+            <ResponsesPanel
               post={post}
-              onBack={onBack}
-              backLabel={backLabel}
               onViewProfile={handleViewProfile}
-              onApply={handleResponseOpen}
-              expired={expired}
-              hasApplied={hasApplied}
-              applicationUnavailable={activityLoading || Boolean(activityError)}
-              isUrgent={isUrgent}
-              accent={accent}
-              expiryLabel={expiryLabel}
-              viewOnly={viewOnly}
-            />
-
-            {/* Left - Mobile */}
-            <LeftPanelMobile
-              post={post}
-              onBack={onBack}
-              backLabel={backLabel}
-              onViewProfile={handleViewProfile}
-              onApply={handleResponseOpen}
-              expired={expired}
-              hasApplied={hasApplied}
-              applicationUnavailable={activityLoading || Boolean(activityError)}
-              isUrgent={isUrgent}
-              accent={accent}
-              expiryLabel={expiryLabel}
-              viewOnly={viewOnly}
               responseLimit={responseLimit}
               onStartChat={onStartChat}
               startingResponseId={startingResponseId}
+              onAcceptResponse={onAcceptResponse}
+              showApplyAction={false}
+              scrollable={false}
             />
-
-            {/* Right - Desktop Responses */}
-            <aside className="hidden min-h-0 min-w-0 border-l border-white/5.5 lg:flex lg:w-90 lg:flex-col lg:py-6 lg:pl-4">
-              <ResponsesPanel
-                post={post}
-                hasApplied={hasApplied}
-                applicationUnavailable={activityLoading || Boolean(activityError)}
-                onViewProfile={handleViewProfile}
-                onApply={handleResponseOpen}
-                responseLimit={responseLimit}
-                onStartChat={onStartChat}
-                startingResponseId={startingResponseId}
-                showApplyAction={!viewOnly}
-                scrollable={!viewOnly}
-              />
-            </aside>
           </div>
         </div>
-
       </div>
-      {!viewOnly && (
-        <footer className="shrink-0 border-t border-white/10 px-4 pt-3 pb-[max(0.75rem,env(safe-area-inset-bottom))] theme-page-shell sm:px-6 lg:hidden">
-          <button
-            type="button"
-            onClick={handleResponseOpen}
-            disabled={expired || hasApplied || activityLoading || Boolean(activityError)}
-            className="theme-btn-accent flex h-11 w-full items-center justify-center gap-2 rounded-lg text-sm font-semibold disabled:cursor-not-allowed disabled:opacity-40 sm:ml-auto sm:max-w-sm"
-          >
-            {hasApplied ? <BadgeCheck className="h-4 w-4" /> : <Plus className="h-4 w-4" />}
-            {hasApplied ? "Applied" : expired ? "Requirement Expired" : "Apply for Requirement"}
-          </button>
-        </footer>
+      {!viewOnly && !isDesktop && (
+        <div className="theme-divider shrink-0 border-t bg-(--app-bg) px-4 pt-3 pb-[max(0.75rem,var(--safe-bottom))] sm:px-6">
+          {applyButton}
+        </div>
       )}
       <ApplyRequirementModal
         isOpen={isApplicationOpen}
@@ -261,440 +244,161 @@ export default function PostDetail({
     </div>
   );
 }
-interface LeftPanelProps {
+interface PostPanelProps {
   post: Post;
   onBack: () => void;
   backLabel: string;
-  onViewProfile?: (user: User) => void;
-  onApply: () => void;
+  onViewProfile: (user: User) => void;
   expired: boolean;
-  hasApplied: boolean;
-  applicationUnavailable: boolean;
-  isUrgent: boolean;
-  accent: string;
-  expiryLabel?: string;
-  viewOnly?: boolean;
-  responseLimit?: number;
-  onStartChat?: (responseId: string) => Promise<void>;
-  startingResponseId?: string | null;
+  expiryLabel: string | null;
+  viewOnly: boolean;
+  applyAction: ReactNode;
 }
 
-function LeftPanelDesktop({
+function PostPanel({
   post,
   onBack,
   backLabel,
   onViewProfile,
   expired,
-  isUrgent,
-  accent,
   expiryLabel,
-  viewOnly = false,
-}: LeftPanelProps) {
-  const postedDate = post?.createdAt
-    ? new Date(post.createdAt).toLocaleDateString("en-IN", {
-        day: "numeric",
-        month: "short",
-      })
-    : "Just now";
+  viewOnly,
+  applyAction,
+}: PostPanelProps) {
+  const { label: categoryLabel, color: accent } = getCategoryPresentation(post.category ?? "");
+  const postedAgo = formatPostedAgo(post.createdAt);
+  const trustScore = post.author.trustscore;
+  const statusColor = STATUS_COLORS[post.status] ?? "#71717a";
+  const facts = [
+    { label: "Location", value: post.address || "Not specified", icon: MapPin },
+    { label: "Budget", value: formatBudget(post.budget), icon: Wallet },
+    { label: "Timeline", value: post.timeline || "Flexible", icon: Clock },
+  ];
 
   return (
-    <main className={`hidden min-h-0 min-w-0 lg:block lg:py-6 lg:pr-8 ${viewOnly ? "" : "overflow-y-auto scrollbar-hide"}`}>
-      {/* Header */}
-      <div className="flex items-center">
+    <section className="min-w-0 py-3 lg:py-6 lg:pr-8">
+      <button
+        type="button"
+        onClick={onBack}
+        className="theme-text-muted inline-flex min-h-9 items-center gap-1.5 text-xs font-medium hover:text-(--app-text)"
+      >
+        <ArrowLeft className="h-4 w-4" aria-hidden="true" />
+        {backLabel}
+      </button>
+
+      <div className="mt-3 flex items-center justify-between gap-3 lg:mt-5">
         <button
           type="button"
-          onClick={onBack}
-          className="group inline-flex items-center gap-1.5 text-[11px] font-medium text-zinc-500 transition-colors hover:-translate-x-0.5 hover:text-zinc-200"
+          onClick={() => onViewProfile(post.author)}
+          className="flex min-w-0 items-center gap-3 text-left"
         >
-          <ArrowLeft className="h-3.5 w-3.5 transition-transform" />
-          {backLabel}
-        </button>
-      </div>
-
-      {/* Content */}
-      <section className="mt-7 max-w-4xl">
-        {/* Author */}
-        <div className="flex items-center justify-between gap-4">
-          <button
-            type="button"
-            onClick={() => onViewProfile?.(post.author)}
-            className="group flex min-w-0 items-center gap-3 text-left"
-          >
-            <UserAvatar
-              name={post.author.name}
-              src={post.author.avatar}
-              className="h-10 w-10 shrink-0 rounded-full"
-              imageClassName="object-cover"
-            />
-
-            <div className="min-w-0">
-              <div className="flex items-center gap-1.5">
-                <p className="truncate text-[14px] font-semibold text-zinc-100 group-hover:text-white">
-                  {post.author.name}
-                </p>
-
-                {post.author.isGovernmentVerified && (
-                  <BadgeCheck className="h-3.5 w-3.5 shrink-0 text-blue-400" />
-                )}
-              </div>
-
-              <p className="mt-0.5 truncate text-[11px] text-zinc-500">
-                {post.address || "Location not specified"}
-              </p>
-            </div>
-          </button>
-
-          <span className="shrink-0 text-[10px] text-zinc-600">
-            {postedDate}
-          </span>
-        </div>
-
-        {/* Status */}
-        <div className="mt-6 flex flex-wrap items-center gap-1.5">
-          {post.category && (
-            <span
-              className="rounded-md border px-2.5 py-1 text-[9px] font-bold uppercase tracking-wide"
-              style={{
-                backgroundColor: `${accent}10`,
-                borderColor: `${accent}25`,
-                color: accent,
-              }}
-            >
-              {post.category}
-            </span>
-          )}
-
-          <span
-            className="inline-flex items-center gap-1.5 rounded-md border border-white/8 bg-white/[0.025] px-2.5 py-1 text-[9px] font-medium capitalize"
-            style={{
-              color: STATUS_COLORS[post.status] ?? "#71717a",
-            }}
-          >
-            <span
-              className={`h-1.5 w-1.5 rounded-full ${
-                STATUS_DOT[post.status] ?? "bg-zinc-600"
-              }`}
-            />
-
-            {post.status?.replace("_", " ")}
-          </span>
-
-          {isUrgent && !expired && (
-            <span className="rounded-md bg-[#FF3F3F]/8 px-2.5 py-1 text-[9px] font-semibold text-[#ff6565]">
-              I need help
-            </span>
-          )}
-
-          {expired && post.status !== "expired" && (
-            <span className="rounded-md bg-white/[0.04] px-2.5 py-1 text-[9px] text-zinc-600">
-              Expired
-            </span>
-          )}
-        </div>
-
-        {/* Title */}
-        <div className="mt-7">
-          <h1 className="max-w-4xl wrap-anywhere text-[38px] font-semibold leading-[1.12] tracking-[-0.03em] text-zinc-100">
-            {post.title}
-          </h1>
-        </div>
-
-        {/* Description */}
-        <div className="mt-5 max-w-3xl">
-          <p className="wrap-anywhere whitespace-pre-wrap text-[14px] leading-7 text-zinc-400">
-            {post.description}
-          </p>
-        </div>
-
-        {/* Requirement Info */}
-        <div className="mt-8 grid max-w-3xl grid-cols-3 divide-x divide-white/8 border-y border-white/8 py-5">
-          {/* Location */}
-          <div className="min-w-0 pr-6">
-            <p className="text-[9px] font-semibold uppercase tracking-[0.14em] text-zinc-600">
-              Location
-            </p>
-
-            <p className={`mt-2 text-[12px] font-medium text-zinc-300 ${viewOnly ? "wrap-anywhere" : "truncate"}`}>
-              {post.address || "Not specified"}
-            </p>
-          </div>
-
-          {/* Budget */}
-          <div className="min-w-0 px-6">
-            <p className="text-[9px] font-semibold uppercase tracking-[0.14em] text-zinc-600">
-              Budget
-            </p>
-
-            <p className={`mt-2 text-[12px] font-medium text-zinc-300 ${viewOnly ? "wrap-anywhere" : "truncate"}`}>
-              {post.budget || "Negotiable"}
-            </p>
-          </div>
-
-          {/* Timeline */}
-          <div className="min-w-0 pl-6">
-            <p className="text-[9px] font-semibold uppercase tracking-[0.14em] text-zinc-600">
-              Timeline
-            </p>
-
-            <p className={`mt-2 text-[12px] font-medium text-zinc-300 ${viewOnly ? "wrap-anywhere" : "truncate"}`}>
-              {post.timeline || expiryLabel || "Not specified"}
-            </p>
-          </div>
-        </div>
-
-        {/* Trust */}
-        <div className="mt-6 flex flex-wrap items-center gap-2 text-[10px] text-zinc-600">
-          <span className="font-medium text-zinc-500">
-            Posted on HuntInTown
-          </span>
-
-          <span>•</span>
-          <span>Safe</span>
-
-          <span>•</span>
-          <span>Trusted</span>
-
-          <span>•</span>
-          <span>Verified</span>
-        </div>
-
-        {/* Attachments */}
-        {post.images?.length > 0 && (
-          <div className="mt-8 max-w-3xl">
-            <div className="mb-3 flex items-center justify-between">
-              <p className="text-[9px] font-semibold uppercase tracking-[0.14em] text-zinc-600">
-                Attachments
-              </p>
-
-              <span className="text-[9px] text-zinc-600">
-                {post.images.length}{" "}
-                {post.images.length === 1 ? "image" : "images"}
-              </span>
-            </div>
-
-            <PostImageGallery images={post.images} />
-          </div>
-        )}
-      </section>
-    </main>
-  );
-}
-
-function LeftPanelMobile({
-  post,
-  onBack,
-  backLabel,
-  onViewProfile,
-  onApply,
-  expired,
-  hasApplied,
-  applicationUnavailable,
-  isUrgent,
-  accent,
-  expiryLabel,
-  viewOnly = false,
-  responseLimit,
-  onStartChat,
-  startingResponseId,
-}: LeftPanelProps) {
-  const postedDate = post?.createdAt
-    ? new Date(post.createdAt).toLocaleDateString("en-IN", {
-        day: "numeric",
-        month: "short",
-      })
-    : "Just now";
-
-  return (
-    <main className={`min-h-0 min-w-0 py-3 lg:hidden ${viewOnly ? "" : "overflow-y-auto scrollbar-hide"}`}>
-      {/* Header */}
-      <div className="flex items-center justify-between">
-        <button
-          type="button"
-          onClick={onBack}
-          className="inline-flex items-center gap-1.5 text-[11px] font-medium text-zinc-500 transition-colors hover:text-zinc-200"
-        >
-          <ArrowLeft className="h-3.5 w-3.5" />
-          {backLabel}
-        </button>
-
-      </div>
-
-      {/* Content */}
-      <section className="mt-4">
-        {/* Author */}
-        <div className="flex items-center justify-between gap-3">
-          <button
-            type="button"
-            onClick={() => onViewProfile?.(post.author)}
-            className="group flex min-w-0 items-center gap-2.5 text-left"
-          >
-            <UserAvatar
-              name={post.author.name}
-              src={post.author.avatar}
-              className="h-9 w-9 shrink-0 rounded-full"
-              imageClassName="object-cover"
-            />
-
-            <div className="min-w-0">
-              <div className="flex items-center gap-1.5">
-                <p className="truncate text-[13px] font-semibold text-zinc-100 group-hover:text-white">
-                  {post.author.name}
-                </p>
-
-                {post.author.isGovernmentVerified && (
-                  <BadgeCheck className="h-3.5 w-3.5 shrink-0 text-blue-400" />
-                )}
-              </div>
-
-              <p className="truncate text-[10px] text-zinc-500">
-                {post.address || "Location not specified"}
-              </p>
-            </div>
-          </button>
-
-          <span className="shrink-0 text-[10px] text-zinc-600">
-            {postedDate}
-          </span>
-        </div>
-
-        {/* Status */}
-        <div className="mt-3 flex flex-wrap items-center gap-1.5">
-          {post.category && (
-            <span
-              className="rounded-md border px-2 py-1 text-[9px] font-bold uppercase tracking-wide"
-              style={{
-                backgroundColor: `${accent}10`,
-                borderColor: `${accent}25`,
-                color: accent,
-              }}
-            >
-              {post.category}
-            </span>
-          )}
-
-          <span
-            className="inline-flex items-center gap-1.5 rounded-md border border-white/8 bg-white/[0.025] px-2 py-1 text-[9px] font-medium capitalize text-zinc-400"
-            style={{
-              color: STATUS_COLORS[post.status] ?? "#71717a",
-            }}
-          >
-            <span
-              className={`h-1.5 w-1.5 rounded-full ${
-                STATUS_DOT[post.status] ?? "bg-zinc-600"
-              }`}
-            />
-
-            {post.status?.replace("_", " ")}
-          </span>
-
-          {isUrgent && !expired && (
-            <span className="rounded-md bg-[#FF3F3F]/8 px-2 py-1 text-[9px] font-semibold text-[#ff6565]">
-              I need help
-            </span>
-          )}
-
-          {expired && post.status !== "expired" && (
-            <span className="rounded-md bg-white/[0.04] px-2 py-1 text-[9px] text-zinc-600">
-              Expired
-            </span>
-          )}
-        </div>
-
-        {/* Title */}
-        <div className="mt-4">
-          <h1 className="wrap-anywhere text-[27px] font-semibold leading-[1.15] tracking-[-0.025em] text-zinc-100">
-            {post.title}
-          </h1>
-        </div>
-
-        {/* Description */}
-        <div className="mt-4">
-          <p className="wrap-anywhere whitespace-pre-wrap text-[13px] leading-6 text-zinc-400">
-            {post.description}
-          </p>
-        </div>
-
-        {/* Requirement Info */}
-        <div className="mt-4 grid grid-cols-3 divide-x divide-white/8 border-y border-white/8 py-3">
-          {/* Location */}
-          <div className="min-w-0 pr-3">
-            <p className="text-[9px] font-semibold uppercase tracking-wider text-zinc-600">
-              Location
-            </p>
-
-            <p className={`mt-1.5 text-[11px] font-medium text-zinc-300 ${viewOnly ? "wrap-anywhere" : "truncate"}`}>
-              {post.address || "Not specified"}
-            </p>
-          </div>
-
-          {/* Budget */}
-          <div className="min-w-0 px-3">
-            <p className="text-[9px] font-semibold uppercase tracking-wider text-zinc-600">
-              Budget
-            </p>
-
-            <p className={`mt-1.5 text-[11px] font-medium text-zinc-300 ${viewOnly ? "wrap-anywhere" : "truncate"}`}>
-              {post.budget || "Negotiable"}
-            </p>
-          </div>
-
-          {/* Timeline */}
-          <div className="min-w-0 pl-3">
-            <p className="text-[9px] font-semibold uppercase tracking-wider text-zinc-600">
-              Timeline
-            </p>
-
-            <p className={`mt-1.5 text-[11px] font-medium text-zinc-300 ${viewOnly ? "wrap-anywhere" : "truncate"}`}>
-              {post.timeline || expiryLabel || "Not specified"}
-            </p>
-          </div>
-        </div>
-
-        {/* Trust */}
-        <div className="mt-3 flex flex-wrap items-center gap-2 text-[9px] text-zinc-600">
-          <span className="text-zinc-500">Posted on HuntInTown</span>
-          <span>•</span>
-          <span>Safe</span>
-          <span>•</span>
-          <span>Trusted</span>
-          <span>•</span>
-          <span>Verified</span>
-        </div>
-
-        {/* Attachments */}
-        {post.images?.length > 0 && (
-          <div className="mt-4">
-            <div className="mb-3 flex items-center justify-between">
-              <p className="text-[9px] font-semibold uppercase tracking-[0.14em] text-zinc-600">
-                Attachments
-              </p>
-
-              <span className="text-[9px] text-zinc-600">
-                {post.images.length}{" "}
-                {post.images.length === 1 ? "image" : "images"}
-              </span>
-            </div>
-
-            <PostImageGallery images={post.images} />
-          </div>
-        )}
-
-        {/* Responses */}
-        <div className="mt-5 border-t border-white/8 pt-4">
-          <ResponsesPanel
-            post={post}
-            hasApplied={hasApplied}
-            applicationUnavailable={applicationUnavailable}
-            onViewProfile={onViewProfile}
-            onApply={onApply}
-            responseLimit={responseLimit}
-            onStartChat={onStartChat}
-            startingResponseId={startingResponseId}
-            showApplyAction={!viewOnly}
-            scrollable={!viewOnly}
+          <UserAvatar
+            name={post.author.name}
+            src={post.author.avatar}
+            className="h-10 w-10 shrink-0 rounded-full"
+            imageClassName="object-cover"
           />
-        </div>
-      </section>
-    </main>
+          <span className="min-w-0">
+            <span className="theme-text-primary block truncate text-sm font-semibold hover:underline">
+              {post.author.name}
+            </span>
+            <span className="theme-text-muted block text-xs">
+              {postedAgo ? `Posted ${postedAgo}` : "Requester"}
+            </span>
+          </span>
+        </button>
+        {trustScore != null && (
+          <span className="theme-text-muted flex shrink-0 items-center text-xs">
+            Trust score {trustScore.toFixed(0)}/100
+            <ContextInfo title="Trust score" message={TRUST_SCORE_INFO} className="" />
+          </span>
+        )}
+      </div>
+
+      <div className="mt-4 flex flex-wrap items-center gap-1.5 text-xs font-semibold">
+        {post.category && (
+          <span
+            className="rounded-md border px-2.5 py-1"
+            style={{
+              backgroundColor: `color-mix(in srgb, ${accent} 8%, transparent)`,
+              borderColor: `color-mix(in srgb, ${accent} 25%, transparent)`,
+              color: `color-mix(in srgb, ${accent} 72%, var(--app-text))`,
+            }}
+          >
+            {categoryLabel}
+          </span>
+        )}
+        {post.type === "offer_help" && (
+          <span className="rounded-md bg-emerald-500/10 px-2.5 py-1 text-emerald-400">
+            Offering a service
+          </span>
+        )}
+        <span className="theme-chip theme-divider inline-flex items-center gap-1.5 rounded-md border px-2.5 py-1 capitalize">
+          <span
+            className="h-1.5 w-1.5 rounded-full"
+            style={{ backgroundColor: expired ? STATUS_COLORS.expired : statusColor }}
+            aria-hidden="true"
+          />
+          {expired ? "Expired" : post.status?.replace("_", " ")}
+        </span>
+        {post.isUrgent && !expired && (
+          <span className="inline-flex items-center gap-1 rounded-md bg-amber-500/10 px-2.5 py-1 text-amber-400">
+            <Zap className="h-3.5 w-3.5" aria-hidden="true" />
+            Urgent
+          </span>
+        )}
+        {!expired && expiryLabel && (
+          <span className="theme-text-muted px-1 font-normal">{expiryLabel}</span>
+        )}
+      </div>
+
+      <h1 className="theme-text-primary mt-4 wrap-anywhere text-2xl font-semibold leading-tight tracking-tight sm:text-3xl lg:text-4xl">
+        {post.title}
+      </h1>
+      <p className="theme-text-secondary mt-4 max-w-3xl wrap-anywhere whitespace-pre-wrap text-sm leading-7">
+        {post.description}
+      </p>
+
+      <dl className="theme-divider mt-6 grid max-w-3xl gap-4 border-y py-4 sm:grid-cols-3">
+        {facts.map(({ label, value, icon: Icon }) => (
+          <div key={label} className="flex min-w-0 items-start gap-2.5">
+            <Icon className="mt-0.5 h-4 w-4 shrink-0 text-(--app-accent)" aria-hidden="true" />
+            <div className="min-w-0">
+              <dt className="theme-text-muted text-xs">{label}</dt>
+              <dd className="theme-text-primary mt-0.5 wrap-anywhere text-sm font-medium">{value}</dd>
+            </div>
+          </div>
+        ))}
+      </dl>
+
+      {applyAction && <div className="mt-5 hidden max-w-xs lg:block">{applyAction}</div>}
+
+      <div className="mt-6 max-w-3xl">
+        {post.images?.length ? (
+          <PostImageGallery images={post.images} />
+        ) : (
+          !viewOnly && (
+            <div
+              className="flex items-center gap-4 rounded-2xl border p-5"
+              style={{
+                backgroundColor: `color-mix(in srgb, ${accent} 7%, var(--app-surface))`,
+                borderColor: `color-mix(in srgb, ${accent} 20%, transparent)`,
+              }}
+            >
+              <ImageOff className="h-7 w-7 shrink-0" style={{ color: accent }} aria-hidden="true" />
+              <p className="theme-text-secondary text-sm leading-6">
+                No photos were added. Ask {post.author.name.split(" ")[0]} for details in your response.
+              </p>
+            </div>
+          )
+        )}
+      </div>
+
+      <p className="theme-text-muted mt-5 max-w-3xl text-xs leading-5">
+        HuntInTown does not check every listing. Agree the scope and price in chat before
+        starting.{" "}
+        <Link to="/safety#safety-tips" className="underline underline-offset-2">Safety tips</Link>
+      </p>
+    </section>
   );
 }

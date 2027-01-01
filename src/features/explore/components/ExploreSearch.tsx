@@ -4,15 +4,17 @@ interface ExploreSearchProps {
   searchTerm: string;
   setSearchTerm: (value: string) => void;
   placeholder?: string;
+  fullWidth?: boolean;
 }
 
 export default function ExploreSearch({
   searchTerm,
   setSearchTerm,
   placeholder = "Search requirements, skills, people...",
+  fullWidth = false,
 }: ExploreSearchProps) {
   return (
-    <div className="relative w-full max-w-2xl">
+    <div className={`relative w-full ${fullWidth ? "" : "max-w-2xl"}`}>
       <Search
         className={`absolute left-3.5 top-1/2 h-4 w-4 -translate-y-1/2 transition-colors ${
           searchTerm ? "text-[#FF3F3F]" : "theme-icon-muted"
@@ -21,6 +23,8 @@ export default function ExploreSearch({
 
       <input
         type="text"
+        enterKeyHint="search"
+        autoComplete="off"
         value={searchTerm}
         onChange={(e) => setSearchTerm(e.target.value)}
         placeholder={placeholder}
@@ -50,8 +54,8 @@ export default function ExploreSearch({
           aria-label="Clear search"
           className="
             theme-text-muted theme-hover-soft
-            absolute right-3.5 top-1/2
-            flex h-5 w-5
+            absolute right-1.5 top-1/2
+            flex h-8 w-8
             -translate-y-1/2
             items-center justify-center
             rounded-full

@@ -27,7 +27,7 @@ export default function AppErrorNotice() {
   if (!notice) return null;
 
   return (
-    <div className="fixed inset-x-4 bottom-4 z-10000 flex justify-center sm:left-auto sm:right-5 sm:w-full sm:max-w-md">
+    <div className="fixed inset-x-4 bottom-[calc(1rem+var(--safe-bottom))] z-10000 flex justify-center sm:left-auto sm:right-5 sm:w-full sm:max-w-md">
       <div
         role="alert"
         aria-live="assertive"

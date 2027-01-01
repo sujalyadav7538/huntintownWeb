@@ -1,3 +1,4 @@
+import { Link } from "react-router-dom";
 import type { SignupFormData } from "../types";
 
 interface SignInFormProps {
@@ -19,11 +20,13 @@ export default function SignInForm({
     <form onSubmit={onSubmit}>
       <div className="space-y-3.5">
         <div>
-          <label className="mb-1.5 block text-[11px] font-medium text-zinc-500">
+          <label htmlFor="signin-email" className="mb-1.5 block text-xs font-medium text-zinc-500">
             Email
           </label>
           <input
+            id="signin-email"
             type="email"
+            autoComplete="email"
             name="email"
             placeholder="you@example.com"
             value={formData.email}
@@ -34,18 +37,20 @@ export default function SignInForm({
 
         <div>
           <div className="mb-1.5 flex items-center justify-between">
-            <label className="text-[11px] font-medium text-zinc-500">
+            <label htmlFor="signin-password" className="text-xs font-medium text-zinc-500">
               Password
             </label>
-            <button
-              type="button"
-              className="text-[11px] font-medium text-zinc-600 transition hover:text-[#FF3F3F]"
+            <Link
+              to="/contact"
+              className="text-xs font-medium text-zinc-600 transition hover:text-[#FF3F3F]"
             >
-              Forgot password?
-            </button>
+              Forgot password? Contact support
+            </Link>
           </div>
           <input
+            id="signin-password"
             type="password"
+            autoComplete="current-password"
             name="password"
             placeholder="Your password"
             value={formData.password}
@@ -70,8 +75,10 @@ export default function SignInForm({
       </button>
 
       <p className="mt-6 text-center text-[11px] leading-relaxed text-zinc-500">
-        By signing in, you acknowledge the Terms &amp; Conditions and Privacy
-        Policy.
+        By signing in, you acknowledge the{" "}
+        <Link to="/legal#terms" target="_blank" className="underline underline-offset-2">Terms &amp; Conditions</Link>{" "}
+        and{" "}
+        <Link to="/legal#privacy" target="_blank" className="underline underline-offset-2">Privacy Policy</Link>.
       </p>
     </form>
   );

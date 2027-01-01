@@ -143,17 +143,11 @@ function ChatPanelMobile({
     ) ?? activeConversation.participants?.[0];
 
   return (
-    <div className="relative flex h-dvh min-h-0 flex-1 flex-col bg-[#171717]">
-      {/* Fixed Mobile Header */}
-      <div className="fixed left-0 right-0 top-0 z-50 h-14 border-b border-white/[0.07] bg-[#171717]/95 backdrop-blur-md">
-        <ChatHeader
-          activeConv={activeConversation}
-          handleBack={handleBackClick}
-        />
-      </div>
+    <div className="flex min-h-0 min-w-0 flex-1 flex-col bg-[#171717]">
+      <ChatHeader activeConv={activeConversation} handleBack={handleBackClick} />
 
       {/* Scrollable Messages */}
-      <div className="min-h-0 flex-1 overflow-y-auto px-3 pb-24 pt-16">
+      <div className="min-h-0 flex-1 overflow-y-auto overscroll-contain px-3 py-3">
         <div className="flex select-none justify-center pb-4">
           <span className="rounded-full border border-[#1e1e22] bg-[#0d0d10] px-2.5 py-1 text-[9px] tracking-wide text-zinc-600">
             — start of conversation —
@@ -188,8 +182,7 @@ function ChatPanelMobile({
         <div ref={chatEndRef} />
       </div>
 
-      {/* Fixed Mobile Input */}
-      <div className="fixed bottom-0 left-0 right-0 z-50 border-t border-white/[0.07] bg-[#171717]/95  pb-[env(safe-area-inset-bottom)]  backdrop-blur-md">
+      <div className="relative shrink-0 bg-[#0c0c0e] pb-safe">
         <MessageInput participantName={participant?.name ?? ""} />
       </div>
     </div>

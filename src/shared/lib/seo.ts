@@ -21,7 +21,7 @@ export const SITE_URL: string =
 export const DEFAULT_TITLE = `${SITE_NAME} — Find Local Help, Offer Your Skills`;
 
 export const DEFAULT_DESCRIPTION =
-  "HuntInTown connects people within local communities to post requirements, discover skilled helpers, collaborate securely, and build lasting reputation through verified interactions.";
+  "Post what you need and get help from people nearby. HuntInTown is a local community in Delhi NCR: free to post, zero commission.";
 
 export const DEFAULT_OG_IMAGE = "/logo.png";
 

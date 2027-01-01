@@ -1,10 +1,10 @@
 import { useEffect, useRef } from "react";
 import maplibregl from "maplibre-gl";
-import { UserLocation } from "@/src/shared/hooks/useUserLocation";
+import type { Coordinates } from "@/src/shared/lib/geolocation";
 
 interface UserMarkerProps {
   map: maplibregl.Map | null;
-  location: UserLocation | null;
+  location: Coordinates | null;
 }
 
 export default function UserMarker({
@@ -24,13 +24,13 @@ export default function UserMarker({
         "w-5 h-5 rounded-full bg-(--app-accent) border-4 border-white shadow-lg";
 
       markerRef.current = new maplibregl.Marker(el)
-        .setLngLat([location.longitude, location.latitude])
+        .setLngLat([location.lng, location.lat])
         .addTo(map);
     } else {
       // Move marker when location changes
       markerRef.current.setLngLat([
-        location.longitude,
-        location.latitude,
+        location.lng,
+        location.lat,
       ]);
     }
 

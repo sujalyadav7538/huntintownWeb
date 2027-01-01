@@ -1,3 +1,4 @@
+import { loginPath } from "@/src/shared/lib/authRedirect";
 import { AUTH_REDIRECT_LOCK_KEY, clearAuthStorage } from "@/src/shared/lib/authStorage";
 
 const BASE: string =
@@ -41,7 +42,8 @@ export async function apiFetch(
         if (!alreadyRedirecting) {
           
           clearAuthStorage();
-          window.location.replace("/login");
+          const { pathname, search } = window.location;
+          window.location.replace(loginPath(pathname + search));
         }
       }
     } catch {

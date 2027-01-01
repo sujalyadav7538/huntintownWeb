@@ -1,6 +1,7 @@
 import { useEffect, useRef, useState } from "react";
 import { ArrowRight, MessageCircle, Wallet } from "lucide-react";
 import { getCategoryPresentation } from "@/src/shared/lib/postConstants";
+import { formatBudget } from "@/src/shared/utils";
 import type { SubmittedResponse } from "../types";
 import { StatusBadge } from "../requirements/RequirementUI";
 
@@ -120,7 +121,7 @@ export default function SubmittedOfferCard({
         </span>
         <span className="inline-flex items-center gap-1 text-xs font-bold text-(--app-text) md:text-[11px] md:font-normal md:text-(--app-text-muted)">
           <Wallet className="h-3.5 w-3.5 text-(--app-accent) md:hidden" aria-hidden="true" />
-          {post.budget || "Negotiable"}
+          {formatBudget(post.budget)}
         </span>
         <span className="inline-flex items-center gap-1.5 text-(--app-accent) md:text-(--app-text-muted)">
           <span className="h-1.5 w-1.5 rounded-full bg-(--app-accent) md:hidden" aria-hidden="true" />

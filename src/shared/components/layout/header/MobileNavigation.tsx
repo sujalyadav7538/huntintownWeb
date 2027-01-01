@@ -82,7 +82,7 @@ export default function MobileNavigation({
         aria-label="Home"
       >
         <img
-          src={theme === "dark" ? "/dark_logo.png" : "/light_logo.png"}
+          src={theme === "dark" ? "/dark_logo.webp" : "/light_logo.webp"}
           alt="HuntInTown"
           className="h-11 w-auto max-w-[42vw] scale-x-110 object-contain"
         />

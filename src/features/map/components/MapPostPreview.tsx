@@ -1,5 +1,7 @@
 import { ArrowRight, MapPin, X } from "lucide-react";
 import { Post } from "@/src/shared/types";
+import { formatBudget } from "@/src/shared/utils";
+import { getCategoryPresentation } from "@/src/shared/lib/postConstants";
 
 interface MapPostPreviewProps {
   post: Post;
@@ -27,6 +29,8 @@ export default function MapPostPreview({
             </p>
           </div>
           <button
+            type="button"
+            aria-label="Close preview"
             onClick={onClose}
             className="ml-2 rounded-md p-1 text-zinc-500 transition hover:bg-zinc-800 hover:text-white"
           >
@@ -37,15 +41,15 @@ export default function MapPostPreview({
         {/* Tags + location row */}
         <div className="flex flex-wrap items-center gap-1.5 px-3 py-1.5">
           <span className="rounded-full bg-[color-mix(in_srgb,var(--app-accent)_15%,transparent)] px-2 py-0.5 text-[11px] font-medium text-(--app-accent)">
-            {post.category}
+            {getCategoryPresentation(post.category).label}
           </span>
           {post.budget && (
             <span className="rounded-full bg-zinc-800 px-2 py-0.5 text-[11px] text-zinc-300">
-              ₹{post.budget}
+              {formatBudget(post.budget)}
             </span>
           )}
           <span className={`rounded-full px-2 py-0.5 text-[11px] ${post.status === "live" ? "bg-emerald-500/15 text-emerald-400" : "bg-yellow-500/15 text-yellow-400"}`}>
-            {post.status}
+            {post.status.replace("_", " ")}
           </span>
         </div>
 

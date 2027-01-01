@@ -79,7 +79,7 @@ export default function MobileBottomNavigation({
       >
         <item.icon className="h-4 w-4" />
 
-        <span className="inline-flex h-4 items-center justify-center rounded-md px-1.5 text-[8px] font-bold uppercase tracking-wider">
+        <span className="inline-flex h-4 items-center justify-center rounded-md px-1.5 text-[10px] font-bold">
           {label}
         </span>
       </button>
@@ -87,8 +87,8 @@ export default function MobileBottomNavigation({
   };
 
   return (
-    <div className="theme-panel fixed inset-x-0 bottom-0 z-40 border-t border-[#232327] bg-[#121214]/95 shadow-xl backdrop-blur-md md:hidden">
-      <div className="grid grid-cols-5 items-center px-2 pb-safe">
+    <div className="mobile-bottom-nav theme-panel relative z-40 shrink-0 border-t border-[#232327] pb-safe shadow-xl md:hidden">
+      <div className="grid grid-cols-5 items-center px-2">
         {NAV_ITEMS.slice(0, 2).map(renderNavItem)}
 
         <button
@@ -111,7 +111,7 @@ export default function MobileBottomNavigation({
             className="flex w-full min-w-0 flex-col items-center gap-0.5 py-2.5 theme-text-muted"
           >
             <UserRound className="h-4 w-4" />
-            <span className="inline-flex h-4 items-center justify-center rounded-md px-1.5 text-[8px] font-bold uppercase tracking-wider">Sign In</span>
+            <span className="inline-flex h-4 items-center justify-center rounded-md px-1.5 text-[10px] font-bold">Sign In</span>
           </button>
         ))}
       </div>

@@ -19,6 +19,7 @@ import {
   MAX_QUESTIONS,
   QUESTION_MAX,
   getCategoryLabel,
+  maxExpiryDays,
 } from "@/src/features/posts/lib/postForm";
 
 interface ExtraDetailsStepProps {
@@ -50,6 +51,8 @@ export default function ExtraDetailsStep({
   onExpiryChange,
 }: ExtraDetailsStepProps) {
   const [imageError, setImageError] = useState("");
+  const expiryLimit = maxExpiryDays(summary.timeline);
+  const formatDays = (days: number) => `${days} ${days === 1 ? "day" : "days"}`;
 
   const handleImageChange = (e: React.ChangeEvent<HTMLInputElement>) => {
     const files = Array.from(e.target.files ?? []);
@@ -201,16 +204,22 @@ export default function ExtraDetailsStep({
         <FormSection
           icon={CalendarClock}
           title="Keep it live for"
-          hint="Your post expires automatically after this period."
+          hint={
+            expiryLimit < 30
+              ? `Up to ${formatDays(expiryLimit)}, to match your timeline. You can renew it later.`
+              : "Your post closes automatically after this. You can renew it later."
+          }
         >
-          <div className="grid grid-cols-4 gap-2">
-            {EXPIRY_OPTIONS.map((days) => (
+          <div className="grid grid-cols-3 gap-2 sm:grid-cols-5">
+            {[...new Set([...EXPIRY_OPTIONS.filter((days) => days <= expiryLimit), expiryDays])]
+              .sort((a, b) => a - b)
+              .map((days) => (
               <OptionChip
                 key={days}
                 active={expiryDays === days}
                 onClick={() => onExpiryChange(days)}
               >
-                {days} days
+                {formatDays(days)}
               </OptionChip>
             ))}
           </div>
@@ -232,7 +241,7 @@ export default function ExtraDetailsStep({
               ],
               ["Photos", `${images.length}`],
               ["Questions", `${questions.filter((q) => q.trim()).length}`],
-              ["Expires in", `${expiryDays} days`],
+              ["Expires in", formatDays(expiryDays)],
             ].map(([label, value]) => (
               <div key={label} className="flex justify-between gap-3">
                 <dt className="theme-text-muted shrink-0">{label}</dt>

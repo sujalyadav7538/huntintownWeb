@@ -20,8 +20,7 @@ const PAGE_SIZE = 8;
 const RESPONSE_FILTERS = [
   "all",
   "pending",
-  // "completed",
-  // "cancelled",
+  "completed",
 ] as const;
 
 interface SubmittedOffersProps {

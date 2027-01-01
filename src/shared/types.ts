@@ -194,7 +194,11 @@ export interface Post {
     type: "Point";
     coordinates: [number, number]; // [longitude, latitude]
   };
-  type: "help_needed";
+  type?: "help_needed" | "offer_help";
+  /** Set by the API: urgent wording or timeline, posted within the last 3 days. */
+  isUrgent?: boolean;
+  /** Present when the listing was found through a location search. */
+  distanceKm?: number;
   budget?: string;
   timeline?: string;
   author: User;

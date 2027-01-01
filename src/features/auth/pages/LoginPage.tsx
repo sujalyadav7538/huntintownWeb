@@ -1,11 +1,16 @@
-import { useEffect, useState } from "react";
+import { useState } from "react";
 import { useGoogleLogin } from "@react-oauth/google";
-import { useLocation } from "react-router-dom";
+import { Link, useLocation } from "react-router-dom";
 import type { User } from "@/src/shared/types";
 import { apiFetch } from "@/src/shared/lib/api";
 import { useSeo } from "@/src/shared/hooks/useSeo";
 import { metaEvents } from "@/src/shared/lib/metaPixel";
-import type { AuthNavigationState, SignupFormData } from "../types";
+import {
+  isReturningVisitor,
+  readIntent,
+  type AuthNavigationState,
+} from "@/src/shared/lib/authRedirect";
+import type { SignupFormData } from "../types";
 import SignInForm from "./SignInForm";
 import SignUpForm from "./SignUpForm";
 import {
@@ -13,7 +18,6 @@ import {
   PASSWORD_POLICY_MESSAGE,
 } from "../passwordPolicy";
 
-import TermsAndConditionsPage from "./TermsAndConditionsPage";
 import useRouteScreen from "@/src/shared/hooks/useRouteScreen";
 
 interface LoginPageProps {
@@ -22,26 +26,18 @@ interface LoginPageProps {
 
 export default function LoginPage({ onLogin }: LoginPageProps) {
   const location = useLocation();
-  const authState = location.state as AuthNavigationState | null;
+  const intent = readIntent(location.search);
+  const listingTitle = (location.state as AuthNavigationState | null)?.listingTitle;
+  const [isReturning] = useState(isReturningVisitor);
   const authScreen = useRouteScreen("mode");
+  // First-time visitors who were about to do something need an account, not "Welcome back".
   const isSignup = authScreen.value
     ? authScreen.value === "signup"
-    : authState?.isSignup ?? false;
+    : Boolean(intent) && !isReturning;
   const setIsSignup = (signup: boolean) => {
     if (signup !== isSignup) authScreen.open(signup ? "signup" : "signin");
   };
-  const [termsAccepted, setTermsAccepted] = useState(
-    authState?.termsAccepted === true,
-  );
-  const termsScreen = useRouteScreen("terms");
-
-  useEffect(() => {
-    const navigationState = location.state as AuthNavigationState | null;
-    if (!navigationState) return;
-
-    setTermsAccepted(navigationState.termsAccepted === true);
-    if (navigationState.formData) setFormData(navigationState.formData);
-  }, [location.state]);
+  const [termsAccepted, setTermsAccepted] = useState(false);
 
   useSeo({ title: isSignup ? "Create an Account" : "Sign In" });
 
@@ -51,8 +47,6 @@ export default function LoginPage({ onLogin }: LoginPageProps) {
     name: "",
     email: "",
     password: "",
-    confirmPassword: "",
-    ...authState?.formData,
   });
 
   const [error, setError] = useState("");
@@ -101,8 +95,6 @@ export default function LoginPage({ onLogin }: LoginPageProps) {
 
     setError("");
 
-    if (isSignup && !termsAccepted) return;
-
     if (!formData.email || !formData.password) {
       setError("Please fill all required fields.");
       return;
@@ -119,8 +111,8 @@ export default function LoginPage({ onLogin }: LoginPageProps) {
         return;
       }
 
-      if (formData.password !== formData.confirmPassword) {
-        setError("Passwords do not match.");
+      if (!termsAccepted) {
+        setError("Please accept the Terms & Conditions and Privacy Policy to continue.");
         return;
       }
     }
@@ -177,29 +169,33 @@ export default function LoginPage({ onLogin }: LoginPageProps) {
     }
   };
 
-  const openTermsPage = () => termsScreen.open("view");
-
-  if (termsScreen.value) {
-    return (
-      <TermsAndConditionsPage
-        mode="page"
-        onClose={termsScreen.close}
-        onAccept={() => {
-          setTermsAccepted(true);
-          termsScreen.close();
-        }}
-      />
-    );
-  }
+  const action =
+    intent === "post"
+      ? "post your requirement"
+      : intent === "respond"
+        ? listingTitle
+          ? `respond to “${listingTitle}”`
+          : "respond to this requirement"
+        : null;
+  const heading = isSignup
+    ? "Create your account"
+    : isReturning && !action
+      ? "Welcome back"
+      : "Sign in to HuntInTown";
+  const subheading = action
+    ? `${isSignup ? "Sign up" : "Sign in"} to ${action}. We'll bring you straight back.`
+    : isSignup
+      ? "Join your local community."
+      : "Use your account to post, respond and chat.";
 
   return (
     <>
-    <main className="min-h-[calc(100dvh-7.5rem)] text-white sm:min-h-dvh">
-      <div className="mx-auto grid min-h-[calc(100dvh-7.5rem)] w-full max-w-7xl sm:min-h-dvh lg:grid-cols-[minmax(0,1fr)_520px]">
+    <main className="min-h-full text-white">
+      <div className="mx-auto grid w-full max-w-7xl lg:grid-cols-[minmax(0,1fr)_520px]">
         {/* =====================================================
          * LEFT — Desktop Brand / Context
          * ===================================================== */}
-        <section className="relative hidden overflow-hidden border-r border-white/6 lg:flex lg:min-h-dvh lg:flex-col ">
+        <section className="relative hidden overflow-hidden border-r border-white/6 lg:flex lg:flex-col">
           {/* Background glow */}
           <div className="pointer-events-none absolute -left-32 top-1/4 h-80 w-80 rounded-full bg-[#FF3F3F]/6 blur-3xl" />
 
@@ -266,20 +262,18 @@ export default function LoginPage({ onLogin }: LoginPageProps) {
         {/* =====================================================
          * RIGHT — Authentication
          * ===================================================== */}
-        <section className="flex min-h-[calc(100dvh-7.5rem)] w-full items-center justify-center px-5 py-3 sm:min-h-dvh sm:px-8 lg:py-5">
+        <section className="flex w-full items-center justify-center px-5 py-6 sm:px-8 sm:py-10">
           <div className="w-full max-w-97.5">
             {/* =================================================
              * Heading
              * ================================================= */}
             <div className="mb-4 lg:mb-5">
               <h2 className="text-2xl font-bold tracking-tight text-white">
-                {isSignup ? "Create your account" : "Welcome back"}
+                {heading}
               </h2>
 
               <p className="mt-2 text-sm text-zinc-500">
-                {isSignup
-                  ? "Join your local community."
-                  : "Sign in to continue to HuntInTown."}
+                {subheading}
               </p>
             </div>
 
@@ -331,9 +325,7 @@ export default function LoginPage({ onLogin }: LoginPageProps) {
                 loading={loading}
                 error={error}
                 termsAccepted={termsAccepted}
-                onTermsAcceptedChange={(accepted) =>
-                  accepted ? openTermsPage() : setTermsAccepted(false)
-                }
+                onTermsAcceptedChange={setTermsAccepted}
               />
             ) : (
               <SignInForm
@@ -409,6 +401,12 @@ export default function LoginPage({ onLogin }: LoginPageProps) {
               </svg>
               Continue with Google
             </button>
+            <p className="mt-3 text-center text-xs leading-relaxed text-zinc-500">
+              By continuing with Google you accept the{" "}
+              <Link to="/legal#terms" target="_blank" className="underline underline-offset-2">Terms</Link>{" "}
+              and{" "}
+              <Link to="/legal#privacy" target="_blank" className="underline underline-offset-2">Privacy Policy</Link>.
+            </p>
 
             {/* =================================================
              * Switch Account Type

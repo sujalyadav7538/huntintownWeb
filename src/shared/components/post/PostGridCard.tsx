@@ -1,18 +1,20 @@
 ﻿import {
   MapPin,
   Clock,
-  IndianRupee,
+  Wallet,
   ArrowRight,
-  Star,
   Shield,
+  Zap,
 } from "lucide-react";
 
 import {
+  formatBudget,
+  formatPostedAgo,
   getPostExpiryLabel,
   isPostExpired,
 } from "@/src/shared/utils";
 import UserAvatar from "@/src/shared/components/UserAvatar";
-import { CATEGORY_COLORS } from "@/src/shared/lib/postConstants";
+import { getCategoryPresentation } from "@/src/shared/lib/postConstants";
 import UserProfileLink from "@/src/shared/components/UserProfileLink";
 
 export interface PostCardData {
@@ -29,6 +31,9 @@ export interface PostCardData {
   expiresAt?: string;
   responsesCount?: number;
   createdAt?: string;
+  type?: string;
+  isUrgent?: boolean;
+  distanceKm?: number;
 
   author?: {
     id?: string;
@@ -44,7 +49,6 @@ export interface PostCardData {
 
 interface PostGridCardProps {
   post: PostCardData;
-  compact?: boolean;
   compactDetails?: boolean;
 
   onSelect: () => void;
@@ -65,7 +69,6 @@ interface PostGridCardProps {
 
 export default function PostGridCard({
   post,
-  compact = false,
   compactDetails = false,
   onSelect,
   badge,
@@ -85,18 +88,18 @@ export default function PostGridCard({
 
   const timeLabel = post?.expiresAt ? getPostExpiryLabel(post.expiresAt) : null;
 
-  const accent = CATEGORY_COLORS[post?.category?.toLowerCase()] ?? "var(--app-accent)";
+  const { label: categoryLabel, color: accent } = getCategoryPresentation(post.category ?? "");
+  const postedAgo = formatPostedAgo(post.createdAt);
+  const isOffer = post.type === "offer_help";
 
   return (
     <article
+      onClick={(event) => {
+        // The whole card is a tap target; inner links and buttons keep their own action.
+        if (!(event.target as HTMLElement).closest("a, button")) onSelect();
+      }}
       className={`
-        group relative flex ${
-          compact
-            ? compactDetails
-              ? "lg:h-64"
-              : "lg:h-68"
-            : "lg:h-73"
-        } min-w-0 cursor-pointer flex-col
+        group relative flex h-full min-w-0 cursor-pointer flex-col
         overflow-hidden rounded-2xl
         theme-post-card
         border border-white/[0.07]
@@ -135,14 +138,17 @@ export default function PostGridCard({
               imageClassName="object-cover"
               fallbackClassName="text-xs font-semibold leading-none lg:text-base lg:leading-normal"
             />
-            <span className="truncate text-[10px] font-medium text-zinc-400 hover:text-zinc-100">
+            <span className="truncate text-xs font-medium text-zinc-400 hover:text-zinc-100">
               {post.author.name}
             </span>
 
             {post?.author?.trustscore != null && (
-              <span className="shrink-0 text-[9px] text-zinc-500 flex flex-row gap-1">
+              <span
+                title={`Trust score ${post.author.trustscore.toFixed(0)} out of 100`}
+                className="flex shrink-0 flex-row items-center gap-1 text-[10px] text-zinc-500"
+              >
                 <Shield className="h-3 w-3 shrink-0 text-(--app-accent)" />
-                {post?.author?.trustscore.toFixed(0)}
+                {post.author.trustscore.toFixed(0)}/100
               </span>
             )}
           </UserProfileLink>
@@ -153,14 +159,14 @@ export default function PostGridCard({
         <div className="flex shrink-0 items-center gap-1.5">
           {post?.category && (
             <span
-              className="max-w-28 truncate rounded-full border px-2 py-1 text-[8px] font-bold uppercase tracking-wider"
+              className="max-w-32 truncate rounded-full border px-2 py-1 text-[10px] font-semibold"
               style={{
-                backgroundColor: `${accent}0d`,
-                borderColor: `${accent}22`,
-                color: accent,
+                backgroundColor: `color-mix(in srgb, ${accent} 8%, transparent)`,
+                borderColor: `color-mix(in srgb, ${accent} 25%, transparent)`,
+                color: `color-mix(in srgb, ${accent} 72%, var(--app-text))`,
               }}
             >
-              {post.category}
+              {categoryLabel}
             </span>
           )}
           {badge}
@@ -169,6 +175,21 @@ export default function PostGridCard({
 
       {/* Title */}
       <div className="mt-3 lg:order-1 lg:mt-4">
+        {(isOffer || post.isUrgent) && !expired && (
+          <p className="mb-1.5 flex gap-1.5 text-[10px] font-bold">
+            {isOffer && (
+              <span className="rounded bg-emerald-500/10 px-1.5 py-0.5 text-emerald-400">
+                Offering a service
+              </span>
+            )}
+            {post.isUrgent && (
+              <span className="inline-flex items-center gap-1 rounded bg-amber-500/10 px-1.5 py-0.5 text-amber-400">
+                <Zap className="h-3 w-3" aria-hidden="true" />
+                Urgent
+              </span>
+            )}
+          </p>
+        )}
         <h3
           className={`
             ${compactDetails ? "line-clamp-1" : "line-clamp-2"}
@@ -199,13 +220,13 @@ export default function PostGridCard({
               rounded-lg border border-white/5.5
               bg-white/2.5
               ${compactDetails ? "flex-[0_1_auto] overflow-hidden px-1.5" : "px-2"} py-1.5
-              text-[9px] text-zinc-500 lg:order-1
+              text-[11px] text-zinc-500 lg:order-1
             `}
           >
-            <IndianRupee className="h-3 w-3 shrink-0 text-emerald-700" />
+            <Wallet className="h-3 w-3 shrink-0 text-emerald-700" aria-hidden="true" />
 
             <span className={`text-zinc-400 ${compactDetails ? "min-w-0 truncate" : ""}`}>
-              {post.budget}
+              {formatBudget(post.budget)}
             </span>
           </span>
         )}
@@ -217,12 +238,15 @@ export default function PostGridCard({
               rounded-lg border border-white/5.5
               bg-white/2.5
               ${compactDetails ? "flex-[0_1_auto] overflow-hidden px-1.5" : "max-w-full px-2"} py-1.5
-              text-[9px] text-zinc-500 lg:order-0
+              text-[11px] text-zinc-500 lg:order-0
             `}
           >
             <MapPin className="h-3 w-3 shrink-0 text-zinc-600" />
 
-            <span className="truncate">{post.address}</span>
+            <span className="truncate">
+              {post.distanceKm !== undefined ? `${post.distanceKm} km · ` : ""}
+              {post.address}
+            </span>
           </span>
         )}
 
@@ -233,7 +257,7 @@ export default function PostGridCard({
               rounded-lg border border-white/5.5
               bg-white/2.5
               ${compactDetails ? "flex-[0_1_auto] overflow-hidden px-1.5" : "px-2"} py-1.5
-              text-[9px] text-zinc-500 lg:order-2
+              text-[11px] text-zinc-500 lg:order-2
             `}
           >
             <Clock className="h-3 w-3 shrink-0 text-amber-600" />
@@ -245,7 +269,7 @@ export default function PostGridCard({
 
       {/* Description */}
       {post?.description && (
-        <p className="mt-2 line-clamp-2 text-[10px] leading-relaxed text-zinc-600 lg:order-2">
+        <p className="mt-2 line-clamp-2 text-xs leading-relaxed text-zinc-600 lg:order-2">
           {post.description}
         </p>
       )}
@@ -267,12 +291,16 @@ export default function PostGridCard({
           `}
         >
           <div className="min-w-0">
-            <p className="text-[8px] uppercase tracking-[0.14em] text-zinc-700">
-              {footerTitle}
+            <p className="text-[11px] text-zinc-600">
+              {postedAgo ? `Posted ${postedAgo}` : footerTitle}
             </p>
 
-            <p className="mt-0.5 text-[9px] text-zinc-600">
-              {expired ? expiredFooterText : activeFooterText}
+            <p className="mt-0.5 text-[11px] text-zinc-600">
+              {expired
+                ? expiredFooterText
+                : post.responsesCount
+                  ? `${post.responsesCount} ${post.responsesCount === 1 ? "response" : "responses"}`
+                  : activeFooterText}
             </p>
           </div>
 
@@ -291,7 +319,7 @@ export default function PostGridCard({
                 items-center gap-1.5
                 rounded-lg
                 px-3
-                text-[9px] font-semibold
+                text-xs font-semibold
                 transition-all duration-200
                 active:scale-[0.98]
                 disabled:cursor-not-allowed

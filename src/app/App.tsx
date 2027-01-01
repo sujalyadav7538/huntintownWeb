@@ -37,6 +37,8 @@ import ToastProvider, {
 } from "@/src/shared/components/layout/ToastProvider";
 import { metaEvents } from "@/src/shared/lib/metaPixel";
 import { isNoIndexPath } from "@/src/shared/lib/seo";
+import { loginPath, nextPath, rememberVisitor } from "@/src/shared/lib/authRedirect";
+import useKeyboardViewport from "@/src/shared/hooks/useKeyboardViewport";
 
 export default function App() {
   const dispatch = useAppDispatch();
@@ -54,6 +56,7 @@ export default function App() {
   const location = useLocation();
   const navigate = useNavigate();
   const mainRef = useRef<HTMLElement>(null);
+  useKeyboardViewport();
   const isPostRoute = location.pathname.startsWith("/post/");
   const isLandingPage = location.pathname === "/";
 
@@ -80,6 +83,15 @@ export default function App() {
     }
   }, [location.pathname, location.search, location.hash, location.key]);
 
+  useEffect(() => {
+    const sectionId = location.hash.slice(1);
+    if (!sectionId) return;
+    const frame = requestAnimationFrame(() => {
+      document.getElementById(sectionId)?.scrollIntoView({ block: "start" });
+    });
+    return () => cancelAnimationFrame(frame);
+  }, [location.pathname, location.hash, location.key]);
+
   const activeTab = useMemo(
     () => getActiveTabFromPath(location.pathname),
     [location.pathname],
@@ -88,17 +100,29 @@ export default function App() {
   const setActiveTab = useCallback(
     (tab: string) => {
       if (isProtectedTab(tab) && !isAuthenticated) {
-        navigate("/login", { replace: true });
+        navigate(loginPath(getPathFromTab(tab)));
+        return;
+      }
+      if (tab === "login") {
+        navigate(
+          location.pathname === "/login"
+            ? `${location.pathname}${location.search}${location.hash}`
+            : loginPath(location.pathname + location.search + location.hash),
+        );
         return;
       }
       navigate(getPathFromTab(tab));
     },
-    [isAuthenticated, navigate],
+    [isAuthenticated, navigate, location.pathname, location.search],
   );
 
   // Reflect the persisted theme onto <html data-theme>
   useEffect(() => {
     document.documentElement.dataset.theme = theme;
+    // iOS tints the status bar with this colour, so match the header.
+    document
+      .querySelector('meta[name="theme-color"]')
+      ?.setAttribute("content", theme === "dark" ? "#010101" : "#ffffff");
   }, [theme]);
 
   // Load posts on first authentication — condition in thunk prevents duplicate calls
@@ -158,7 +182,8 @@ export default function App() {
       socket.connect();
       dispatch(login({ user, token }));
       dispatch(closeSidePanel());
-      navigate("/explore", { replace: true });
+      rememberVisitor();
+      navigate(nextPath(window.location.search), { replace: true });
     },
     [dispatch, navigate],
   );
@@ -175,13 +200,8 @@ export default function App() {
     navigate("/login", { replace: true });
   }, [dispatch, navigate]);
 
-  const guardedOpenCreatePost = useCallback(() => {
-    if (!isAuthenticated) {
-      navigate("/login", { replace: true });
-      return;
-    }
-    navigate("/create-post");
-  }, [isAuthenticated, navigate]);
+  // Guests can fill in the form first; sign-in is only asked for at "Publish".
+  const openCreatePost = useCallback(() => navigate("/create-post"), [navigate]);
 
   const handleExplorePost = useCallback(
     (postId: string) => {
@@ -209,7 +229,7 @@ export default function App() {
     async (postId: string, status: Post["status"], responseIds?: string[]) => {
       await dispatch(updatePostStatusThunk(postId, status, responseIds));
       const labels: Record<Post["status"], string> = {
-        live: "Requirement reopened.",
+        live: "Requirement renewed. It is live again.",
         in_progress: "Requirement marked in progress.",
         completed: "Requirement marked complete.",
         expired: "Requirement expired.",
@@ -252,13 +272,13 @@ export default function App() {
   return (
     <AppDialogProvider>
       <ToastProvider>
-      <div className="fixed inset-0 flex flex-col  overflow-hidden theme-page-shell antialiased select-text text-zinc-100">
+      <div className="app-shell flex flex-col overflow-hidden theme-page-shell antialiased select-text text-zinc-100">
       <div className="flex h-full min-h-0 flex-1 flex-col">
         <Header
           isLandingPage={isLandingPage}
           activeTab={activeTab}
           setActiveTab={setActiveTab}
-          openCreatePost={guardedOpenCreatePost}
+          openCreatePost={openCreatePost}
           onLogoutSimulate={handleLogout}
           handleSidePanelOpen={() => dispatch(openSidePanel())}
           hideOnMobile={hideUpperNavigation}
@@ -269,13 +289,11 @@ export default function App() {
           className={`min-h-0 flex-1 w-full mx-auto ${
             isLandingPage ? "home-main" : ""
           } ${
-            hideUpperNavigation ? "pt-0 md:pt-16" : "pt-14 md:pt-16"
-          } ${
             isPostRoute
               ? "flex flex-col overflow-hidden lg:px-4"
               : ["messaging"].includes(activeTab)
               ? "flex flex-col overflow-hidden "
-              : "overflow-y-auto px-2 pb-16 sm:pb-8 lg:pb-0  sm:px-6  lg:px-4"
+              : "overflow-y-auto overscroll-contain px-2 sm:px-6 lg:px-4"
           }`}
         >
           <AppRoutes
@@ -283,7 +301,7 @@ export default function App() {
             setActiveTab={setActiveTab}
             onLogin={handleLogin}
             onLogout={handleLogout}
-            onPostRequirement={guardedOpenCreatePost}
+            onPostRequirement={openCreatePost}
             onExplorePost={handleExplorePost}
             onUpdateStatus={handleUpdateStatus}
             onDeleteListing={handleDeleteListing}
@@ -298,7 +316,7 @@ export default function App() {
             activeTab={activeTab}
             setActiveTab={setActiveTab}
             isAuthenticated={isAuthenticated}
-            onCreatePost={guardedOpenCreatePost}
+            onCreatePost={openCreatePost}
           />
         )}
       </div>

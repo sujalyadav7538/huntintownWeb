@@ -4,6 +4,8 @@ import { MAP_OPTIONS } from "@/src/shared/lib/map";
 import { reportAppError } from "@/src/shared/lib/appErrors";
 import "maplibre-gl/dist/maplibre-gl.css";
 
+const LOAD_TIMEOUT_MS = 20000;
+
 export default function useMap() {
   const mapContainer = useRef<HTMLDivElement | null>(null);
   const mapRef = useRef<maplibregl.Map | null>(null);
@@ -11,11 +13,16 @@ export default function useMap() {
   const resizeObserverRef = useRef<ResizeObserver | null>(null);
 
   const [mapReady, setMapReady] = useState(false);
+  const [mapFailed, setMapFailed] = useState(false);
+  const [attempt, setAttempt] = useState(0);
 
   useEffect(() => {
     if (!mapContainer.current || mapRef.current) return;
 
-    const map = new maplibregl.Map({
+    // The constructor throws where WebGL is unavailable (old phones, iOS Lockdown Mode).
+    let map: maplibregl.Map;
+    try {
+      map = new maplibregl.Map({
       container: mapContainer.current,
 
       ...MAP_OPTIONS,
@@ -35,11 +42,18 @@ export default function useMap() {
         [67.5, 6.5], // SW India
         [97.5, 37.5], // NE India
       ],
-    });
+      });
+    } catch {
+      setMapFailed(true);
+      return;
+    }
+    const loadTimer = window.setTimeout(() => setMapFailed(true), LOAD_TIMEOUT_MS);
 
     mapRef.current = map;
 
     const onLoad = () => {
+      window.clearTimeout(loadTimer);
+      setMapFailed(false);
       map.resize();
 
       const isMobile = window.innerWidth < 768;
@@ -80,6 +94,7 @@ export default function useMap() {
     resizeObserverRef.current.observe(mapContainer.current);
 
     return () => {
+      window.clearTimeout(loadTimer);
       resizeObserverRef.current?.disconnect();
 
       try {
@@ -89,6 +104,11 @@ export default function useMap() {
       mapRef.current = null;
       setMapReady(false);
     };
+  }, [attempt]);
+
+  const retry = useCallback(() => {
+    setMapFailed(false);
+    setAttempt((value) => value + 1);
   }, []);
 
   const flyTo = useCallback(
@@ -176,6 +196,8 @@ export default function useMap() {
     mapContainer,
     map: mapRef,
     mapReady,
+    mapFailed,
+    retry,
 
     flyTo,
     easeTo,

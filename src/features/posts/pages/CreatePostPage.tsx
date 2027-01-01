@@ -18,11 +18,16 @@ import LocationStep from "@/src/features/posts/components/steps/LocationStep";
 import { apiFetch } from "@/src/shared/lib/api";
 import { metaEvents } from "@/src/shared/lib/metaPixel";
 import { useNavigate } from "react-router-dom";
+import { useAppSelector } from "@/src/store/hooks";
+import { loginPath } from "@/src/shared/lib/authRedirect";
+import { clearDraft, loadDraft, saveDraft } from "@/src/features/posts/lib/postDraft";
+import { maxExpiryDays } from "@/src/features/posts/lib/postForm";
 import { useAppDialog } from "@/src/shared/components/layout/AppDialogProvider";
 
 type Step = 1 | 2 | 3 | 4;
 
 interface PostFormData {
+  type: "help_needed" | "offer_help";
   title: string;
   description: string;
   category: string;
@@ -55,6 +60,7 @@ const STEPS: { id: Step; label: string }[] = [
 const TOTAL_STEPS = STEPS.length;
 
 const INITIAL_FORM: PostFormData = {
+  type: "help_needed",
   title: "",
   description: "",
   category: "",
@@ -73,10 +79,23 @@ const INITIAL_FORM: PostFormData = {
   expiryDays: 7,
 };
 
-export default function CreatePost({ onPostCreated }: CreatePostProps) {
-  const [step, setStep] = useState<Step>(1);
+type StoredDraft = Omit<PostFormData, "images" | "imagePreviews"> & { step: Step };
 
-  const [form, setForm] = useState<PostFormData>(INITIAL_FORM);
+export default function CreatePost({ onPostCreated }: CreatePostProps) {
+  const isAuthenticated = useAppSelector((state) => state.auth.isAuthenticated);
+  const [restored] = useState(() => loadDraft<StoredDraft>());
+  const [step, setStep] = useState<Step>(restored?.draft.step ?? 1);
+
+  const [form, setForm] = useState<PostFormData>(() => {
+    if (!restored) return INITIAL_FORM;
+    const { step: _step, ...draft } = restored.draft;
+    return {
+      ...INITIAL_FORM,
+      ...draft,
+      images: restored.images,
+      imagePreviews: restored.images.map((file) => URL.createObjectURL(file)),
+    };
+  });
   const previewsRef = useRef<string[]>([]);
   previewsRef.current = form.imagePreviews;
 
@@ -90,6 +109,14 @@ export default function CreatePost({ onPostCreated }: CreatePostProps) {
 
   useSeo({ title: "Post a Requirement" });
 
+  // Keeps the form through sign-in, a refresh, or an accidental back swipe.
+  const published = useRef(false);
+  useEffect(() => {
+    if (published.current || (!form.category && !form.title)) return;
+    const { images, imagePreviews: _previews, ...fields } = form;
+    saveDraft({ ...fields, step }, images);
+  }, [form, step]);
+
   /* ============================================================
      FORM UPDATE
   ============================================================ */
@@ -98,10 +125,12 @@ export default function CreatePost({ onPostCreated }: CreatePostProps) {
     key: K,
     value: PostFormData[K],
   ) => {
-    setForm((prev) => ({
-      ...prev,
-      [key]: value,
-    }));
+    setForm((prev) => {
+      const next = { ...prev, [key]: value };
+      // A post should not outlive its own timeline.
+      next.expiryDays = Math.min(next.expiryDays, maxExpiryDays(next.timeline));
+      return next;
+    });
   };
 
   /* ============================================================
@@ -213,6 +242,11 @@ export default function CreatePost({ onPostCreated }: CreatePostProps) {
       return;
     }
 
+    if (!isAuthenticated) {
+      navigate(loginPath("/create-post", "post"));
+      return;
+    }
+
     setConfirmingPublish(true);
     setError("");
 
@@ -232,6 +266,7 @@ export default function CreatePost({ onPostCreated }: CreatePostProps) {
       const formData = new FormData();
 
       // Required fields
+      formData.append("type", form.type);
       formData.append("title", form.title.trim());
       formData.append("description", form.description.trim());
       formData.append("category", form.category);
@@ -299,6 +334,8 @@ export default function CreatePost({ onPostCreated }: CreatePostProps) {
 
       const postId = createdPost?.id ?? createdPost?._id;
 
+      published.current = true;
+      clearDraft();
       metaEvents.postCreated(form.category);
       if (!postId) {
         throw new Error(
@@ -363,6 +400,8 @@ export default function CreatePost({ onPostCreated }: CreatePostProps) {
 
         {step === 1 && (
           <CategoryStep
+            type={form.type}
+            onTypeChange={(value) => updateForm("type", value)}
             value={form.category}
             onChange={(value) => updateForm("category", value)}
           />
@@ -443,7 +482,7 @@ export default function CreatePost({ onPostCreated }: CreatePostProps) {
         type="button"
         onClick={goBack}
         disabled={step === 1 || publishing}
-        className="theme-chip theme-divider inline-flex h-10 items-center gap-1.5 rounded-lg border px-3.5 text-[11px] font-semibold transition disabled:pointer-events-none disabled:opacity-40"
+        className="theme-chip theme-divider inline-flex h-10 items-center gap-1.5 rounded-lg border px-3.5 text-sm font-semibold transition disabled:pointer-events-none disabled:opacity-40"
       >
         <ArrowLeft className="h-3.5 w-3.5" />
         Back
@@ -454,7 +493,7 @@ export default function CreatePost({ onPostCreated }: CreatePostProps) {
           type="button"
           onClick={goNext}
           disabled={publishing}
-          className={`theme-btn-accent inline-flex h-10 items-center gap-1.5 rounded-lg border px-4 text-[11px] font-bold transition ${canContinue ? "" : "opacity-50"}`}
+          className={`theme-btn-accent inline-flex h-10 items-center gap-1.5 rounded-lg border px-4 text-sm font-bold transition ${canContinue ? "" : "opacity-50"}`}
         >
           Continue
           <ArrowRight className="h-3.5 w-3.5" />
@@ -464,14 +503,14 @@ export default function CreatePost({ onPostCreated }: CreatePostProps) {
           type="button"
           onClick={handlePublish}
           disabled={publishing || confirmingPublish}
-          className="theme-btn-accent inline-flex h-10 items-center gap-1.5 rounded-lg border px-4 text-[11px] font-bold transition disabled:cursor-not-allowed disabled:opacity-60"
+          className="theme-btn-accent inline-flex h-10 items-center gap-1.5 rounded-lg border px-4 text-sm font-bold transition disabled:cursor-not-allowed disabled:opacity-60"
         >
           {publishing ? (
             <LoaderCircle className="h-3.5 w-3.5 animate-spin" />
           ) : (
             <BowArrow className="h-3.5 w-3.5" />
           )}
-          {publishing ? "Hunting..." : "Hunt"}
+          {publishing ? "Publishing…" : isAuthenticated ? "Publish" : "Sign up to publish"}
         </button>
       )}
     </div>
@@ -582,7 +621,7 @@ function CreatePostMobile({
           </div>
         </div>
 
-        <div className="theme-divider sticky bottom-0 z-20 -mx-4 border-t pt-1  backdrop-blur-md">
+        <div className="theme-divider sticky bottom-0 z-20 -mx-4 border-t bg-(--app-bg) px-4 py-2">
           {actions}
         </div>
       </div>

@@ -1,6 +1,7 @@
 import { useState } from "react";
 import {
   BadgeCheck,
+  Check,
   ChevronDown,
   ChevronUp,
   LoaderCircle,
@@ -13,6 +14,9 @@ interface ResponseItemProps {
   response: any;
   onViewProfile?: (user: any) => void;
   onStartChat?: (responseId: string) => Promise<void>;
+  onAcceptResponse?: (responseId: string) => Promise<void>;
+  accepting?: boolean;
+  acceptDisabled?: boolean;
   startingChat?: boolean;
 }
 
@@ -20,6 +24,9 @@ export default function ResponseItem({
   response,
   onViewProfile,
   onStartChat,
+  onAcceptResponse,
+  accepting = false,
+  acceptDisabled = false,
   startingChat = false,
 }: ResponseItemProps) {
   const [expanded, setExpanded] = useState(false);
@@ -118,19 +125,37 @@ export default function ResponseItem({
           {response?.status || "pending"}
         </span>
 
-        <button
-          type="button"
-          onClick={() => setExpanded((prev) => !prev)}
-          aria-expanded={expanded}
-          className="inline-flex items-center gap-0.5 text-[8px] font-semibold text-zinc-600 transition hover:text-[#FF3F3F]"
-        >
-          {expanded ? "Hide" : "View Comment"}
-          {expanded ? (
-            <ChevronUp className="h-2.5 w-2.5" />
-          ) : (
-            <ChevronDown className="h-2.5 w-2.5" />
+        <div className="flex items-center gap-2">
+          {response?.status === "pending" && onAcceptResponse && responseId && (
+            <button
+              type="button"
+              onClick={() => void onAcceptResponse(responseId)}
+              disabled={acceptDisabled || accepting}
+              aria-label={`Accept offer from ${user?.name || "applicant"}`}
+              className="inline-flex min-h-7 items-center gap-1 rounded-md bg-emerald-500/10 px-2 text-[9px] font-semibold text-emerald-400 transition hover:bg-emerald-500/20 disabled:opacity-50"
+            >
+              {accepting ? (
+                <LoaderCircle className="h-3 w-3 animate-spin" />
+              ) : (
+                <Check className="h-3 w-3" />
+              )}
+              Accept
+            </button>
           )}
-        </button>
+          <button
+            type="button"
+            onClick={() => setExpanded((prev) => !prev)}
+            aria-expanded={expanded}
+            className="inline-flex items-center gap-0.5 text-[8px] font-semibold text-zinc-600 transition hover:text-[#FF3F3F]"
+          >
+            {expanded ? "Hide" : "View Comment"}
+            {expanded ? (
+              <ChevronUp className="h-2.5 w-2.5" />
+            ) : (
+              <ChevronDown className="h-2.5 w-2.5" />
+            )}
+          </button>
+        </div>
       </div>
       {chatError && (
         <p role="alert" className="mt-2 text-[9px] text-red-400">

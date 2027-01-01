@@ -6,33 +6,21 @@ import HomeInfoSection, {
 const PRINCIPLES: HomeInfoCardData[] = [
   {
     icon: Wallet,
-    title: "Fair Payments",
+    title: "Be fair about money",
     accent: "home-icon-emerald",
-    points: [
-      "No platform commission",
-      "Agree on pricing directly",
-      "Payments remain between users",
-    ],
+    points: ["Agree the price before work starts", "Pay for what was agreed"],
   },
   {
     icon: Handshake,
-    title: "Respect Commitments",
+    title: "Keep your word",
     accent: "home-icon-cyan",
-    points: [
-      "Start conversations with the helpers you want to contact",
-      "Communicate clearly",
-      "Complete agreed work honestly",
-    ],
+    points: ["Reply clearly and on time", "Say so early if plans change"],
   },
   {
     icon: Shield,
-    title: "Stay Safe",
+    title: "Stay safe",
     accent: "home-icon-red",
-    points: [
-      "Review profiles before starting a conversation",
-      "Meet in safe public locations when required",
-      "Use HuntInTown chat for communication",
-    ],
+    points: ["Meet in public first when you can", "Never share passwords or OTPs"],
   },
 ];
 
@@ -40,15 +28,10 @@ export default function CommunityPrinciples() {
   return (
     <HomeInfoSection
       id="community-principles"
-      eyebrow="COMMUNITY FIRST"
-      title={
-        <>
-          Simple Principles.
-          <span className="landing-eyebrow"> Strong Community.</span>
-        </>
-      }
-      description="HuntInTown is built on transparency, respect and local trust. Every member contributes to creating a safer and more reliable community."
+      title="Simple community principles"
+      description="A few habits that make local help work for everyone."
       items={PRINCIPLES}
+      columns="lg:grid-cols-3"
     />
   );
 }

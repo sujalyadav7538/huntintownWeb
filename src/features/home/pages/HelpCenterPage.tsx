@@ -1,12 +1,11 @@
 import { Link } from "react-router-dom";
-import Footer from "@/src/shared/components/layout/Footer";
 import { useSeo } from "@/src/shared/hooks/useSeo";
 import { absoluteUrl } from "@/src/shared/lib/seo";
 
 const questions = [
   {
     question: "How do I post a requirement?",
-    answer: "Sign in and choose Post. Select a category, describe what you need, add your budget and timeline, then review and publish your requirement.",
+    answer: "Choose Post. Pick a category, describe what you need, and add your budget, timeline and area. You can fill everything in first; you only need an account to publish.",
     to: "/create-post",
     label: "Post a requirement",
   },
@@ -33,6 +32,18 @@ const questions = [
     answer: "Review profiles and reputation before agreeing to work. Confirm the scope, budget, and timeline in chat. Never share passwords or verification codes. Contact us about suspicious activity or inappropriate content.",
     to: "/contact",
     label: "Contact support",
+  },
+  {
+    question: "What does HuntInTown cost?",
+    answer: "Nothing. Posting, responding and chatting are free, and we take no commission. You pay your helper directly.",
+    to: "/pricing",
+    label: "See pricing",
+  },
+  {
+    question: "Why did my post expire?",
+    answer: "Posts close after the period you chose, and never outlast the timeline you set. Open Published requirements on your dashboard and choose Renew and relist to put it live again.",
+    to: "/dashboard",
+    label: "Open dashboard",
   },
   {
     question: "How do I update my profile?",
@@ -91,7 +102,6 @@ export default function HelpCenterPage() {
           </Link>
         </div>
       </section>
-      <Footer />
     </>
   );
 }

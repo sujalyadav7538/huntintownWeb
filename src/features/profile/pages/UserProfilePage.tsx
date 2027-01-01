@@ -126,7 +126,7 @@ export default function UserProfileView({
         setCurrentUser(data.user);
         setPosts(data?.user?.posts ?? []);
         setPostsTotal(data?.user?.postsTotal ?? data?.user?.posts?.length ?? 0);
-        setIsOwner(id ? id === authUserId : true);
+        setIsOwner(id ? Boolean(authUserId) && id === authUserId : true);
       } catch {
         if (!cancelled) {
           setProfileError("Unable to load this profile. Please try again.");

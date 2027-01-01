@@ -46,6 +46,9 @@ export async function sitemapPostIds(load = publicApi) {
   throw new Error("Sitemap exceeds one file's pagination limit; split it into a sitemap index.");
 }
 
+const readableCategory = (value = "") =>
+  value.replace(/[_-]+/g, " ").replace(/\b\w/g, (letter) => letter.toUpperCase());
+
 export function postPage(post, origin, id) {
   if (typeof post.title !== "string" || typeof post.description !== "string") {
     throw new Error("Public API returned an invalid post.");
@@ -61,7 +64,7 @@ export function postPage(post, origin, id) {
     description: post.description,
     url: canonical,
     image,
-    category: post.category,
+    category: readableCategory(post.category),
     areaServed: post.address,
     availabilityStarts: post.createdAt,
     availabilityEnds: post.expiresAt,
@@ -75,8 +78,12 @@ export function postPage(post, origin, id) {
       <article><h1>${escapeHtml(post.title)}</h1>
       ${imageUrl ? `<img src="${escapeHtml(imageUrl)}" alt="${escapeHtml(post.title)}" />` : ""}
       <p>${escapeHtml(post.description)}</p>
-      ${["category", "address", "budget", "timeline", "status"].map((key) =>
-        post[key] == null ? "" : `<p>${escapeHtml(key)}: ${escapeHtml(post[key])}</p>`).join("")}
+      ${[
+        ["Category", readableCategory(post.category)], ["Location", post.address],
+        ["Budget", /^\d+$/.test(post.budget ?? "") ? `₹${post.budget}` : post.budget],
+        ["Timeline", post.timeline],
+      ].map(([label, value]) =>
+        value ? `<p>${label}: ${escapeHtml(value)}</p>` : "").join("")}
       <a href="/login">Sign in to offer help</a></article></main>`,
   };
 }

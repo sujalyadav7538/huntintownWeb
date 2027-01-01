@@ -50,7 +50,7 @@ export default function ToastProvider({
         <div
           role="status"
           aria-live="polite"
-          className="fixed inset-x-3 bottom-20 z-10000 mx-auto flex max-w-lg items-center gap-3 rounded-lg border border-emerald-500/30 bg-(--app-surface) px-4 py-3 text-sm text-(--app-text) shadow-2xl shadow-black/30 sm:inset-x-auto sm:bottom-6 sm:right-6 sm:mx-0 sm:w-[min(28rem,calc(100vw-2rem))]"
+          className="fixed inset-x-3 bottom-[calc(5rem+var(--safe-bottom))] z-10000 mx-auto flex max-w-lg items-center gap-3 rounded-lg border border-emerald-500/30 bg-(--app-surface) px-4 py-3 text-sm text-(--app-text) shadow-2xl shadow-black/30 sm:inset-x-auto sm:bottom-6 sm:right-6 sm:mx-0 sm:w-[min(28rem,calc(100vw-2rem))]"
         >
           <span className="flex h-7 w-7 shrink-0 items-center justify-center rounded-full bg-emerald-500/15 text-emerald-400">
             <Check className="h-4 w-4" aria-hidden="true" />

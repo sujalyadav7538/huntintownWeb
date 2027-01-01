@@ -27,6 +27,13 @@ import type { Post, User } from "@/src/shared/types";
 import AboutPage from "@/src/features/home/pages/AboutPage";
 import HelpCenterPage from "@/src/features/home/pages/HelpCenterPage";
 import ContactPage from "@/src/features/home/pages/ContactPage";
+import HowItWorksPage from "@/src/features/home/pages/HowItWorksPage";
+import BecomeHelperPage from "@/src/features/home/pages/BecomeHelperPage";
+import PricingPage from "@/src/features/home/pages/PricingPage";
+import TrustPage from "@/src/features/home/pages/TrustPage";
+import SafetyPage from "@/src/features/home/pages/SafetyPage";
+import LocalPage from "@/src/features/home/pages/LocalPage";
+import HelpersPage from "@/src/features/profile/pages/HelpersPage";
 import NotificationsPage from "@/src/features/notifications/pages/NotificationsPage";
 import TermsAndConditionsPage from "@/src/features/auth/pages/TermsAndConditionsPage";
 import { apiFetchJSON } from "@/src/shared/lib/api";
@@ -89,7 +96,6 @@ export default function AppRoutes({
             onExplorePost={(postId) => {
               onExplorePost(postId);
             }}
-            onInitiateChat={() => setActiveTab("messaging")}
           />
         }
       />
@@ -197,7 +203,7 @@ export default function AppRoutes({
       ========================================================== */}
 
       <Route
-        path="/profile/:id?"
+        path="/profile"
         element={
           <ProtectedRoute isAuthenticated={isAuthenticated}>
             <UserProfileView
@@ -207,6 +213,16 @@ export default function AppRoutes({
           </ProtectedRoute>
         }
       />
+      {/* Other members' profiles are public, without contact details. */}
+      <Route
+        path="/profile/:id"
+        element={
+          <UserProfileView
+            onUpdateProfile={onUpdateProfile}
+            onLogout={onLogout}
+          />
+        }
+      />
 
       {/* =========================================================
           CREATE POST
@@ -214,11 +230,7 @@ export default function AppRoutes({
 
       <Route
         path="/create-post"
-        element={
-          <ProtectedRoute isAuthenticated={isAuthenticated}>
-            <CreatePost onPostCreated={onPostCreated} />
-          </ProtectedRoute>
-        }
+        element={<CreatePost onPostCreated={onPostCreated} />}
       />
 
       {/* =========================================================
@@ -265,6 +277,15 @@ export default function AppRoutes({
       <Route path="/help" element={<HelpCenterPage />} />
       <Route path="/contact" element={<ContactPage />} />
       <Route path="/legal" element={<LegalPage />} />
+      <Route path="/terms" element={<Navigate to="/legal#terms" replace />} />
+      <Route path="/privacy" element={<Navigate to="/legal#privacy" replace />} />
+      <Route path="/how-it-works" element={<HowItWorksPage />} />
+      <Route path="/become-a-helper" element={<BecomeHelperPage />} />
+      <Route path="/pricing" element={<PricingPage />} />
+      <Route path="/trust" element={<TrustPage />} />
+      <Route path="/safety" element={<SafetyPage />} />
+      <Route path="/helpers" element={<HelpersPage />} />
+      <Route path="/local/:city?/:category?" element={<LocalPage />} />
 
       {/* =========================================================
           FALLBACK
@@ -276,8 +297,6 @@ export default function AppRoutes({
 }
 
 function LegalPage() {
-  const location = useLocation();
-
   useSeo({
     title: "Terms & Privacy",
     description:
@@ -285,16 +304,11 @@ function LegalPage() {
     path: "/legal",
   });
 
-  useEffect(() => {
-    const sectionId = location.hash.slice(1);
-    if (!sectionId) return;
-
-    requestAnimationFrame(() => {
-      document.getElementById(sectionId)?.scrollIntoView({ block: "start" });
-    });
-  }, [location.hash]);
-
-  return <TermsAndConditionsPage mode="page" />;
+  return (
+    <>
+      <TermsAndConditionsPage mode="page" />
+    </>
+  );
 }
 
 function NotFoundPage() {
@@ -443,7 +457,20 @@ function PostDetailRoute() {
   }
 
   if (!post) {
-    return <div className="p-6 text-xs text-zinc-500">Loading post…</div>;
+    return (
+      <div
+        role="status"
+        aria-label="Loading requirement"
+        className="mx-auto w-full max-w-7xl animate-pulse space-y-5 px-4 py-6 sm:px-6"
+      >
+        <div className="flex items-center gap-3">
+          <div className="theme-explore-skeleton-block h-10 w-10 rounded-full" />
+          <div className="theme-explore-skeleton-block h-4 w-40 rounded-full" />
+        </div>
+        <div className="theme-explore-skeleton-block h-9 w-3/4 rounded-lg" />
+        <div className="theme-explore-skeleton-block h-28 w-full max-w-3xl rounded-lg opacity-70" />
+      </div>
+    );
   }
 
   return (

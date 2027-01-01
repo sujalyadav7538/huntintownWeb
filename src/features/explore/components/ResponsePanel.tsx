@@ -37,6 +37,7 @@ interface ResponsesPanelProps {
   showApplyAction?: boolean;
   onStartChat?: (responseId: string) => Promise<void>;
   startingResponseId?: string | null;
+  onAcceptResponse?: (responseId: string) => Promise<void>;
   scrollable?: boolean;
 }
 
@@ -50,6 +51,7 @@ export default function ResponsesPanel({
   showApplyAction = true,
   onStartChat,
   startingResponseId,
+  onAcceptResponse,
   scrollable = true,
 }: ResponsesPanelProps) {
   const expired = isPostExpired(post.expiresAt);
@@ -57,6 +59,8 @@ export default function ResponsesPanel({
   const [filter, setFilter] = useState<ResponseFilter>("trust");
   const [loading, setLoading] = useState(false);
   const [responsesError, setResponsesError] = useState("");
+  const [acceptError, setAcceptError] = useState("");
+  const [acceptingResponseId, setAcceptingResponseId] = useState<string | null>(null);
   const [retryCount, setRetryCount] = useState(0);
 
   const postId = post.id ?? post._id;
@@ -103,6 +107,22 @@ export default function ResponsesPanel({
       cancelled = true;
     };
   }, [postId, filter, responseLimit, retryCount]);
+
+  const handleAcceptResponse = async (responseId: string) => {
+    if (!onAcceptResponse || acceptingResponseId) return;
+    setAcceptError("");
+    setAcceptingResponseId(responseId);
+    try {
+      await onAcceptResponse(responseId);
+      setRetryCount((count) => count + 1);
+    } catch (error) {
+      setAcceptError(
+        error instanceof Error ? error.message : "Could not accept this offer.",
+      );
+    } finally {
+      setAcceptingResponseId(null);
+    }
+  };
 
   return (
     <aside className={`flex min-h-0 min-w-0 flex-col ${scrollable ? "h-full" : ""}`}>
@@ -162,6 +182,9 @@ export default function ResponsesPanel({
 
       {/* Responses */}
       <div className={`min-h-0 py-3 pr-1 ${scrollable ? "flex-1 overflow-y-auto scrollbar-hide" : ""}`}>
+        {acceptError && (
+          <p role="alert" className="mb-3 text-xs text-red-400">{acceptError}</p>
+        )}
         {loading ? (
           <div className="space-y-3">
             {Array.from({ length: 4 }).map((_, index) => (
@@ -220,6 +243,9 @@ export default function ResponsesPanel({
                 response={response}
                 onViewProfile={onViewProfile}
                 onStartChat={onStartChat}
+                onAcceptResponse={onAcceptResponse ? handleAcceptResponse : undefined}
+                accepting={acceptingResponseId === (response._id ?? response.id)}
+                acceptDisabled={Boolean(acceptingResponseId)}
                 startingChat={
                   Boolean(response._id ?? response.id) &&
                   startingResponseId === (response._id ?? response.id)

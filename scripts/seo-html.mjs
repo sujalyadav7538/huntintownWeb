@@ -1,4 +1,9 @@
-export const PUBLIC_ROUTES = ["/", "/explore", "/about", "/legal", "/help", "/contact"];
+import { LOCAL_ROUTES } from "./places.mjs";
+
+export const PUBLIC_ROUTES = [
+  "/", "/explore", "/helpers", "/how-it-works", "/become-a-helper", "/pricing",
+  "/trust", "/safety", "/about", "/legal", "/help", "/contact", ...LOCAL_ROUTES,
+];
 export const DEFAULT_SITE_URL = "https://www.huntintown.com";
 export const NOINDEX_PREFIXES = [
   "/dashboard", "/messaging", "/activity", "/responses", "/create-post",

@@ -3,12 +3,14 @@ import {
   CheckCircle2,
   Clock3,
   MoreHorizontal,
+  RefreshCw,
   Star,
   Trash2,
   Users,
   Wallet,
 } from "lucide-react";
 import { getCategoryPresentation } from "@/src/shared/lib/postConstants";
+import { formatBudget } from "@/src/shared/utils";
 import { useAppDialog } from "@/src/shared/components/layout/AppDialogProvider";
 import type { DashboardPost, PostStatus } from "../types";
 import { StatusBadge } from "./RequirementUI";
@@ -175,6 +177,20 @@ export default function RequirementCard({
                 <CheckCircle2 className="h-3.5 w-3.5 text-emerald-500" /> Mark
                 completed
               </button>
+              {post.status === "expired" && (
+                <button
+                  type="button"
+                  disabled={pending}
+                  onClick={() => {
+                    actionsRef.current?.removeAttribute("open");
+                    setActionsOpen(false);
+                    void runAction(() => onUpdateStatus("live"));
+                  }}
+                  className="theme-text-primary theme-hover-soft inline-flex w-full items-center gap-2 rounded px-2.5 py-2 text-left text-xs font-medium disabled:opacity-50"
+                >
+                  <RefreshCw className="h-3.5 w-3.5 text-(--app-accent)" /> Renew and relist
+                </button>
+              )}
               {onRate && post.status === "completed" && (
                 <button
                   type="button"
@@ -221,7 +237,7 @@ export default function RequirementCard({
         </span>
         <span className="inline-flex items-center gap-1 text-xs font-bold text-(--app-text) md:text-[11px] md:font-normal md:text-(--app-text-muted)">
           <Wallet className="h-3.5 w-3.5 text-(--app-accent) md:hidden" aria-hidden="true" />
-          {post.budget || "Negotiable"}
+          {formatBudget(post.budget)}
         </span>
         <span className="inline-flex items-center gap-1">
           <Clock3 className="h-3.5 w-3.5 text-(--app-accent) md:hidden" aria-hidden="true" />

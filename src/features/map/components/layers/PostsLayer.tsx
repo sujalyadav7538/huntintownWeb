@@ -104,15 +104,9 @@ export default function PostsLayer({
       });
     };
 
-    if (map.isStyleLoaded()) {
-      initialize();
-    } else {
-      map.once("load", initialize);
-    }
-
-    return () => {
-      map.off("load", initialize);
-    };
+    // This layer mounts after "load". isStyleLoaded() can still be false while tiles
+    // stream in, and waiting for a second "load" event would drop the markers.
+    initialize();
   }, [map]);
 
   // Update source whenever posts change

@@ -6,6 +6,10 @@
     }
   },
   "trailingSlash": false,
+  "redirects": [
+    { "source": "/terms", "destination": "/legal#terms", "permanent": true },
+    { "source": "/privacy", "destination": "/legal#privacy", "permanent": true }
+  ],
   "rewrites": [
     { "source": "/", "destination": "/index.html" },
     { "source": "/about", "destination": "/about/index.html" },
@@ -13,6 +17,9 @@
     { "source": "/legal", "destination": "/legal/index.html" },
     { "source": "/help", "destination": "/help/index.html" },
     { "source": "/contact", "destination": "/contact/index.html" },
+    { "source": "/:page(helpers|how-it-works|become-a-helper|pricing|trust|safety|local)", "destination": "/:page/index.html" },
+    { "source": "/local/:city(delhi|noida|greater-noida|ghaziabad|gurugram)", "destination": "/local/:city/index.html" },
+    { "source": "/local/:city(delhi|noida|greater-noida|ghaziabad|gurugram)/:category(home-services|personal|education|business|repairs)", "destination": "/local/:city/:category/index.html" },
     { "source": "/sitemap.xml", "destination": "/api/seo?path=/sitemap.xml" },
     { "source": "/post/:id", "destination": "/api/seo?path=/post/:id" },
     { "source": "/((?!assets/|.*\\.[^/]+$).*)", "destination": "/api/seo?path=/$1" }

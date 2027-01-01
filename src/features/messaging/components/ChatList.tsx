@@ -33,10 +33,11 @@ export default function ChatList({
 
   const filteredConvs = conversations.filter((conv) => {
     const otherUser =
-      conv.participants.find((p) => p._id !== currentUser._id) ??
-      conv.participants[0];
+      conv.participants.find((p) => p._id !== myId) ?? conv.participants[0];
 
-    return otherUser.name.toLowerCase().includes(channelsSearch.toLowerCase());
+    return (otherUser?.name ?? "")
+      .toLowerCase()
+      .includes(channelsSearch.trim().toLowerCase());
   });
 
   const handleActiveChatClick = (convId: string) => {
@@ -44,7 +45,7 @@ export default function ChatList({
   };
   return (
     <aside
-      className={` pb-14 lg:pb-0 flex h-full min-h-0 w-full shrink-0 flex-col border-r border-[#1e1e22] bg-[#0c0c0e] font-sans md:w-72 lg:w-80 ${
+      className={`flex h-full min-h-0 w-full shrink-0 flex-col border-r border-[#1e1e22] bg-[#0c0c0e] font-sans md:w-72 lg:w-80 ${
         activeConversationId ? "hidden md:flex" : "flex"
       }`}
     >

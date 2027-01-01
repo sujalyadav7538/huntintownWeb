@@ -1,11 +1,5 @@
-import {
-  Award,
-  ShieldAlert,
-  ShieldCheck,
-  Star,
-  UserCheck,
-  Zap,
-} from "lucide-react";
+import { Link } from "react-router-dom";
+import { Award, ShieldCheck, Star, UserCheck, Users, Zap } from "lucide-react";
 import HomeInfoSection, {
   type HomeInfoCardData,
 } from "@/src/features/home/components/HomeInfoSection";
@@ -13,104 +7,57 @@ import HomeInfoSection, {
 const TRUST_FEATURES: HomeInfoCardData[] = [
   {
     icon: ShieldCheck,
-    title: "Trust Score",
+    title: "Trust score",
     accent: "trust-icon-emerald",
-    desktopPoints: [
-      "Reviews and completed work shape your score",
-      "Response behaviour, reliability and participation also contribute",
-    ],
-    mobilePoints: [
-      "Reviews contribute to your score",
-      "Completed work helps shape it",
-      "Response behaviour and reliability also count",
-    ],
-  },
-  {
-    icon: Award,
-    title: "Achievement Badges",
-    accent: "trust-icon-amber",
-    desktopPoints: [
-      "Earn badges by consistently helping the community",
-      "High-quality interactions count toward progress",
-    ],
-    mobilePoints: [
-      "Help people in the community",
-      "Contribute consistently",
-      "Quality interactions count toward badges",
-    ],
+    points: ["A score out of 100", "Built from reviews, completed work and replies"],
   },
   {
     icon: Star,
-    title: "Verified Reviews",
+    title: "Reviews from real jobs",
     accent: "trust-icon-sky",
-    desktopPoints: [
-      "Only genuine collaborations contribute to your reputation",
-      "Verified experiences make reviews more trustworthy",
-    ],
-    mobilePoints: [
-      "Reviews reflect genuine collaborations",
-      "They contribute to your reputation",
-      "Verified experiences support trust",
-    ],
+    points: ["Only people on a completed job can review", "One review per person, per job"],
   },
   {
     icon: Zap,
-    title: "Response Insights",
+    title: "Response times",
     accent: "trust-icon-cyan",
-    desktopPoints: [
-      "Quick responses build confidence",
-      "Help others choose reliable collaborators",
-    ],
-    mobilePoints: [
-      "Quick responses build confidence",
-      "Response behaviour informs reputation",
-      "Help others choose reliable collaborators",
-    ],
+    points: ["Measured from actual chats", "Faster replies raise the score"],
   },
   {
-    icon: ShieldAlert,
-    title: "Community Accountability",
-    accent: "trust-icon-red",
-    desktopPoints: [
-      "Repeated policy violations can reduce credibility",
-      "Poor conduct affects community trust over time",
-    ],
-    mobilePoints: [
-      "Policy violations can reduce credibility",
-      "Poor conduct affects community trust",
-      "Reputation reflects participation over time",
-    ],
+    icon: Award,
+    title: "Badges",
+    accent: "trust-icon-amber",
+    points: ["Awarded for set milestones", "They can't be bought"],
   },
   {
     icon: UserCheck,
-    title: "Profile Strength",
+    title: "Profile details",
     accent: "trust-icon-orange",
-    desktopPoints: [
-      "Complete profiles help other members get to know you",
-      "Verified information supports confident collaboration",
-    ],
-    mobilePoints: [
-      "Complete your profile",
-      "Help others get to know you",
-      "Verified information supports trust",
-    ],
+    points: ["See skills, work and history", "Fuller profiles score higher"],
+  },
+  {
+    icon: Users,
+    title: "You decide",
+    accent: "trust-icon-red",
+    points: ["New members start with a low score", "Check the profile and chat before you agree"],
   },
 ];
 
 export default function TrustSystem() {
   return (
-    <HomeInfoSection
-      id="trust-system"
-      eyebrow="TRUST ECOSYSTEM"
-      title={
-        <>
-          Reputation That Is
-          <span className="landing-eyebrow"> Earned</span>, Not Claimed
-        </>
-      }
-      description="Every interaction contributes to your reputation. HuntInTown combines multiple trust signals to help community members make informed decisions."
-      items={TRUST_FEATURES}
-      cardLabel="Signal"
-    />
+    <>
+      <HomeInfoSection
+        id="trust-system"
+        title="Reputation that is earned"
+        description="HuntInTown does not vouch for individual members. These signals help you judge for yourself."
+        items={TRUST_FEATURES}
+        columns="lg:grid-cols-3"
+      />
+      <p className="-mt-4 pb-6 text-center text-sm">
+        <Link to="/trust" className="font-semibold text-(--app-accent) underline underline-offset-4">
+          See how the trust score is calculated
+        </Link>
+      </p>
+    </>
   );
 }

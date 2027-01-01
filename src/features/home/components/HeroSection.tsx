@@ -1,13 +1,13 @@
-import type { Post } from "@/src/shared/types";
-import type { ReactNode } from "react";
+import { useState, type ReactNode } from "react";
 import { ArrowRight, ArrowUpRight, LogIn, MapPin, Plus } from "lucide-react";
 import { Link } from "react-router-dom";
-import AnimatedContent from "@/src/shared/components/AnimatedContent";
 import { useAppSelector } from "@/src/store/hooks";
+import type useListings from "@/src/features/explore/hooks/useListings";
 import HuntMap from "../../map/components/HuntMap";
+import { CITIES } from "../../../../scripts/places.mjs";
 
 interface HeroSectionProps {
-  activePosts: Post[];
+  listings: ReturnType<typeof useListings>;
   onPostRequirement: () => void;
   onExplore: () => void;
   children: ReactNode;
@@ -19,11 +19,14 @@ type HeroActionsProps = Pick<
 >;
 
 export default function HeroSection({
-  activePosts,
+  listings,
   onPostRequirement,
   onExplore,
   children,
 }: HeroSectionProps) {
+  const [citySlug, setCitySlug] = useState("");
+  const city = CITIES.find((item) => item.slug === citySlug);
+
   return (
     <section className="relative">
       <div
@@ -55,49 +58,46 @@ export default function HeroSection({
           className="order-3 space-y-2 lg:order-2 lg:space-y-3"
           aria-labelledby="hero-map-title"
         >
-          <div className="flex items-end justify-between gap-4 px-1">
-            <div>
-              <p className="mb-1 hidden text-[11px] font-bold uppercase theme-text-muted lg:block">
-                Around the neighborhood
-              </p>
-              <h2
-                id="hero-map-title"
-                className="font-display text-xl font-bold theme-text-primary"
+          <div className="flex items-end justify-between gap-3 px-1">
+            <h2 id="hero-map-title" className="theme-text-primary font-display text-xl font-bold">
+              See what's nearby
+            </h2>
+            <div className="flex items-center gap-2">
+              <select
+                value={citySlug}
+                onChange={(event) => setCitySlug(event.target.value)}
+                aria-label="Show a city on the map"
+                className="theme-input h-10 rounded-lg border px-2 text-sm"
               >
-                See what's nearby
-              </h2>
-            </div>
-
-            <Link
-              to="/explore"
-              className="landing-eyebrow inline-flex shrink-0 items-center gap-1 text-sm font-semibold hover:underline lg:hidden"
-            >
-              <ArrowRight className="h-4 w-4" aria-hidden="true" />
-              View All
-            </Link>
-            <button
-              type="button"
-              onClick={onExplore}
-              aria-label="Explore all nearby requests"
-              title="Explore nearby requests"
-              className="theme-btn-accent-soft hidden h-10 w-10 shrink-0 items-center justify-center rounded-lg border transition lg:flex"
-            >
-              <ArrowUpRight className="h-4 w-4" aria-hidden="true" />
-            </button>
-          </div>
-
-          <div className="relative h-62.5 overflow-hidden rounded-lg border theme-divider theme-panel shadow-lg sm:h-80 lg:h-95">
-            <HuntMap posts={activePosts} className="h-full rounded-lg" />
-
-            <div className="theme-text-image pointer-events-none absolute left-3 top-3 hidden items-center gap-2 rounded-md border border-white/10 bg-black/75 px-3 py-2 text-xs font-semibold text-white shadow backdrop-blur-sm lg:inline-flex">
-              <MapPin
-                className="h-3.5 w-3.5 text-[#FF6B6B]"
-                aria-hidden="true"
-              />
-              {activePosts.length} live{" "}
-              {activePosts.length === 1 ? "request" : "requests"}
+                <option value="">All areas</option>
+                {CITIES.map((item) => (
+                  <option key={item.slug} value={item.slug}>{item.name}</option>
+                ))}
+              </select>
+              <Link
+                to={city ? `/explore?city=${city.slug}` : "/explore"}
+                aria-label={city ? `Browse requests in ${city.name}` : "Browse all requests"}
+                className="theme-btn-accent-soft flex h-10 w-10 shrink-0 items-center justify-center rounded-lg border"
+              >
+                <ArrowRight className="h-4 w-4" aria-hidden="true" />
+              </Link>
             </div>
           </div>
+
+          <div className="theme-divider theme-panel relative h-72 overflow-hidden rounded-lg border shadow-lg sm:h-80 lg:h-95">
+            <HuntMap
+              posts={listings.posts}
+              center={(city?.center as [number, number] | undefined) ?? null}
+            />
+          </div>
+          <p aria-live="polite" className="theme-text-muted flex items-center gap-1.5 px-1 text-xs">
+            <MapPin className="h-3.5 w-3.5 text-(--app-accent)" aria-hidden="true" />
+            {listings.loading
+              ? "Counting live listings…"
+              : listings.error
+                ? "Live listings couldn't be loaded"
+                : `${listings.total} live ${listings.total === 1 ? "listing" : "listings"}`}
+          </p>
         </section>
       </div>
     </section>
@@ -110,16 +110,14 @@ function HeroSectionDesktop({
 }: HeroActionsProps) {
   return (
     <div className="max-w-xl space-y-6">
-      <AnimatedContent variant="reveal">
         <h1 className="text-4xl font-black leading-[1.05] theme-text-primary xl:text-5xl">
           Have a problem? Ask your{" "}
           <span className="landing-eyebrow">local community.</span>
         </h1>
-      </AnimatedContent>
 
       <p className="text-base leading-7 theme-text-muted">
-        Find people nearby who can help. Post what you need, explore your
-        options, and connect directly with the right people.
+        Post what you need and get responses from people nearby. Free to post,
+        zero commission. Now in Delhi, Noida, Greater Noida, Ghaziabad and Gurugram.
       </p>
 
       <div className="flex flex-row gap-3">
@@ -145,6 +143,7 @@ function HeroSectionDesktop({
           Explore Requests
         </button>
       </div>
+
     </div>
   );
 }
@@ -157,10 +156,16 @@ function HeroSectionMobile({
 
   return (
     <div>
-      <div className="relative left-1/2 aspect-[1672/941] w-screen -translate-x-1/2">
-        <h1 className="sr-only">Find. Connect. Get It Done.</h1>
+      <div className="aspect-[1672/941] w-full" aria-hidden="true" />
+      <div className="px-2 pt-4">
+        <h1 className="theme-text-primary text-2xl font-black leading-tight">
+          Have a problem? Ask your <span className="landing-eyebrow">local community.</span>
+        </h1>
+        <p className="theme-text-muted mt-2 text-sm leading-6">
+          Get responses from people nearby in Delhi NCR. Free to post, zero commission.
+        </p>
       </div>
-      <div className="relative z-10 flex items-center justify-between gap-2 px-4 py-3 sm:px-8">
+      <div className="relative z-10 flex items-center justify-between gap-2 px-2 py-4">
         {isAuthenticated && currentUser ? (
           <div className="min-w-0 max-w-[62%] px-1 py-1">
             <p className="theme-text-primary truncate text-sm font-semibold">

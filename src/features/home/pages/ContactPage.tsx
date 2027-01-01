@@ -1,5 +1,4 @@
 import { Link } from "react-router-dom";
-import Footer from "@/src/shared/components/layout/Footer";
 import { useSeo } from "@/src/shared/hooks/useSeo";
 import { absoluteUrl } from "@/src/shared/lib/seo";
 
@@ -74,7 +73,6 @@ export default function ContactPage() {
           Visit Help Center
         </Link>
       </section>
-      <Footer />
     </>
   );
 }

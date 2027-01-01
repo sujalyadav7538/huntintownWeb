@@ -36,8 +36,8 @@ self.addEventListener("push", (event) => {
 
   const options = {
     body: data.message || "",
-    icon: "/logo.jpeg",
-    badge: "/logo.jpeg",
+    icon: "/logo.png",
+    badge: "/logo.png",
     data: {
       notificationId,
       link: data.link,

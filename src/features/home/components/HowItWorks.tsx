@@ -1,94 +1,50 @@
-import { FileText, Handshake, MessageCircle, Star } from "lucide-react";
+import { FileText, Handshake, ListChecks, MessageCircle, Star } from "lucide-react";
 import HomeInfoSection, {
   type HomeInfoCardData,
 } from "@/src/features/home/components/HomeInfoSection";
 
-const STEPS: HomeInfoCardData[] = [
+export const STEPS: HomeInfoCardData[] = [
   {
     icon: FileText,
-    title: "Post a Requirement",
+    title: "Post what you need",
     accent: "home-icon-cyan",
-    desktopPoints: [
-      "Describe what you need",
-      "Set your budget, location and timeline",
-    ],
-    mobilePoints: [
-      "Describe what you need",
-      "Set a budget and location",
-      "Choose a timeline",
-    ],
+    points: ["Describe the job", "Add your area, budget and timeline"],
   },
   {
     icon: Handshake,
-    title: "Receive Offers",
+    title: "Get responses",
     accent: "home-icon-amber",
-    desktopPoints: [
-      "Nearby helpers submit offers",
-      "Each offer explains how they can help",
-    ],
-    mobilePoints: [
-      "Nearby helpers submit offers",
-      "Review their proposals",
-      "See how each helper can help",
-    ],
+    points: ["People nearby offer to help", "Each one says how they would do it"],
   },
   {
     icon: MessageCircle,
-    title: "Start a Conversation",
+    title: "Chat privately",
     accent: "home-icon-sky",
-    desktopPoints: [
-      "Review each helper's profile and offer",
-      "Start a private chat with the people you want to contact",
-    ],
-    mobilePoints: [
-      "Review each helper's profile",
-      "Compare their offers",
-      "Start a private chat",
-    ],
+    points: ["Check profiles and reviews", "Message the people you like"],
   },
   {
-    icon: MessageCircle,
-    title: "Coordinate Securely",
+    icon: ListChecks,
+    title: "Agree and start",
     accent: "home-icon-emerald",
-    desktopPoints: [
-      "Open a conversation from an individual offer",
-      "Discuss the work directly with each helper",
-    ],
-    mobilePoints: [
-      "Open a conversation from an offer",
-      "Discuss the work with each helper",
-      "Coordinate directly in chat",
-    ],
+    points: ["Settle the scope, price and time", "Pay each other directly"],
   },
   {
     icon: Star,
-    title: "Complete & Review",
+    title: "Complete and review",
     accent: "home-icon-red",
-    desktopPoints: [
-      "Finish the agreed work",
-      "Leave an honest review to build community trust",
-    ],
-    mobilePoints: [
-      "Finish the agreed work",
-      "Leave an honest review",
-      "Help build community trust",
-    ],
+    points: ["Mark the job complete", "Leave an honest review"],
   },
 ];
 
 export default function HowItWorks() {
   return (
     <HomeInfoSection
-      eyebrow="HOW IT WORKS"
-      title={
-        <>
-          From Requirement
-          <span className="landing-eyebrow"> to Completion</span>
-        </>
-      }
-      description="A simple workflow designed to help local communities connect, collaborate and build trust."
+      id="how-it-works"
+      title="How local help works on HuntInTown"
+      description="From a first post to a finished job, in five steps."
       items={STEPS}
-      cardLabel="Step"
+      numbered
+      columns="lg:grid-cols-5"
     />
   );
 }

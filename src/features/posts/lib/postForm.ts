@@ -26,7 +26,17 @@ export const TIMELINE_MAX = 40;
 export const MAX_QUESTIONS = 3;
 export const QUESTION_MAX = 150;
 
-export const EXPIRY_OPTIONS = [3, 7, 14, 30];
+export const EXPIRY_OPTIONS = [1, 3, 7, 14, 30];
+
+// Keep in sync with backend/utils/postExpiry.js.
+export const maxExpiryDays = (timeline: string): number => {
+  if (/^\s*(today|asap|immediately)/i.test(timeline)) return 1;
+  if (/^\s*tomorrow/i.test(timeline)) return 2;
+  if (/^\s*within 3 days/i.test(timeline)) return 3;
+  if (/^\s*this week/i.test(timeline)) return 7;
+  if (/^\s*next week/i.test(timeline)) return 14;
+  return 30;
+};
 
 export const POST_CATEGORIES: {
   value: string;
