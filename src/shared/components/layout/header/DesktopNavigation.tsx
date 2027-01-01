@@ -53,9 +53,9 @@ export default function DesktopNavigation({
         aria-label="Home"
       >
         <img
-          src={theme === "dark" ? "/dark_logo.webp" : "/light_logo.webp"}
+          src={theme === "dark" ? "/dark_logo.png" : "/light_logo.webp"}
           alt="HuntInTown"
-          className="h-7 w-auto"
+          className="h-10 w-auto lg:h-12"
         />
       </button>
 

@@ -100,11 +100,7 @@ export default function ExplorePage() {
   return (
     <>
       <div className="mx-auto w-full max-w-7xl pt-3 lg:pt-6">
-        <div className="mb-3 flex flex-wrap items-end justify-between gap-x-4 gap-y-1 px-1">
-          <h1 className="theme-text-primary font-display text-xl font-bold lg:text-2xl">
-            Explore
-          </h1>
-        </div>
+       
 
         <div className="sticky top-0 z-20 -mx-2 space-y-2 bg-(--app-bg) px-2 pb-3 pt-1 sm:mx-0 sm:px-0">
           <form
